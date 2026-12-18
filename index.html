@@ -94,6 +94,7 @@
       background: var(--glass-strong); border: 1px solid var(--glass-border); display: inline-flex; align-items: center; gap: 6px; color: var(--text);
     }
     .pill.peach { color: var(--pastel-peach); }
+    .pill.active-acc { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
     .theme-toggle { padding: 7px 12px; border-radius: 999px; background: var(--glass-strong); border: 1px solid var(--glass-border); color: var(--text); font-size: 12px; font-weight: 700; }
 
     .missed-banner {
@@ -157,9 +158,7 @@
     input:focus, select:focus, textarea:focus { border-color: var(--accent); }
     textarea { resize: vertical; min-height: 84px; line-height: 1.7; }
 
-    .jalali-box {
-      padding: 12px 14px; border-radius: 16px; background: var(--tile-bg); border: 1px solid var(--glass-border); margin-bottom: 10px;
-    }
+    .jalali-box { padding: 12px 14px; border-radius: 16px; background: var(--tile-bg); border: 1px solid var(--glass-border); margin-bottom: 10px; }
     .jalali-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
     .jalali-head span { font-size: 12px; font-weight: 700; color: var(--muted); }
 
@@ -252,7 +251,7 @@
     <section id="auth-view" class="glass auth-screen hidden">
       <div class="logo" style="margin:0 auto;width:62px;height:62px;font-size:28px;">P</div>
       <h2>استودیو Plan</h2>
-      <p>اسمت را وارد کن تا برنامه کلاسی، پیشنهاد ۱ تا ۴ ساعته، آلارم تقویم فارسی و تاریخچه جلساتت ذخیره بماند.</p>
+      <p>اسمت را وارد کن تا حساب مطالعاتی تو ساخته شود و هر زمان بخواهی بتوانی حساب دیگری هم اضافه کنی.</p>
       <input id="user-name-input" type="text" placeholder="نام تو (مثلاً: سید علی حسینی)" maxlength="40" />
       <input id="goal-hours-input" type="number" min="1" max="8" value="4" placeholder="هدف روزانه (ساعت)" style="margin-top:8px;" />
       <button id="login-btn" class="btn" style="width:100%;padding:12px;margin-top:12px;">ورود به داشبورد</button>
@@ -385,7 +384,6 @@
       <section id="view-alarms" class="view">
         <div class="glass card">
           <div class="card-head"><h3>استودیو آلارم شخصی</h3><span class="pill peach">تقویم فارسی</span></div>
-
           <div class="jalali-box">
             <div class="jalali-head">
               <span>انتخاب تاریخ دقیق در تقویم فارسی (سال / ماه / روز)</span>
@@ -398,7 +396,6 @@
               <input id="alarm-time" type="time" value="07:30" />
             </div>
           </div>
-
           <div class="grid-3" style="margin-bottom:10px;">
             <select id="alarm-subject"></select>
             <select id="alarm-snooze">
@@ -412,7 +409,6 @@
               <option value="gentle">ویبره ملایم</option>
             </select>
           </div>
-
           <div class="grid-2" style="margin-bottom:10px;">
             <select id="alarm-sound">
               <option value="bell">زنگ نرم مطالعه</option>
@@ -421,18 +417,15 @@
             </select>
             <input id="alarm-label" type="text" placeholder="عنوان دلخواه (مثلاً: آزمون ریاضی)" />
           </div>
-
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button id="add-alarm-btn" class="btn">ساخت آلارم</button>
             <button id="test-alarm-btn" class="btn-ghost">تست ویبره و صدا</button>
           </div>
         </div>
-
         <div class="glass card">
           <div class="card-head"><h3>آلارم‌های ثبت‌شده</h3><span class="pill" id="alarm-count-pill">0</span></div>
           <div id="alarm-list" class="list"></div>
         </div>
-
         <div class="glass card">
           <div class="card-head"><h3>آلارم‌های از دست‌رفته</h3><button id="clear-missed-list-btn" class="btn-ghost btn-danger">پاک کردن</button></div>
           <div id="missed-alarms-list" class="list"></div>
@@ -462,6 +455,16 @@
       <!-- 5. SETTINGS -->
       <section id="view-settings" class="view">
         <div class="glass card">
+          <div class="card-head"><h3>حساب‌ها و جابه‌جایی</h3><span class="pill active-acc" id="accounts-count-pill">۱ حساب</span></div>
+          <div class="grid-3" style="margin-bottom:12px;">
+            <input id="new-account-name" type="text" placeholder="نام حساب جدید (مثلاً: حساب دوم)" maxlength="40" />
+            <input id="new-account-goal" type="number" min="1" max="8" value="4" placeholder="هدف روزانه (ساعت)" />
+            <button id="add-account-btn" class="btn">+ افزودن حساب</button>
+          </div>
+          <div id="accounts-list" class="list"></div>
+        </div>
+
+        <div class="glass card">
           <div class="card-head"><h3>تنظیمات و تم</h3><span class="pill">Plan</span></div>
           <div class="item">
             <div><strong>تم ظاهری</strong><br><small>روشن یا تاریک پاستلی</small></div>
@@ -475,10 +478,10 @@
             <button id="notif-btn" class="btn-ghost">فعال‌سازی</button>
           </div>
           <div class="item" style="margin-top:8px;flex-wrap:wrap;">
-            <div><strong>پشتیبان‌گیری اطلاعات</strong><br><small>خروجی JSON شامل تاریخچه، آلارم‌ها و یادداشت جلسات</small></div>
+            <div><strong>پشتیبان‌گیری اطلاعات</strong><br><small>خروجی JSON شامل همه حساب‌ها، آلارم‌ها و تاریخچه</small></div>
             <div style="display:flex;gap:6px;">
               <button id="export-btn" class="btn-ghost">دانلود بکاپ</button>
-              <button id="logout-btn" class="btn-ghost btn-danger">خروج</button>
+              <button id="logout-btn" class="btn-ghost btn-danger">خروج از حساب فعلی</button>
             </div>
           </div>
         </div>
@@ -526,12 +529,8 @@
       'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'
     ];
     const K = {
-      name: 'plan_v2_name', goal: 'plan_v2_goal', courses: 'plan_v2_courses',
-      tasks: 'plan_v2_tasks', note: 'plan_v2_note', history: 'plan_v2_history',
-      sessionsLog: 'plan_v3_sessions_log', alarms: 'plan_v7_alarms',
-      missedAlarms: 'plan_v4_missed_alarms', lastSeenTs: 'plan_v4_last_seen_ts',
-      streak: 'plan_v2_streak', lastStudyDay: 'plan_v2_last_study_day',
-      theme: 'plan_pastel_theme', lastAlarmFire: 'plan_v4_last_alarm_fire'
+      accounts: 'plan_v8_accounts', activeAccountId: 'plan_v8_active_account',
+      lastSeenTs: 'plan_v4_last_seen_ts', theme: 'plan_pastel_theme', lastAlarmFire: 'plan_v4_last_alarm_fire'
     };
     const DAYS = { 6: 'شنبه', 0: 'یکشنبه', 1: 'دوشنبه', 2: 'سه‌شنبه', 3: 'چهارشنبه', 4: 'پنجشنبه', 5: 'جمعه' };
     const RANGE_LABELS = { '1d': '۱ روز اخیر', '1m': '۱ ماه اخیر', '3m': '۳ ماه اخیر', '1y': '۱ سال اخیر' };
@@ -543,14 +542,46 @@
     ];
     const todayKey = () => new Date().toISOString().slice(0, 10);
 
+    function createEmptyAccount(id, name, goalHours = 4) {
+      return {
+        id, name, goalHours: Math.max(1, Math.min(8, Number(goalHours) || 4)),
+        courses: [], tasks: [], note: '', history: {}, sessionsLog: [],
+        alarms: [], missedAlarms: [], streak: 0, lastStudyDay: ''
+      };
+    }
+
+    function loadAccounts() {
+      let list = JSON.parse(localStorage.getItem(K.accounts) || 'null');
+      if (!Array.isArray(list)) {
+        const legacyName = localStorage.getItem('plan_v2_name') || '';
+        list = [];
+        if (legacyName) {
+          list.push({
+            id: 'acc_default', name: legacyName,
+            goalHours: Number(localStorage.getItem('plan_v2_goal') || 4),
+            courses: JSON.parse(localStorage.getItem('plan_v2_courses') || '[]'),
+            tasks: JSON.parse(localStorage.getItem('plan_v2_tasks') || '[]'),
+            note: localStorage.getItem('plan_v2_note') || '',
+            history: JSON.parse(localStorage.getItem('plan_v2_history') || '{}'),
+            sessionsLog: JSON.parse(localStorage.getItem('plan_v3_sessions_log') || '[]'),
+            alarms: JSON.parse(localStorage.getItem('plan_v7_alarms') || '[]'),
+            missedAlarms: JSON.parse(localStorage.getItem('plan_v4_missed_alarms') || '[]'),
+            streak: Number(localStorage.getItem('plan_v2_streak') || 0),
+            lastStudyDay: localStorage.getItem('plan_v2_last_study_day') || ''
+          });
+        }
+        localStorage.setItem(K.accounts, JSON.stringify(list));
+      }
+      return list;
+    }
+
     function toAsciiDigits(str) {
       const map = { '۰': '0', '۱': '1', '۲': '2', '۳': '3', '۴': '4', '۵': '5', '۶': '6', '۷': '7', '۸': '8', '۹': '9' };
       return String(str).replace(/[۰-۹]/g, ch => map[ch] ?? ch);
     }
 
     function getJalaliParts(dateObj) {
-      const fmt = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { year: 'numeric', month: 'numeric', day: 'numeric' });
-      const parts = fmt.formatToParts(dateObj);
+      const parts = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(dateObj);
       const jy = Number(toAsciiDigits(parts.find(p => p.type === 'year')?.value || '1405'));
       const jm = Number(toAsciiDigits(parts.find(p => p.type === 'month')?.value || '1'));
       const jd = Number(toAsciiDigits(parts.find(p => p.type === 'day')?.value || '1'));
@@ -559,56 +590,46 @@
 
     function initJalaliPicker() {
       const nowJ = getJalaliParts(new Date());
-      const ySel = document.getElementById('jalali-year');
-      const mSel = document.getElementById('jalali-month');
-      const dSel = document.getElementById('jalali-day');
-
+      const ySel = document.getElementById('jalali-year'), mSel = document.getElementById('jalali-month'), dSel = document.getElementById('jalali-day');
       ySel.innerHTML = [nowJ.jy, nowJ.jy + 1, nowJ.jy + 2].map(y => `<option value="${y}">${y}</option>`).join('');
       mSel.innerHTML = JALALI_MONTHS.map((name, i) => `<option value="${i + 1}">${name}</option>`).join('');
-
       function fillDays() {
-        const m = Number(mSel.value);
-        const y = Number(ySel.value);
+        const m = Number(mSel.value), y = Number(ySel.value);
         const isLeap = ((y + 38) * 31) % 128 < 31;
         const maxD = m <= 6 ? 31 : (m <= 11 ? 30 : (isLeap ? 30 : 29));
         const prevD = Number(dSel.value || nowJ.jd);
         dSel.innerHTML = Array.from({ length: maxD }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join('');
         dSel.value = String(Math.min(prevD, maxD));
       }
-
-      ySel.value = String(nowJ.jy);
-      mSel.value = String(nowJ.jm);
-      fillDays();
-      dSel.value = String(nowJ.jd);
-
-      ySel.addEventListener('change', fillDays);
-      mSel.addEventListener('change', fillDays);
+      ySel.value = String(nowJ.jy); mSel.value = String(nowJ.jm); fillDays(); dSel.value = String(nowJ.jd);
+      ySel.addEventListener('change', fillDays); mSel.addEventListener('change', fillDays);
       document.getElementById('set-today-jalali').addEventListener('click', () => {
-        const t = getJalaliParts(new Date());
-        ySel.value = String(t.jy);
-        mSel.value = String(t.jm);
-        fillDays();
-        dSel.value = String(t.jd);
+        const t = getJalaliParts(new Date()); ySel.value = String(t.jy); mSel.value = String(t.jm); fillDays(); dSel.value = String(t.jd);
       });
     }
     initJalaliPicker();
 
+    const accounts = loadAccounts();
+    const savedActive = localStorage.getItem(K.activeAccountId);
+    const activeAcc = accounts.find(a => a.id === savedActive) || accounts[0] || null;
+
     const state = {
-      name: localStorage.getItem(K.name) || '',
-      goalHours: Number(localStorage.getItem(K.goal) || 4),
-      courses: JSON.parse(localStorage.getItem(K.courses) || '[]'),
-      tasks: JSON.parse(localStorage.getItem(K.tasks) || '[]'),
-      note: localStorage.getItem(K.note) || '',
-      history: JSON.parse(localStorage.getItem(K.history) || '{}'),
-      sessionsLog: JSON.parse(localStorage.getItem(K.sessionsLog) || '[]'),
-      alarms: JSON.parse(localStorage.getItem(K.alarms) || '[]'),
-      missedAlarms: JSON.parse(localStorage.getItem(K.missedAlarms) || '[]'),
-      streak: Number(localStorage.getItem(K.streak) || 0),
-      lastStudyDay: localStorage.getItem(K.lastStudyDay) || '',
+      accounts,
+      activeAccountId: activeAcc ? activeAcc.id : '',
       theme: localStorage.getItem(K.theme) || 'light',
       statsRange: '1d', filterDay: 'all', quoteIdx: 0, mode: 'stopwatch',
       running: false, seconds: 0, runElapsed: 0, interval: null, deferredPrompt: null
     };
+
+    function currentAccount() {
+      return state.accounts.find(a => a.id === state.activeAccountId) || null;
+    }
+
+    function persistAccounts() {
+      localStorage.setItem(K.accounts, JSON.stringify(state.accounts));
+      if (state.activeAccountId) localStorage.setItem(K.activeAccountId, state.activeAccountId);
+      else localStorage.removeItem(K.activeAccountId);
+    }
 
     function applyTheme(t) {
       state.theme = t === 'dark' ? 'dark' : 'light';
@@ -644,17 +665,15 @@
     function nextQuote() { state.quoteIdx = (state.quoteIdx + 1) % QUOTES.length; document.getElementById('quote-text').textContent = QUOTES[state.quoteIdx]; }
 
     function checkMissedAlarmsOnOpen() {
+      const acc = currentAccount();
       const now = new Date(), nowTs = now.getTime(), lastSeen = Number(localStorage.getItem(K.lastSeenTs) || 0);
-      if (lastSeen > 0 && nowTs > lastSeen && state.alarms.length) {
-        const existing = new Set(state.missedAlarms.map(m => m.key));
+      if (acc && lastSeen > 0 && nowTs > lastSeen && acc.alarms.length) {
+        const existing = new Set(acc.missedAlarms.map(m => m.key));
         const added = [];
         for (let t = lastSeen + 60000; t <= nowTs; t += 60000) {
-          const dt = new Date(t);
-          const j = getJalaliParts(dt);
-          const hm = `${String(dt.getHours()).padStart(2, '0')}:${String(dt.getMinutes()).padStart(2, '0')}`;
-          for (const a of state.alarms) {
-            if (!a.enabled) continue;
-            if (a.jalaliKey === j.key && a.time === hm) {
+          const dt = new Date(t), j = getJalaliParts(dt), hm = `${String(dt.getHours()).padStart(2, '0')}:${String(dt.getMinutes()).padStart(2, '0')}`;
+          for (const a of acc.alarms) {
+            if (a.enabled && a.jalaliKey === j.key && a.time === hm) {
               const key = `${a.id}_${j.key}_${hm}`;
               if (!existing.has(key)) {
                 existing.add(key);
@@ -663,44 +682,80 @@
             }
           }
         }
-        if (added.length) {
-          state.missedAlarms = [...added, ...state.missedAlarms];
-          localStorage.setItem(K.missedAlarms, JSON.stringify(state.missedAlarms));
-        }
+        if (added.length) { acc.missedAlarms = [...added, ...acc.missedAlarms]; persistAccounts(); }
       }
       localStorage.setItem(K.lastSeenTs, String(nowTs));
     }
 
     function renderMissedBanner() {
-      const banner = document.getElementById('missed-banner');
-      if (!state.name || !state.missedAlarms.length) { banner.classList.add('hidden'); return; }
-      const count = state.missedAlarms.length, first = state.missedAlarms[0];
-      document.getElementById('missed-title').textContent = count === 1 ? `${state.name}، یک آلارم از دست رفته دارید` : `${state.name}، ${count} آلارم از دست رفته دارید`;
+      const acc = currentAccount(), banner = document.getElementById('missed-banner');
+      if (!acc || !acc.missedAlarms.length) { banner.classList.add('hidden'); return; }
+      const count = acc.missedAlarms.length, first = acc.missedAlarms[0];
+      document.getElementById('missed-title').textContent = count === 1 ? `${acc.name}، یک آلارم از دست رفته دارید` : `${acc.name}، ${count} آلارم از دست رفته دارید`;
       document.getElementById('missed-details').textContent = `${first.subject} • ${first.label} (${first.jalaliText} - ${first.time})`;
       banner.classList.remove('hidden');
     }
 
-    function dismissMissed() { state.missedAlarms = []; localStorage.setItem(K.missedAlarms, '[]'); renderMissedBanner(); renderMissedList(); }
+    function dismissMissed() { const acc = currentAccount(); if (!acc) return; acc.missedAlarms = []; persistAccounts(); renderMissedBanner(); renderMissedList(); }
     document.getElementById('dismiss-missed-btn').addEventListener('click', dismissMissed);
     document.getElementById('clear-missed-list-btn').addEventListener('click', dismissMissed);
 
     function renderMissedList() {
-      const el = document.getElementById('missed-alarms-list');
-      if (!state.missedAlarms.length) { el.innerHTML = '<small style="color:var(--muted)">آلارم از دست‌رفته‌ای وجود ندارد.</small>'; return; }
-      el.innerHTML = state.missedAlarms.map(m => `
-        <div class="item">
-          <div><strong>⚠️ ${m.subject} — ${m.label}</strong><br><small>${m.jalaliText} • ساعت ${m.time}</small></div>
-          <button class="btn-ghost" onclick="jumpToSubjectFocus('${m.subject}')">شروع تمرکز</button>
-        </div>`).join('');
+      const acc = currentAccount(), el = document.getElementById('missed-alarms-list');
+      if (!acc || !acc.missedAlarms.length) { el.innerHTML = '<small style="color:var(--muted)">آلارم از دست‌رفته‌ای وجود ندارد.</small>'; return; }
+      el.innerHTML = acc.missedAlarms.map(m => `<div class="item"><div><strong>⚠️ ${m.subject} — ${m.label}</strong><br><small>${m.jalaliText} • ساعت ${m.time}</small></div><button class="btn-ghost" onclick="jumpToSubjectFocus('${m.subject}')">شروع تمرکز</button></div>`).join('');
     }
-    window.jumpToSubjectFocus = subject => {
-      switchTab('view-focus', 2);
-      const sel = document.getElementById('focus-subject-select');
-      if ([...sel.options].some(o => o.value === subject)) sel.value = subject;
+    window.jumpToSubjectFocus = subject => { switchTab('view-focus', 2); const sel = document.getElementById('focus-subject-select'); if ([...sel.options].some(o => o.value === subject)) sel.value = subject; };
+
+    function renderAccountsSection() {
+      const acc = currentAccount();
+      document.getElementById('accounts-count-pill').textContent = `${state.accounts.length} حساب`;
+      const el = document.getElementById('accounts-list');
+      el.innerHTML = state.accounts.map(a => {
+        const isCurrent = acc && a.id === acc.id;
+        return `
+        <div class="item">
+          <div>
+            <strong>${a.name}</strong> ${isCurrent ? '<span class="pill active-acc">فعال</span>' : ''}<br>
+            <small>هدف ${a.goalHours}h • ${a.sessionsLog.length} جلسه • ${a.alarms.length} آلارم</small>
+          </div>
+          <div style="display:flex;gap:6px;">
+            ${!isCurrent ? `<button class="btn" style="padding:7px 12px;font-size:12px;" onclick="switchAccount('${a.id}')">ورود / سوئیچ</button>` : ''}
+            ${state.accounts.length > 1 ? `<button class="btn-ghost btn-danger" onclick="deleteAccount('${a.id}')">حذف</button>` : ''}
+          </div>
+        </div>`;
+      }).join('');
+    }
+    window.switchAccount = id => {
+      if (state.running) stopTimer(true);
+      state.activeAccountId = id;
+      persistAccounts();
+      renderAll();
     };
+    window.deleteAccount = id => {
+      if (state.accounts.length <= 1) return;
+      state.accounts = state.accounts.filter(a => a.id !== id);
+      if (state.activeAccountId === id) state.activeAccountId = state.accounts[0].id;
+      persistAccounts();
+      renderAll();
+    };
+    document.getElementById('add-account-btn').addEventListener('click', () => {
+      const nameInp = document.getElementById('new-account-name');
+      const goalInp = document.getElementById('new-account-goal');
+      const name = nameInp.value.trim();
+      if (!name) return;
+      if (state.running) stopTimer(true);
+      const newAcc = createEmptyAccount(`acc_${Date.now()}`, name, goalInp.value);
+      state.accounts.unshift(newAcc);
+      state.activeAccountId = newAcc.id;
+      persistAccounts();
+      nameInp.value = '';
+      renderAll();
+    });
 
     function renderAll() {
-      if (!state.name) {
+      const acc = currentAccount();
+      if (!acc) {
         document.getElementById('auth-view').classList.remove('hidden');
         document.getElementById('app-view').classList.add('hidden');
         document.getElementById('dock-wrap').classList.add('hidden');
@@ -711,52 +766,54 @@
       document.getElementById('dock-wrap').classList.remove('hidden');
 
       const now = new Date(), dIdx = now.getDay(), j = getJalaliParts(now);
-      document.getElementById('welcome-text').textContent = `سلام ${state.name}!`;
+      document.getElementById('welcome-text').textContent = `سلام ${acc.name}!`;
       document.getElementById('today-date').textContent = `${DAYS[dIdx]} ${j.jd} ${JALALI_MONTHS[j.jm - 1]} ${j.jy}`;
       document.getElementById('today-day-badge').textContent = `امروز: ${DAYS[dIdx]} ${j.jd} ${JALALI_MONTHS[j.jm - 1]}`;
 
-      const todaySec = Number(state.history[todayKey()] || 0);
-      const totalSec = Object.values(state.history).reduce((a, b) => a + Number(b || 0), 0);
-      const xp = Math.floor(totalSec / 12) + state.sessionsLog.length * 25 + state.tasks.filter(t => t.done).length * 15;
-      document.getElementById('streak-pill').textContent = `🔥 ${state.streak} روز`;
+      const todaySec = Number(acc.history[todayKey()] || 0);
+      const totalSec = Object.values(acc.history).reduce((a, b) => a + Number(b || 0), 0);
+      const xp = Math.floor(totalSec / 12) + acc.sessionsLog.length * 25 + acc.tasks.filter(t => t.done).length * 15;
+      document.getElementById('streak-pill').textContent = `🔥 ${acc.streak} روز`;
       document.getElementById('level-pill').textContent = `⚡ سطح ${Math.floor(xp / 250) + 1}`;
       document.getElementById('kpi-today').textContent = fmtSecSmart(todaySec);
-      document.getElementById('kpi-courses').textContent = String(state.courses.length);
-      document.getElementById('kpi-tasks').textContent = `${state.tasks.filter(t => t.done).length}/${state.tasks.length}`;
+      document.getElementById('kpi-courses').textContent = String(acc.courses.length);
+      document.getElementById('kpi-tasks').textContent = `${acc.tasks.filter(t => t.done).length}/${acc.tasks.length}`;
       document.getElementById('kpi-xp').textContent = String(xp);
 
-      const todayCourses = state.courses.filter(c => Number(c.day) === dIdx).sort((a, b) => b.priority - a.priority);
-      const picked = todayCourses[0] || [...state.courses].sort((a, b) => b.priority - a.priority)[0];
+      const todayCourses = acc.courses.filter(c => Number(c.day) === dIdx).sort((a, b) => b.priority - a.priority);
+      const picked = todayCourses[0] || [...acc.courses].sort((a, b) => b.priority - a.priority)[0];
       const hrs = picked ? recHours(Number(picked.priority)) : 0;
       document.getElementById('suggestion-subject').textContent = picked ? picked.subject : 'هنوز درسی ثبت نشده';
       document.getElementById('suggestion-tip').textContent = picked ? `پیشنهاد هوشمند: ${hrs} ساعت مطالعه روی «${picked.subject}».` : 'از تب «برنامه» درس‌هایت را اضافه کن.';
       document.getElementById('suggestion-hours').textContent = `${hrs}h`;
-      const pct = Math.min(100, Math.round((todaySec / (state.goalHours * 3600)) * 100));
+      const pct = Math.min(100, Math.round((todaySec / (acc.goalHours * 3600)) * 100));
       document.getElementById('goal-ring').style.strokeDashoffset = String(314.16 - (314.16 * pct) / 100);
       document.getElementById('goal-pct-label').textContent = `${pct}٪ هدف`;
 
       renderMissedBanner(); renderMissedList(); renderTasks(); renderFilterChips(); renderCourses();
-      renderSubjectSelects(); renderSessionHistory(); renderStats(); renderAlarms();
-      document.getElementById('quick-note').value = state.note;
+      renderSubjectSelects(); renderSessionHistory(); renderStats(); renderAlarms(); renderAccountsSection();
+      document.getElementById('quick-note').value = acc.note;
       updateNotifStatus();
     }
 
     function startSuggestedFocus() {
+      const acc = currentAccount(); if (!acc) return;
       switchTab('view-focus', 2);
-      const todayCourses = state.courses.filter(c => Number(c.day) === new Date().getDay()).sort((a, b) => b.priority - a.priority);
-      const picked = todayCourses[0] || [...state.courses].sort((a, b) => b.priority - a.priority)[0];
+      const todayCourses = acc.courses.filter(c => Number(c.day) === new Date().getDay()).sort((a, b) => b.priority - a.priority);
+      const picked = todayCourses[0] || [...acc.courses].sort((a, b) => b.priority - a.priority)[0];
       if (picked) jumpToSubjectFocus(picked.subject);
     }
 
     function renderTasks() {
-      document.getElementById('task-count-pill').textContent = `${state.tasks.filter(t => t.done).length}/${state.tasks.length}`;
+      const acc = currentAccount(); if (!acc) return;
+      document.getElementById('task-count-pill').textContent = `${acc.tasks.filter(t => t.done).length}/${acc.tasks.length}`;
       const el = document.getElementById('task-list');
-      el.innerHTML = state.tasks.length ? state.tasks.map(t => `<div class="item ${t.done ? 'done' : ''}"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;flex:1;"><input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask(${t.id})" style="width:auto;" /><strong>${t.text}</strong></label><button class="btn-ghost btn-danger" onclick="delTask(${t.id})">×</button></div>`).join('') : '<small style="color:var(--muted)">تسکی ثبت نشده است.</small>';
+      el.innerHTML = acc.tasks.length ? acc.tasks.map(t => `<div class="item ${t.done ? 'done' : ''}"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;flex:1;"><input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask(${t.id})" style="width:auto;" /><strong>${t.text}</strong></label><button class="btn-ghost btn-danger" onclick="delTask(${t.id})">×</button></div>`).join('') : '<small style="color:var(--muted)">تسکی ثبت نشده است.</small>';
     }
-    window.toggleTask = id => { state.tasks = state.tasks.map(t => t.id === id ? { ...t, done: !t.done } : t); localStorage.setItem(K.tasks, JSON.stringify(state.tasks)); renderAll(); };
-    window.delTask = id => { state.tasks = state.tasks.filter(t => t.id !== id); localStorage.setItem(K.tasks, JSON.stringify(state.tasks)); renderAll(); };
-    document.getElementById('add-task-btn').addEventListener('click', () => { const inp = document.getElementById('task-input'); if (!inp.value.trim()) return; state.tasks.unshift({ id: Date.now(), text: inp.value.trim(), done: false }); localStorage.setItem(K.tasks, JSON.stringify(state.tasks)); inp.value = ''; renderAll(); });
-    document.getElementById('quick-note').addEventListener('input', e => { state.note = e.target.value; localStorage.setItem(K.note, state.note); });
+    window.toggleTask = id => { const acc = currentAccount(); if (!acc) return; acc.tasks = acc.tasks.map(t => t.id === id ? { ...t, done: !t.done } : t); persistAccounts(); renderAll(); };
+    window.delTask = id => { const acc = currentAccount(); if (!acc) return; acc.tasks = acc.tasks.filter(t => t.id !== id); persistAccounts(); renderAll(); };
+    document.getElementById('add-task-btn').addEventListener('click', () => { const acc = currentAccount(), inp = document.getElementById('task-input'); if (!acc || !inp.value.trim()) return; acc.tasks.unshift({ id: Date.now(), text: inp.value.trim(), done: false }); persistAccounts(); inp.value = ''; renderAll(); });
+    document.getElementById('quick-note').addEventListener('input', e => { const acc = currentAccount(); if (!acc) return; acc.note = e.target.value; persistAccounts(); });
 
     function renderFilterChips() {
       const chips = [['all', 'همه'], ['6', 'شنبه'], ['0', 'یکشنبه'], ['1', 'دوشنبه'], ['2', 'سه‌شنبه'], ['3', 'چهارشنبه'], ['4', 'پنجشنبه'], ['5', 'جمعه']];
@@ -764,19 +821,21 @@
     }
     window.setFilter = v => { state.filterDay = v; renderFilterChips(); renderCourses(); };
     function renderCourses() {
-      document.getElementById('course-count').textContent = `${state.courses.length} درس`;
-      const rows = state.courses.filter(c => state.filterDay === 'all' || String(c.day) === state.filterDay).sort((a, b) => b.priority - a.priority);
+      const acc = currentAccount(); if (!acc) return;
+      document.getElementById('course-count').textContent = `${acc.courses.length} درس`;
+      const rows = acc.courses.filter(c => state.filterDay === 'all' || String(c.day) === state.filterDay).sort((a, b) => b.priority - a.priority);
       document.getElementById('schedule-list').innerHTML = rows.length ? rows.map(c => `<div class="item"><div><strong>${c.subject}</strong><br><small>${DAYS[c.day]} • ${recHours(Number(c.priority))} ساعت پیشنهادی</small></div><button class="btn-ghost btn-danger" onclick="delCourse(${c.id})">حذف</button></div>`).join('') : '<small style="color:var(--muted)">درسی در این فیلتر نیست.</small>';
     }
-    window.delCourse = id => { state.courses = state.courses.filter(c => c.id !== id); localStorage.setItem(K.courses, JSON.stringify(state.courses)); renderAll(); };
+    window.delCourse = id => { const acc = currentAccount(); if (!acc) return; acc.courses = acc.courses.filter(c => c.id !== id); persistAccounts(); renderAll(); };
     document.getElementById('add-course-btn').addEventListener('click', () => {
-      const subject = document.getElementById('subject-input').value.trim(); if (!subject) return;
-      state.courses.push({ id: Date.now(), day: Number(document.getElementById('day-select').value), subject, priority: Number(document.getElementById('priority-select').value) });
-      localStorage.setItem(K.courses, JSON.stringify(state.courses)); document.getElementById('subject-input').value = ''; renderAll();
+      const acc = currentAccount(), subject = document.getElementById('subject-input').value.trim(); if (!acc || !subject) return;
+      acc.courses.push({ id: Date.now(), day: Number(document.getElementById('day-select').value), subject, priority: Number(document.getElementById('priority-select').value) });
+      persistAccounts(); document.getElementById('subject-input').value = ''; renderAll();
     });
 
     function renderSubjectSelects() {
-      const custom = state.courses.map(c => c.subject).filter(s => !CORE_SUBJECTS.includes(s));
+      const acc = currentAccount(); if (!acc) return;
+      const custom = acc.courses.map(c => c.subject).filter(s => !CORE_SUBJECTS.includes(s));
       const all = [...CORE_SUBJECTS, ...new Set(custom)];
       ['focus-subject-select', 'alarm-subject'].forEach(id => {
         const sel = document.getElementById(id), prev = sel.value;
@@ -792,54 +851,54 @@
     document.getElementById('mode-deep').addEventListener('click', () => setTimerMode('deep', 60 * 60));
 
     function saveRun() {
-      const noteEl = document.getElementById('session-note-input'), sessionNote = noteEl.value.trim();
-      if (state.runElapsed < 1 && !sessionNote) { state.runElapsed = 0; return; }
+      const acc = currentAccount(), noteEl = document.getElementById('session-note-input'), sessionNote = noteEl.value.trim();
+      if (!acc || (state.runElapsed < 1 && !sessionNote)) { state.runElapsed = 0; return; }
       const duration = Math.max(state.runElapsed, 0), now = new Date(), k = todayKey(), j = getJalaliParts(now);
-      state.sessionsLog.unshift({
+      acc.sessionsLog.unshift({
         id: Date.now(), ts: now.getTime(), subject: document.getElementById('focus-subject-select').value || CORE_SUBJECTS[0],
         durationSec: duration, weekday: DAYS[now.getDay()], jalaliText: `${j.jd} ${JALALI_MONTHS[j.jm - 1]} ${j.jy}`,
         timeFa: now.toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
         note: sessionNote || 'بدون یادداشت'
       });
-      state.history[k] = Number(state.history[k] || 0) + duration;
-      if (duration > 0 && state.lastStudyDay !== k) {
+      acc.history[k] = Number(acc.history[k] || 0) + duration;
+      if (duration > 0 && acc.lastStudyDay !== k) {
         const y = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
-        state.streak = state.lastStudyDay === y ? state.streak + 1 : 1; state.lastStudyDay = k;
-        localStorage.setItem(K.streak, String(state.streak)); localStorage.setItem(K.lastStudyDay, k);
+        acc.streak = acc.lastStudyDay === y ? acc.streak + 1 : 1; acc.lastStudyDay = k;
       }
-      localStorage.setItem(K.sessionsLog, JSON.stringify(state.sessionsLog)); localStorage.setItem(K.history, JSON.stringify(state.history));
-      noteEl.value = ''; state.runElapsed = 0; renderAll();
+      persistAccounts(); noteEl.value = ''; state.runElapsed = 0; renderAll();
     }
     function stopTimer(save = false) { clearInterval(state.interval); state.interval = null; state.running = false; if (save) saveRun(); }
     function renderSessionHistory() {
-      document.getElementById('session-history-count').textContent = `${state.sessionsLog.length} جلسه`;
-      document.getElementById('session-history-list').innerHTML = state.sessionsLog.length ? state.sessionsLog.map(item => `
+      const acc = currentAccount(); if (!acc) return;
+      document.getElementById('session-history-count').textContent = `${acc.sessionsLog.length} جلسه`;
+      document.getElementById('session-history-list').innerHTML = acc.sessionsLog.length ? acc.sessionsLog.map(item => `
         <div class="session-card">
           <div class="session-top"><strong>📚 ${item.subject}</strong><div style="display:flex;align-items:center;gap:6px;"><span class="pill">${fmtSecSmart(item.durationSec)}</span><button class="btn-ghost btn-danger" onclick="delSession(${item.id})">حذف</button></div></div>
           <div class="session-meta"><span>📅 ${item.weekday}</span><span>🗓️ ${item.jalaliText || ''}</span><span>🕒 ${item.timeFa}</span></div>
           <div class="session-note">${item.note}</div>
         </div>`).join('') : '<small style="color:var(--muted)">هنوز جلسه‌ای ثبت نشده است.</small>';
     }
-    window.delSession = id => { state.sessionsLog = state.sessionsLog.filter(s => s.id !== id); localStorage.setItem(K.sessionsLog, JSON.stringify(state.sessionsLog)); renderAll(); };
+    window.delSession = id => { const acc = currentAccount(); if (!acc) return; acc.sessionsLog = acc.sessionsLog.filter(s => s.id !== id); persistAccounts(); renderAll(); };
     document.getElementById('timer-start').addEventListener('click', () => { if (state.running) return; state.running = true; state.interval = setInterval(() => { state.runElapsed += 1; if (state.mode === 'stopwatch') state.seconds += 1; else { state.seconds -= 1; if (state.seconds <= 0) { state.seconds = 0; stopTimer(true); } } document.getElementById('timer-display').textContent = fmtClock(state.seconds); }, 1000); });
     document.getElementById('timer-pause').addEventListener('click', () => stopTimer(true));
     document.getElementById('timer-reset').addEventListener('click', () => { stopTimer(false); state.runElapsed = 0; state.seconds = state.mode === 'pomodoro' ? 1500 : state.mode === 'deep' ? 3600 : 0; document.getElementById('timer-display').textContent = fmtClock(state.seconds); });
 
     document.querySelectorAll('[data-range]').forEach(btn => btn.addEventListener('click', () => { state.statsRange = btn.dataset.range; document.querySelectorAll('[data-range]').forEach(b => b.classList.toggle('active', b === btn)); renderStats(); }));
     function renderStats() {
+      const acc = currentAccount(); if (!acc) return;
       const daysCount = RANGE_DAYS[state.statsRange] || 1, cutoff = Date.now() - daysCount * 86400000;
       document.getElementById('stats-range-badge').textContent = RANGE_LABELS[state.statsRange];
-      const rows = state.sessionsLog.filter(s => (s.ts || s.id || 0) >= cutoff);
+      const rows = acc.sessionsLog.filter(s => (s.ts || s.id || 0) >= cutoff);
       const totalSec = rows.reduce((a, s) => a + Number(s.durationSec || 0), 0);
       document.getElementById('stats-total-pill').textContent = fmtSecSmart(totalSec);
       document.getElementById('stats-sessions').textContent = String(rows.length);
       document.getElementById('stats-avg').textContent = rows.length ? fmtSecSmart(Math.round(totalSec / rows.length)) : '0 ثانیه';
-      const top = [...state.courses].sort((a, b) => b.priority - a.priority)[0];
+      const top = [...acc.courses].sort((a, b) => b.priority - a.priority)[0];
       document.getElementById('stats-top').textContent = top ? top.subject : CORE_SUBJECTS[0];
       const spanMs = daysCount * 86400000, bucketMs = spanMs / 7, cols = [];
       for (let i = 0; i < 7; i++) {
         const start = Date.now() - spanMs + i * bucketMs, end = start + bucketMs;
-        const sec = state.sessionsLog.filter(s => { const t = s.ts || s.id || 0; return t >= start && t <= end; }).reduce((a, s) => a + Number(s.durationSec || 0), 0);
+        const sec = acc.sessionsLog.filter(s => { const t = s.ts || s.id || 0; return t >= start && t <= end; }).reduce((a, s) => a + Number(s.durationSec || 0), 0);
         cols.push({ lbl: daysCount === 1 ? `${i * 3}h` : new Date(end).toLocaleDateString('fa-IR', { month: 'numeric', day: 'numeric' }), sec });
       }
       const maxSec = Math.max(60, ...cols.map(c => c.sec));
@@ -862,77 +921,58 @@
     }
 
     function renderAlarms() {
-      document.getElementById('alarm-count-pill').textContent = `${state.alarms.length} آلارم`;
+      const acc = currentAccount(); if (!acc) return;
+      document.getElementById('alarm-count-pill').textContent = `${acc.alarms.length} آلارم`;
       const el = document.getElementById('alarm-list');
-      if (!state.alarms.length) { el.innerHTML = '<small style="color:var(--muted)">هنوز آلارمی نساخته‌اید.</small>'; return; }
-      el.innerHTML = state.alarms.map(a => `
-        <div class="alarm-card">
-          <div>
-            <div class="alarm-time-big">${a.time}</div>
-            <strong>${a.subject} — ${a.label || 'یادآور مطالعه'}</strong>
-            <div class="alarm-tags">
-              <span class="pill">${a.jalaliText}</span>
-              <span class="pill">اسنوز ${a.snooze} دقیقه</span>
-            </div>
-          </div>
-          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-            <button class="switch-btn ${a.enabled ? '' : 'off'}" onclick="toggleAlarm(${a.id})">${a.enabled ? 'فعال' : 'خاموش'}</button>
-            <button class="btn-ghost btn-danger" onclick="delAlarm(${a.id})">حذف</button>
-          </div>
-        </div>`).join('');
+      if (!acc.alarms.length) { el.innerHTML = '<small style="color:var(--muted)">هنوز آلارمی نساخته‌اید.</small>'; return; }
+      el.innerHTML = acc.alarms.map(a => `<div class="alarm-card"><div><div class="alarm-time-big">${a.time}</div><strong>${a.subject} — ${a.label || 'یادآور مطالعه'}</strong><div class="alarm-tags"><span class="pill">${a.jalaliText}</span><span class="pill">اسنوز ${a.snooze} دقیقه</span></div></div><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;"><button class="switch-btn ${a.enabled ? '' : 'off'}" onclick="toggleAlarm(${a.id})">${a.enabled ? 'فعال' : 'خاموش'}</button><button class="btn-ghost btn-danger" onclick="delAlarm(${a.id})">حذف</button></div></div>`).join('');
     }
-    window.toggleAlarm = id => { state.alarms = state.alarms.map(a => a.id === id ? { ...a, enabled: !a.enabled } : a); localStorage.setItem(K.alarms, JSON.stringify(state.alarms)); renderAlarms(); };
-    window.delAlarm = id => { state.alarms = state.alarms.filter(a => a.id !== id); localStorage.setItem(K.alarms, JSON.stringify(state.alarms)); renderAlarms(); };
+    window.toggleAlarm = id => { const acc = currentAccount(); if (!acc) return; acc.alarms = acc.alarms.map(a => a.id === id ? { ...a, enabled: !a.enabled } : a); persistAccounts(); renderAlarms(); };
+    window.delAlarm = id => { const acc = currentAccount(); if (!acc) return; acc.alarms = acc.alarms.filter(a => a.id !== id); persistAccounts(); renderAlarms(); };
 
     document.getElementById('add-alarm-btn').addEventListener('click', async () => {
-      const jy = Number(document.getElementById('jalali-year').value);
-      const jm = Number(document.getElementById('jalali-month').value);
-      const jd = Number(document.getElementById('jalali-day').value);
-      const time = document.getElementById('alarm-time').value;
+      const acc = currentAccount(); if (!acc) return;
+      const jy = Number(document.getElementById('jalali-year').value), jm = Number(document.getElementById('jalali-month').value), jd = Number(document.getElementById('jalali-day').value), time = document.getElementById('alarm-time').value;
       if (!time) return;
       if ('Notification' in window && Notification.permission === 'default') { await Notification.requestPermission(); updateNotifStatus(); }
-      const jalaliKey = `${jy}-${String(jm).padStart(2, '0')}-${String(jd).padStart(2, '0')}`;
-      state.alarms.unshift({
-        id: Date.now(), jy, jm, jd, jalaliKey, jalaliText: `${jd} ${JALALI_MONTHS[jm - 1]} ${jy}`,
-        time, enabled: true,
-        subject: document.getElementById('alarm-subject').value,
-        snooze: Number(document.getElementById('alarm-snooze').value || 10),
-        vibration: document.getElementById('alarm-vibration').value,
-        sound: document.getElementById('alarm-sound').value,
+      acc.alarms.unshift({
+        id: Date.now(), jy, jm, jd, jalaliKey: `${jy}-${String(jm).padStart(2, '0')}-${String(jd).padStart(2, '0')}`,
+        jalaliText: `${jd} ${JALALI_MONTHS[jm - 1]} ${jy}`, time, enabled: true,
+        subject: document.getElementById('alarm-subject').value, snooze: Number(document.getElementById('alarm-snooze').value || 10),
+        vibration: document.getElementById('alarm-vibration').value, sound: document.getElementById('alarm-sound').value,
         label: document.getElementById('alarm-label').value.trim()
       });
-      localStorage.setItem(K.alarms, JSON.stringify(state.alarms));
-      document.getElementById('alarm-label').value = ''; renderAlarms();
+      persistAccounts(); document.getElementById('alarm-label').value = ''; renderAlarms();
     });
 
     document.getElementById('test-alarm-btn').addEventListener('click', async () => {
+      const acc = currentAccount();
       if ('Notification' in window && Notification.permission === 'default') { await Notification.requestPermission(); updateNotifStatus(); }
-      triggerAlarmFeedback(`آلارم ${state.name || 'Plan'} 🔔`, 'تست ویبره و صدای انتخاب‌شده انجام شد.', document.getElementById('alarm-vibration').value, document.getElementById('alarm-sound').value);
+      triggerAlarmFeedback(`آلارم ${acc?.name || 'Plan'} 🔔`, 'تست ویبره و صدای انتخاب‌شده انجام شد.', document.getElementById('alarm-vibration').value, document.getElementById('alarm-sound').value);
     });
 
     setInterval(() => {
       localStorage.setItem(K.lastSeenTs, String(Date.now()));
-      if (!state.alarms.length || !state.name) return;
+      const acc = currentAccount(); if (!acc || !acc.alarms.length) return;
       const now = new Date(), j = getJalaliParts(now), hm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-      const stamp = `${j.key}_${hm}`;
+      const stamp = `${acc.id}_${j.key}_${hm}`;
       if (localStorage.getItem(K.lastAlarmFire) === stamp) return;
-      const hit = state.alarms.find(a => a.enabled && a.jalaliKey === j.key && a.time === hm);
-      if (hit) {
-        localStorage.setItem(K.lastAlarmFire, stamp);
-        triggerAlarmFeedback(`سلام ${state.name} ⏰`, `${hit.subject} — ${hit.label || 'وقت مطالعه است'} (${hit.jalaliText} • ${hm})`, hit.vibration, hit.sound);
-      }
+      const hit = acc.alarms.find(a => a.enabled && a.jalaliKey === j.key && a.time === hm);
+      if (hit) { localStorage.setItem(K.lastAlarmFire, stamp); triggerAlarmFeedback(`سلام ${acc.name} ⏰`, `${hit.subject} — ${hit.label || 'وقت مطالعه است'} (${hit.jalaliText} • ${hm})`, hit.vibration, hit.sound); }
     }, 15000);
 
     document.getElementById('login-btn').addEventListener('click', () => {
       const name = document.getElementById('user-name-input').value.trim(); if (!name) return;
-      state.name = name; state.goalHours = Math.max(1, Math.min(8, Number(document.getElementById('goal-hours-input').value || 4)));
-      localStorage.setItem(K.name, name); localStorage.setItem(K.goal, String(state.goalHours));
-      checkMissedAlarmsOnOpen(); renderAll();
+      const newAcc = createEmptyAccount(`acc_${Date.now()}`, name, document.getElementById('goal-hours-input').value);
+      state.accounts.unshift(newAcc); state.activeAccountId = newAcc.id; persistAccounts(); checkMissedAlarmsOnOpen(); renderAll();
     });
-    document.getElementById('logout-btn').addEventListener('click', () => { localStorage.removeItem(K.name); state.name = ''; renderAll(); });
+    document.getElementById('logout-btn').addEventListener('click', () => {
+      if (state.running) stopTimer(true);
+      state.activeAccountId = ''; localStorage.removeItem(K.activeAccountId); renderAll();
+    });
     document.getElementById('export-btn').addEventListener('click', () => {
-      const blob = new Blob([JSON.stringify({ name: state.name, goalHours: state.goalHours, courses: state.courses, tasks: state.tasks, note: state.note, history: state.history, sessionsLog: state.sessionsLog, alarms: state.alarms, missedAlarms: state.missedAlarms, streak: state.streak }, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'plan-backup.json'; a.click();
+      const blob = new Blob([JSON.stringify({ activeAccountId: state.activeAccountId, accounts: state.accounts }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'plan-accounts-backup.json'; a.click();
     });
 
     function updateNotifStatus() {
