@@ -104,7 +104,7 @@
 
     header {
       display: flex; justify-content: space-between; align-items: center;
-      gap: 12px; padding: 14px 18px; margin-bottom: 16px; flex-wrap: wrap;
+      gap: 12px; padding: 14px 18px; margin-bottom: 14px; flex-wrap: wrap;
     }
     .brand { display: flex; align-items: center; gap: 12px; }
     .logo {
@@ -128,6 +128,14 @@
       border: 1px solid var(--glass-border); color: var(--text); font-size: 12px; font-weight: 700;
     }
 
+    .missed-banner {
+      padding: 14px 16px; margin-bottom: 14px;
+      border-right: 4px solid var(--danger);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .missed-banner strong { font-size: 14px; display: block; margin-bottom: 3px; }
+    .missed-banner small { color: var(--muted); font-size: 12px; }
+
     .view { display: none; animation: viewIn 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
     .view.active { display: block; }
     @keyframes viewIn {
@@ -136,7 +144,8 @@
     }
 
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-    @media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    @media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } .grid-4 { grid-template-columns: repeat(2, 1fr); } }
 
     .card { padding: 20px; margin-bottom: 14px; }
     .card-head {
@@ -167,7 +176,7 @@
     @media (max-width: 720px) { .kpi-row { grid-template-columns: repeat(2, 1fr); } }
     .kpi { padding: 14px; border-radius: 16px; background: var(--tile-bg); border: 1px solid var(--glass-border); }
     .kpi span { font-size: 11px; color: var(--muted); }
-    .kpi strong { display: block; font-size: 19px; font-weight: 800; margin-top: 4px; }
+    .kpi strong { display: block; font-size: 16px; font-weight: 800; margin-top: 4px; }
 
     .quote-banner {
       margin-top: 14px; padding: 14px 16px; border-radius: 16px;
@@ -187,6 +196,7 @@
       padding: 9px 13px; border-radius: 13px; font-weight: 600; font-size: 12px; color: var(--text);
       background: var(--tile-bg); border: 1px solid var(--glass-border);
     }
+    .btn-ghost.active { background: var(--accent-soft); border-color: var(--accent); font-weight: 800; }
     .btn-danger { background: var(--danger-soft); color: var(--danger); border: 1px solid rgba(225, 91, 100, 0.25); }
 
     input, select, textarea {
@@ -207,6 +217,7 @@
     .item {
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
       padding: 12px 14px; border-radius: 15px; background: var(--tile-bg); border: 1px solid var(--glass-border);
+      flex-wrap: wrap;
     }
     .item.done strong { text-decoration: line-through; opacity: 0.55; }
     .item small { color: var(--muted); font-size: 11px; }
@@ -235,7 +246,7 @@
 
     .bars {
       display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px;
-      align-items: end; height: 150px; padding: 14px; border-radius: 16px; background: var(--tile-bg);
+      align-items: end; height: 155px; padding: 14px; border-radius: 16px; background: var(--tile-bg);
     }
     .bar-col { display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
     .bar-fill { width: 100%; max-width: 28px; border-radius: 9px 9px 4px 4px; background: linear-gradient(180deg, var(--pastel-lav), var(--accent)); min-height: 6px; }
@@ -310,6 +321,14 @@
         </div>
       </header>
 
+      <div id="missed-banner" class="glass missed-banner hidden">
+        <div>
+          <strong id="missed-title">یک آلارم از دست رفته دارید</strong>
+          <small id="missed-details"></small>
+        </div>
+        <button id="dismiss-missed-btn" class="btn-ghost btn-danger">متوجه شدم</button>
+      </div>
+
       <!-- 1. HOME -->
       <section id="view-home" class="view active">
         <div class="glass card">
@@ -336,7 +355,7 @@
           </div>
 
           <div class="kpi-row">
-            <div class="kpi"><span>مطالعه امروز</span><strong id="kpi-today">0m</strong></div>
+            <div class="kpi"><span>مطالعه امروز</span><strong id="kpi-today">0 ثانیه</strong></div>
             <div class="kpi"><span>کل درس‌ها</span><strong id="kpi-courses">0</strong></div>
             <div class="kpi"><span>تسک‌های انجام‌شده</span><strong id="kpi-tasks">0/0</strong></div>
             <div class="kpi"><span>امتیاز XP</span><strong id="kpi-xp">0</strong></div>
@@ -437,21 +456,52 @@
       <section id="view-stats" class="view">
         <div class="glass card">
           <div class="card-head">
-            <h3>نمودار مطالعه ۷ روز اخیر</h3>
-            <span class="pill" id="stats-total-pill">0 دقیقه</span>
+            <h3>آمار دقیق مطالعه</h3>
+            <span class="pill" id="stats-range-badge">۱ روز اخیر</span>
+          </div>
+          <div class="grid-4" style="margin-bottom:14px;">
+            <button class="btn-ghost active" data-range="1d">۱ روز</button>
+            <button class="btn-ghost" data-range="1m">۱ ماه</button>
+            <button class="btn-ghost" data-range="3m">۳ ماه</button>
+            <button class="btn-ghost" data-range="1y">۱ سال اخیر</button>
           </div>
           <div class="bars" id="weekly-bars"></div>
           <div class="kpi-row">
-            <div class="kpi"><span>جلسات ثبت‌شده</span><strong id="stats-sessions">0</strong></div>
-            <div class="kpi"><span>میانگین جلسه</span><strong id="stats-avg">0m</strong></div>
+            <div class="kpi"><span>مجموع بازه</span><strong id="stats-total-pill">0 ثانیه</strong></div>
+            <div class="kpi"><span>جلسات بازه</span><strong id="stats-sessions">0</strong></div>
+            <div class="kpi"><span>میانگین جلسه</span><strong id="stats-avg">0 ثانیه</strong></div>
             <div class="kpi"><span>درس اولویت‌دار</span><strong id="stats-top" style="font-size:14px;">—</strong></div>
-            <div class="kpi"><span>هدف روزانه</span><strong id="stats-goal">4h</strong></div>
           </div>
         </div>
       </section>
 
       <!-- 5. SETTINGS -->
       <section id="view-settings" class="view">
+        <div class="glass card">
+          <div class="card-head"><h3>آلارم روز، ساعت و شنبه</h3><span class="pill">ویبره + نوتیف</span></div>
+          <div class="grid-2" style="margin-bottom:10px;">
+            <select id="alarm-day">
+              <option value="6">شنبه</option>
+              <option value="0">یکشنبه</option>
+              <option value="1">دوشنبه</option>
+              <option value="2">سه‌شنبه</option>
+              <option value="3">چهارشنبه</option>
+              <option value="4">پنجشنبه</option>
+              <option value="5">جمعه</option>
+            </select>
+            <input id="alarm-time" type="time" value="10:00" />
+          </div>
+          <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+            <input id="alarm-label" type="text" placeholder="عنوان آلارم (مثلاً: شروع مطالعه ریاضی)" style="flex:1;min-width:180px;" />
+            <button id="add-alarm-btn" class="btn">ثبت آلارم</button>
+            <button id="test-alarm-btn" class="btn-ghost">تست ویبره و زنگ</button>
+          </div>
+          <small style="color:var(--muted);display:block;margin-bottom:10px;">
+            اگر در زمان آلارم سایت بسته باشد، در ورود بعدی با نام شما پیام «یک آلارم از دست رفته دارید» نمایش داده می‌شود.
+          </small>
+          <div id="alarm-list" class="list"></div>
+        </div>
+
         <div class="glass card">
           <div class="card-head"><h3>تنظیمات و تم</h3><span class="pill">Plan</span></div>
           <div class="item">
@@ -462,11 +512,11 @@
             </div>
           </div>
           <div class="item" style="margin-top:8px;">
-            <div><strong>نوتیفیکیشن ساعت ۱۰ صبح</strong><br><small id="notif-status">بررسی نشده</small></div>
+            <div><strong>مجوز نوتیفیکیشن مرورگر</strong><br><small id="notif-status">بررسی نشده</small></div>
             <button id="notif-btn" class="btn-ghost">فعال‌سازی</button>
           </div>
           <div class="item" style="margin-top:8px;flex-wrap:wrap;">
-            <div><strong>پشتیبان‌گیری اطلاعات</strong><br><small>خروجی JSON شامل تاریخچه و یادداشت جلسات</small></div>
+            <div><strong>پشتیبان‌گیری اطلاعات</strong><br><small>خروجی JSON شامل تاریخچه، آلارم‌ها و یادداشت جلسات</small></div>
             <div style="display:flex;gap:6px;">
               <button id="export-btn" class="btn-ghost">دانلود بکاپ</button>
               <button id="logout-btn" class="btn-ghost btn-danger">خروج</button>
@@ -505,25 +555,21 @@
 
   <script>
     const CORE_SUBJECTS = [
-      'ریاضی',
-      'علوم',
-      'فارسی',
-      'نگارش و ادبیات',
-      'مطالعات اجتماعی',
-      'عربی',
-      'زبان انگلیسی',
-      'تفکر و سواد رسانه‌ای',
-      'کار و فناوری'
+      'ریاضی', 'علوم', 'فارسی', 'نگارش و ادبیات', 'مطالعات اجتماعی',
+      'عربی', 'زبان انگلیسی', 'تفکر و سواد رسانه‌ای', 'کار و فناوری'
     ];
 
     const K = {
       name: 'plan_v2_name', goal: 'plan_v2_goal', courses: 'plan_v2_courses',
       tasks: 'plan_v2_tasks', note: 'plan_v2_note', history: 'plan_v2_history',
-      sessionsLog: 'plan_v3_sessions_log', sessions: 'plan_v2_sessions',
+      sessionsLog: 'plan_v3_sessions_log', alarms: 'plan_v4_alarms',
+      missedAlarms: 'plan_v4_missed_alarms', lastSeenTs: 'plan_v4_last_seen_ts',
       streak: 'plan_v2_streak', lastStudyDay: 'plan_v2_last_study_day',
-      theme: 'plan_pastel_theme', lastNotif: 'plan_v2_last_notif'
+      theme: 'plan_pastel_theme', lastAlarmFire: 'plan_v4_last_alarm_fire'
     };
     const DAYS = { 6: 'شنبه', 0: 'یکشنبه', 1: 'دوشنبه', 2: 'سه‌شنبه', 3: 'چهارشنبه', 4: 'پنجشنبه', 5: 'جمعه' };
+    const RANGE_LABELS = { '1d': '۱ روز اخیر', '1m': '۱ ماه اخیر', '3m': '۳ ماه اخیر', '1y': '۱ سال اخیر' };
+    const RANGE_DAYS = { '1d': 1, '1m': 30, '3m': 90, '1y': 365 };
     const QUOTES = [
       'یک ساعت تمرکز واقعی از سه ساعت ورق زدن بی‌هدف باارزش‌تر است.',
       'استمرار کوچک هر روز، نتیجه بزرگی که در شب امتحان می‌خواهی می‌سازد.',
@@ -539,10 +585,12 @@
       note: localStorage.getItem(K.note) || '',
       history: JSON.parse(localStorage.getItem(K.history) || '{}'),
       sessionsLog: JSON.parse(localStorage.getItem(K.sessionsLog) || '[]'),
-      sessions: Number(localStorage.getItem(K.sessions) || 0),
+      alarms: JSON.parse(localStorage.getItem(K.alarms) || '[]'),
+      missedAlarms: JSON.parse(localStorage.getItem(K.missedAlarms) || '[]'),
       streak: Number(localStorage.getItem(K.streak) || 0),
       lastStudyDay: localStorage.getItem(K.lastStudyDay) || '',
       theme: localStorage.getItem(K.theme) || 'light',
+      statsRange: '1d',
       filterDay: 'all', quoteIdx: 0, mode: 'stopwatch',
       running: false, seconds: 0, runElapsed: 0, interval: null, deferredPrompt: null
     };
@@ -569,24 +617,89 @@
     document.querySelectorAll('.dock-item').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.target, Number(b.dataset.index))));
 
     function recHours(p) { return p === 3 ? 4 : p === 2 ? 2 : 1; }
-    function fmtMin(sec) {
-      const m = Math.floor(sec / 60);
-      return m < 60 ? `${m} دقیقه` : `${(m / 60).toFixed(1)} ساعت`;
+
+    function fmtSecSmart(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      if (s < 60) return `${s} ثانیه`;
+      const m = Math.floor(s / 60);
+      const remS = s % 60;
+      if (s < 3600) return remS ? `${m} دقیقه و ${remS} ثانیه` : `${m} دقیقه`;
+      const h = Math.floor(s / 3600);
+      const remM = Math.floor((s % 3600) / 60);
+      return `${h} ساعت و ${remM} دقیقه و ${remS} ثانیه`;
     }
-    function fmtDurationDetailed(sec) {
-      const h = Math.floor(sec / 3600);
-      const m = Math.floor((sec % 3600) / 60);
-      const s = sec % 60;
-      const parts = [];
-      if (h) parts.push(`${h} ساعت`);
-      if (m) parts.push(`${m} دقیقه`);
-      if (s || !parts.length) parts.push(`${s} ثانیه`);
-      return parts.join(' و ');
-    }
+
     function nextQuote() {
       state.quoteIdx = (state.quoteIdx + 1) % QUOTES.length;
       document.getElementById('quote-text').textContent = QUOTES[state.quoteIdx];
     }
+
+    // Missed alarms detection when reopening the site
+    function checkMissedAlarmsOnOpen() {
+      const now = new Date();
+      const nowTs = now.getTime();
+      const lastSeen = Number(localStorage.getItem(K.lastSeenTs) || 0);
+
+      if (lastSeen > 0 && nowTs > lastSeen && state.alarms.length) {
+        const lookbackMs = Math.min(nowTs - lastSeen, 7 * 86400000);
+        const stepMs = 60000;
+        const existingKeys = new Set(state.missedAlarms.map(m => m.key));
+        const added = [];
+
+        for (let t = lastSeen + stepMs; t <= nowTs; t += stepMs) {
+          const dt = new Date(t);
+          const day = dt.getDay();
+          const hm = `${String(dt.getHours()).padStart(2, '0')}:${String(dt.getMinutes()).padStart(2, '0')}`;
+          const dateKey = dt.toISOString().slice(0, 10);
+
+          for (const alarm of state.alarms) {
+            if (Number(alarm.day) === day && alarm.time === hm) {
+              const key = `${alarm.id}_${dateKey}_${hm}`;
+              if (!existingKeys.has(key)) {
+                existingKeys.add(key);
+                added.push({
+                  key,
+                  day,
+                  time: hm,
+                  label: alarm.label || 'یادآور مطالعه',
+                  dateFa: dt.toLocaleDateString('fa-IR', { weekday: 'long', month: 'long', day: 'numeric' })
+                });
+              }
+            }
+          }
+        }
+
+        if (added.length) {
+          state.missedAlarms = [...added, ...state.missedAlarms];
+          localStorage.setItem(K.missedAlarms, JSON.stringify(state.missedAlarms));
+        }
+      }
+
+      localStorage.setItem(K.lastSeenTs, String(nowTs));
+    }
+
+    function renderMissedBanner() {
+      const banner = document.getElementById('missed-banner');
+      if (!state.name || !state.missedAlarms.length) {
+        banner.classList.add('hidden');
+        return;
+      }
+      const count = state.missedAlarms.length;
+      const first = state.missedAlarms[0];
+      document.getElementById('missed-title').textContent =
+        count === 1
+          ? `${state.name}، یک آلارم از دست رفته دارید`
+          : `${state.name}، ${count} آلارم از دست رفته دارید`;
+      document.getElementById('missed-details').textContent =
+        `آخرین مورد: ${first.label} (${first.dateFa} - ساعت ${first.time})`;
+      banner.classList.remove('hidden');
+    }
+
+    document.getElementById('dismiss-missed-btn').addEventListener('click', () => {
+      state.missedAlarms = [];
+      localStorage.setItem(K.missedAlarms, '[]');
+      renderMissedBanner();
+    });
 
     function renderAll() {
       if (!state.name) {
@@ -607,12 +720,12 @@
 
       const todaySec = Number(state.history[todayKey()] || 0);
       const totalSec = Object.values(state.history).reduce((a, b) => a + Number(b || 0), 0);
-      const xp = Math.floor(totalSec / 60) * 5 + state.sessionsLog.length * 25 + state.tasks.filter(t => t.done).length * 15;
+      const xp = Math.floor(totalSec / 12) + state.sessionsLog.length * 25 + state.tasks.filter(t => t.done).length * 15;
       const level = Math.floor(xp / 250) + 1;
 
       document.getElementById('streak-pill').textContent = `🔥 ${state.streak} روز`;
       document.getElementById('level-pill').textContent = `⚡ سطح ${level}`;
-      document.getElementById('kpi-today').textContent = fmtMin(todaySec);
+      document.getElementById('kpi-today').textContent = fmtSecSmart(todaySec);
       document.getElementById('kpi-courses').textContent = String(state.courses.length);
       document.getElementById('kpi-tasks').textContent = `${state.tasks.filter(t => t.done).length}/${state.tasks.length}`;
       document.getElementById('kpi-xp').textContent = String(xp);
@@ -631,12 +744,14 @@
       document.getElementById('goal-ring').style.strokeDashoffset = String(314.16 - (314.16 * pct) / 100);
       document.getElementById('goal-pct-label').textContent = `${pct}٪ هدف`;
 
+      renderMissedBanner();
       renderTasks();
       renderFilterChips();
       renderCourses();
       renderFocusSelect();
       renderSessionHistory();
-      renderStats(totalSec);
+      renderStats();
+      renderAlarms();
       document.getElementById('quick-note').value = state.note;
       updateNotifStatus();
     }
@@ -743,7 +858,7 @@
     function saveRun() {
       const noteEl = document.getElementById('session-note-input');
       const sessionNote = noteEl.value.trim();
-      if (state.runElapsed < 5 && !sessionNote) { state.runElapsed = 0; return; }
+      if (state.runElapsed < 1 && !sessionNote) { state.runElapsed = 0; return; }
       const duration = Math.max(state.runElapsed, 0);
       const now = new Date();
       const k = todayKey();
@@ -751,17 +866,17 @@
 
       const record = {
         id: Date.now(),
+        ts: now.getTime(),
         subject,
         durationSec: duration,
         weekday: DAYS[now.getDay()],
         dateFa: now.toLocaleDateString('fa-IR', { year: 'numeric', month: 'long', day: 'numeric' }),
-        timeFa: now.toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' }),
+        timeFa: now.toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
         note: sessionNote || 'بدون یادداشت'
       };
 
       state.sessionsLog.unshift(record);
       state.history[k] = Number(state.history[k] || 0) + duration;
-      state.sessions = state.sessionsLog.length;
 
       if (duration > 0 && state.lastStudyDay !== k) {
         const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
@@ -773,7 +888,6 @@
 
       localStorage.setItem(K.sessionsLog, JSON.stringify(state.sessionsLog));
       localStorage.setItem(K.history, JSON.stringify(state.history));
-      localStorage.setItem(K.sessions, String(state.sessions));
       noteEl.value = '';
       state.runElapsed = 0;
       renderAll();
@@ -796,7 +910,7 @@
           <div class="session-top">
             <strong>📚 ${item.subject}</strong>
             <div style="display:flex;align-items:center;gap:6px;">
-              <span class="pill">${fmtDurationDetailed(item.durationSec)}</span>
+              <span class="pill">${fmtSecSmart(item.durationSec)}</span>
               <button class="btn-ghost btn-danger" onclick="delSession(${item.id})">حذف</button>
             </div>
           </div>
@@ -810,9 +924,7 @@
     }
     window.delSession = id => {
       state.sessionsLog = state.sessionsLog.filter(s => s.id !== id);
-      state.sessions = state.sessionsLog.length;
       localStorage.setItem(K.sessionsLog, JSON.stringify(state.sessionsLog));
-      localStorage.setItem(K.sessions, String(state.sessions));
       renderAll();
     };
 
@@ -833,25 +945,129 @@
       document.getElementById('timer-display').textContent = fmtClock(state.seconds);
     });
 
-    function renderStats(totalSec) {
-      const count = state.sessionsLog.length;
-      document.getElementById('stats-total-pill').textContent = fmtMin(totalSec);
+    document.querySelectorAll('[data-range]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.statsRange = btn.dataset.range;
+        document.querySelectorAll('[data-range]').forEach(b => b.classList.toggle('active', b === btn));
+        renderStats();
+      });
+    });
+
+    function renderStats() {
+      const daysCount = RANGE_DAYS[state.statsRange] || 1;
+      const cutoff = Date.now() - daysCount * 86400000;
+      document.getElementById('stats-range-badge').textContent = RANGE_LABELS[state.statsRange];
+
+      const filteredSessions = state.sessionsLog.filter(s => (s.ts || s.id || 0) >= cutoff);
+      const totalSec = filteredSessions.reduce((acc, s) => acc + Number(s.durationSec || 0), 0);
+      const count = filteredSessions.length;
+
+      document.getElementById('stats-total-pill').textContent = fmtSecSmart(totalSec);
       document.getElementById('stats-sessions').textContent = String(count);
-      document.getElementById('stats-avg').textContent = count ? fmtMin(Math.round(totalSec / count)) : '0m';
-      document.getElementById('stats-goal').textContent = `${state.goalHours}h`;
+      document.getElementById('stats-avg').textContent = count ? fmtSecSmart(Math.round(totalSec / count)) : '0 ثانیه';
       const top = [...state.courses].sort((a, b) => b.priority - a.priority)[0];
       document.getElementById('stats-top').textContent = top ? top.subject : CORE_SUBJECTS[0];
 
-      const bars = document.getElementById('weekly-bars');
-      const days = [];
-      for (let i = 6; i >= 0; i--) {
-        const dt = new Date(Date.now() - i * 86400000);
-        const key = dt.toISOString().slice(0, 10);
-        days.push({ lbl: DAYS[dt.getDay()].slice(0, 2), sec: Number(state.history[key] || 0) });
+      const buckets = 7;
+      const spanMs = daysCount * 86400000;
+      const bucketMs = spanMs / buckets;
+      const cols = [];
+      for (let i = 0; i < buckets; i++) {
+        const start = Date.now() - spanMs + i * bucketMs;
+        const end = start + bucketMs;
+        const sec = state.sessionsLog
+          .filter(s => { const t = s.ts || s.id || 0; return t >= start && t <= end; })
+          .reduce((a, s) => a + Number(s.durationSec || 0), 0);
+        const lbl = daysCount === 1 ? `${i * 3}h` : new Date(end).toLocaleDateString('fa-IR', { month: 'numeric', day: 'numeric' });
+        cols.push({ lbl, sec });
       }
-      const maxSec = Math.max(3600, ...days.map(d => d.sec));
-      bars.innerHTML = days.map(d => `<div class="bar-col"><div class="bar-fill" style="height:${Math.max(8, Math.round((d.sec / maxSec) * 100))}%"></div><span>${d.lbl}</span></div>`).join('');
+      const maxSec = Math.max(60, ...cols.map(c => c.sec));
+      document.getElementById('weekly-bars').innerHTML = cols.map(c =>
+        `<div class="bar-col"><div class="bar-fill" style="height:${Math.max(8, Math.round((c.sec / maxSec) * 100))}%"></div><span>${c.lbl}</span></div>`
+      ).join('');
     }
+
+    function triggerAlarmFeedback(title, body) {
+      if (navigator.vibrate) {
+        try { navigator.vibrate([400, 200, 400, 200, 600]); } catch (_) {}
+      }
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(660, ctx.currentTime);
+        gain.gain.setValueAtTime(0.12, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 1.1);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + 1.1);
+      } catch (_) {}
+      if ('Notification' in window && Notification.permission === 'granted') {
+        new Notification(title, { body, vibrate: [400, 200, 400] });
+      }
+    }
+
+    function renderAlarms() {
+      const el = document.getElementById('alarm-list');
+      if (!state.alarms.length) {
+        el.innerHTML = '<small style="color:var(--muted)">آلارمی ثبت نشده است (مثلاً شنبه ساعت ۱۰:۰۰).</small>';
+        return;
+      }
+      el.innerHTML = state.alarms.map(a => `
+        <div class="item">
+          <div>
+            <strong>⏰ ${a.label || 'یادآور مطالعه'}</strong><br>
+            <small>روز: ${DAYS[a.day]} • ساعت: ${a.time}</small>
+          </div>
+          <button class="btn-ghost btn-danger" onclick="delAlarm(${a.id})">حذف</button>
+        </div>`).join('');
+    }
+    window.delAlarm = id => {
+      state.alarms = state.alarms.filter(a => a.id !== id);
+      localStorage.setItem(K.alarms, JSON.stringify(state.alarms));
+      renderAlarms();
+    };
+
+    document.getElementById('add-alarm-btn').addEventListener('click', async () => {
+      const day = Number(document.getElementById('alarm-day').value);
+      const time = document.getElementById('alarm-time').value;
+      const label = document.getElementById('alarm-label').value.trim();
+      if (!time) return;
+      if ('Notification' in window && Notification.permission === 'default') {
+        await Notification.requestPermission();
+        updateNotifStatus();
+      }
+      state.alarms.push({ id: Date.now(), day, time, label });
+      localStorage.setItem(K.alarms, JSON.stringify(state.alarms));
+      document.getElementById('alarm-label').value = '';
+      renderAlarms();
+    });
+
+    document.getElementById('test-alarm-btn').addEventListener('click', async () => {
+      if ('Notification' in window && Notification.permission === 'default') {
+        await Notification.requestPermission();
+        updateNotifStatus();
+      }
+      triggerAlarmFeedback('آلارم Plan 🔔', 'تست ویبره و نوتیفیکیشن با موفقیت انجام شد.');
+    });
+
+    setInterval(() => {
+      localStorage.setItem(K.lastSeenTs, String(Date.now()));
+      if (!state.alarms.length || !state.name) return;
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      const hm = `${hh}:${mm}`;
+      const d = now.getDay();
+      const stamp = `${todayKey()}_${d}_${hm}`;
+      if (localStorage.getItem(K.lastAlarmFire) === stamp) return;
+
+      const hit = state.alarms.find(a => Number(a.day) === d && a.time === hm);
+      if (hit) {
+        localStorage.setItem(K.lastAlarmFire, stamp);
+        triggerAlarmFeedback(`سلام ${state.name} ⏰`, `${hit.label || 'وقت مطالعه است'} (${DAYS[d]} ${hm})`);
+      }
+    }, 15000);
 
     document.getElementById('login-btn').addEventListener('click', () => {
       const name = document.getElementById('user-name-input').value.trim();
@@ -859,6 +1075,7 @@
       if (!name) return;
       state.name = name; state.goalHours = goal;
       localStorage.setItem(K.name, name); localStorage.setItem(K.goal, String(goal));
+      checkMissedAlarmsOnOpen();
       renderAll();
     });
 
@@ -868,7 +1085,7 @@
       const blob = new Blob([JSON.stringify({
         name: state.name, goalHours: state.goalHours, courses: state.courses,
         tasks: state.tasks, note: state.note, history: state.history,
-        sessionsLog: state.sessionsLog, streak: state.streak
+        sessionsLog: state.sessionsLog, alarms: state.alarms, missedAlarms: state.missedAlarms, streak: state.streak
       }, null, 2)], { type: 'application/json' });
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'plan-backup.json'; a.click();
     });
@@ -876,18 +1093,9 @@
     function updateNotifStatus() {
       const el = document.getElementById('notif-status');
       if (!('Notification' in window)) { el.textContent = 'پشتیبانی نمی‌شود'; return; }
-      el.textContent = Notification.permission === 'granted' ? 'فعال (هنگام باز بودن در ساعت ۱۰ صبح)' : Notification.permission === 'denied' ? 'مسدود در مرورگر' : 'غیرفعال';
+      el.textContent = Notification.permission === 'granted' ? 'فعال (هنگام باز بودن اپ نوتیف و ویبره ارسال می‌شود)' : Notification.permission === 'denied' ? 'مسدود در مرورگر' : 'غیرفعال';
     }
     document.getElementById('notif-btn').addEventListener('click', async () => { if ('Notification' in window) { await Notification.requestPermission(); updateNotifStatus(); } });
-
-    setInterval(() => {
-      if (!('Notification' in window) || Notification.permission !== 'granted' || !state.name) return;
-      const now = new Date(); const k = todayKey();
-      if (now.getHours() === 10 && localStorage.getItem(K.lastNotif) !== k) {
-        new Notification(`سلام ${state.name} 👋`, { body: 'وقت بررسی برنامه درسی امروزت در Plan است!' });
-        localStorage.setItem(K.lastNotif, k);
-      }
-    }, 60000);
 
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
     const installBanner = document.getElementById('install-banner');
@@ -903,6 +1111,7 @@
       installBanner.style.display = 'flex';
     }
 
+    checkMissedAlarmsOnOpen();
     renderAll();
   </script>
 </body>
