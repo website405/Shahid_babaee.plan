@@ -3,44 +3,50 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Plan | برنامه‌ریزی هوشمند تحصیلی</title>
+  <title>Plan | استودیو هوشمند مطالعه</title>
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#10b981" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-1: #0b1410;
-      --bg-2: #122119;
+      --bg-1: #070e0b;
+      --bg-2: #0f1d16;
       --accent: #10b981;
-      --accent-glow: rgba(16, 185, 129, 0.45);
-      --accent-soft: rgba(16, 185, 129, 0.16);
-      --gold: #d4af37;
-      --glass: rgba(18, 30, 24, 0.72);
-      --glass-border: rgba(255, 255, 255, 0.1);
-      --text: #f3f7f5;
-      --muted: #9eb3a8;
-      --danger: #ef4444;
-      --radius: 20px;
+      --accent-2: #34d399;
+      --accent-glow: rgba(16, 185, 129, 0.38);
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --gold: #e5b84b;
+      --glass: rgba(16, 28, 22, 0.56);
+      --glass-strong: rgba(22, 38, 30, 0.76);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --text: #f4f8f6;
+      --muted: #9fb4a9;
+      --danger: #f87171;
+      --radius: 22px;
     }
 
     body[data-theme="gold"] {
-      --bg-1: #12100a;
-      --bg-2: #1f1b11;
-      --accent: #d4af37;
-      --accent-glow: rgba(212, 175, 55, 0.42);
-      --accent-soft: rgba(212, 175, 55, 0.16);
-      --glass: rgba(28, 24, 15, 0.75);
+      --bg-1: #0d0b06;
+      --bg-2: #1b160c;
+      --accent: #e5b84b;
+      --accent-2: #fcd34d;
+      --accent-glow: rgba(229, 184, 75, 0.35);
+      --accent-soft: rgba(229, 184, 75, 0.15);
+      --glass: rgba(28, 23, 13, 0.6);
+      --glass-strong: rgba(38, 31, 18, 0.8);
     }
 
     body[data-theme="midnight"] {
-      --bg-1: #0a101d;
-      --bg-2: #111c33;
+      --bg-1: #060b16;
+      --bg-2: #0c172e;
       --accent: #38bdf8;
-      --accent-glow: rgba(56, 189, 248, 0.42);
-      --accent-soft: rgba(56, 189, 248, 0.16);
-      --glass: rgba(15, 23, 42, 0.76);
+      --accent-2: #7dd3fc;
+      --accent-glow: rgba(56, 189, 248, 0.36);
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --glass: rgba(12, 21, 41, 0.62);
+      --glass-strong: rgba(18, 30, 56, 0.82);
     }
 
     * {
@@ -54,404 +60,320 @@
     body {
       min-height: 100vh;
       color: var(--text);
-      background:
-        radial-gradient(circle at 12% 15%, var(--accent-soft), transparent 42%),
-        radial-gradient(circle at 88% 82%, rgba(212, 175, 55, 0.12), transparent 42%),
-        linear-gradient(145deg, var(--bg-1), var(--bg-2));
-      padding: 18px 14px 120px;
-      transition: background 0.35s ease;
+      background: linear-gradient(155deg, var(--bg-1), var(--bg-2));
+      padding: 18px 14px 128px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Ambient animated glass orbs */
+    .orb {
+      position: fixed;
+      border-radius: 999px;
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.55;
+      animation: floatOrb 14s ease-in-out infinite alternate;
+    }
+    .orb-1 {
+      width: 340px; height: 340px;
+      top: -90px; right: -80px;
+      background: var(--accent);
+    }
+    .orb-2 {
+      width: 300px; height: 300px;
+      bottom: 40px; left: -90px;
+      background: var(--gold);
+      opacity: 0.25;
+      animation-delay: -5s;
+    }
+    .orb-3 {
+      width: 240px; height: 240px;
+      top: 42%; left: 45%;
+      background: var(--accent-2);
+      opacity: 0.18;
+      animation-delay: -9s;
+    }
+    @keyframes floatOrb {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(28px, -24px) scale(1.12); }
     }
 
     .container {
-      max-width: 760px;
+      position: relative;
+      z-index: 1;
+      max-width: 920px;
       margin: 0 auto;
     }
 
     .glass {
       background: var(--glass);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(22px) saturate(145%);
+      -webkit-backdrop-filter: blur(22px) saturate(145%);
       border: 1px solid var(--glass-border);
       border-radius: var(--radius);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.14);
     }
 
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
       padding: 14px 18px;
       margin-bottom: 16px;
+      flex-wrap: wrap;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
+    .brand { display: flex; align-items: center; gap: 12px; }
     .logo {
-      width: 42px;
-      height: 42px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--accent), #0f172a);
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 20px;
-      color: #fff;
-      box-shadow: 0 8px 20px var(--accent-glow);
+      width: 46px; height: 46px; border-radius: 15px;
+      background: linear-gradient(135deg, var(--accent), rgba(0, 0, 0, 0.55));
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: grid; place-items: center;
+      font-weight: 900; font-size: 22px; color: #fff;
+      box-shadow: 0 10px 26px var(--accent-glow);
     }
-
-    .brand h1 { font-size: 18px; font-weight: 800; }
+    .brand h1 { font-size: 19px; font-weight: 800; }
     .brand p { font-size: 12px; color: var(--muted); }
 
-    .badge {
-      font-size: 12px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--text);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      font-weight: 600;
+    .header-pills { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .pill {
+      font-size: 12px; font-weight: 700;
+      padding: 6px 12px; border-radius: 999px;
+      background: var(--glass-strong);
+      border: 1px solid var(--glass-border);
+      display: inline-flex; align-items: center; gap: 6px;
     }
+    .pill.gold { color: var(--gold); border-color: rgba(229, 184, 75, 0.35); }
 
-    .card { padding: 20px; margin-bottom: 14px; }
-    .card-title {
-      font-size: 16px;
-      font-weight: 700;
-      margin-bottom: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .view { display: none; animation: fadeUp 0.28s ease; }
+    .view { display: none; animation: viewIn 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
     .view.active { display: block; }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(10px); }
+    @keyframes viewIn {
+      from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .hero-suggestion {
-      background: linear-gradient(135deg, var(--accent-soft), rgba(212, 175, 55, 0.08));
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 16px;
-      padding: 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .hero-suggestion h2 { font-size: 22px; font-weight: 800; margin: 4px 0; }
-    .hero-suggestion p { color: var(--muted); font-size: 13px; line-height: 1.6; }
-
-    .hours-box {
-      min-width: 104px;
-      text-align: center;
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: rgba(0, 0, 0, 0.28);
-      border: 1px solid rgba(212, 175, 55, 0.35);
-    }
-
-    .hours-box .num { font-size: 28px; font-weight: 800; color: var(--gold); line-height: 1.1; }
-    .hours-box .lbl { font-size: 11px; color: var(--muted); }
-
-    .mini-stats {
+    .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
+      gap: 14px;
+    }
+    @media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .card { padding: 20px; margin-bottom: 14px; }
+    .card-head {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; margin-bottom: 14px;
+    }
+    .card-head h3 { font-size: 16px; font-weight: 800; }
+
+    .hero-box {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: center;
+      padding: 20px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--accent-soft), rgba(229, 184, 75, 0.08));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    @media (max-width: 640px) { .hero-box { grid-template-columns: 1fr; } }
+
+    .hero-box h2 { font-size: 26px; font-weight: 900; margin: 6px 0; }
+    .hero-box p { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+    .ring-wrap {
+      position: relative;
+      width: 122px; height: 122px;
+      margin: 0 auto;
+      display: grid; place-items: center;
+    }
+    .ring-wrap svg { transform: rotate(-90deg); width: 122px; height: 122px; }
+    .ring-bg { fill: none; stroke: rgba(255, 255, 255, 0.1); stroke-width: 10; }
+    .ring-fg {
+      fill: none; stroke: var(--accent); stroke-width: 10;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.5s ease;
+      filter: drop-shadow(0 0 8px var(--accent-glow));
+    }
+    .ring-label {
+      position: absolute; text-align: center;
+    }
+    .ring-label strong { display: block; font-size: 22px; font-weight: 900; color: var(--gold); }
+    .ring-label span { font-size: 11px; color: var(--muted); }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
       margin-top: 14px;
     }
+    @media (max-width: 720px) { .kpi-row { grid-template-columns: repeat(2, 1fr); } }
 
-    .stat-tile {
-      padding: 14px;
-      border-radius: 14px;
+    .kpi {
+      padding: 14px; border-radius: 16px;
       background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
     }
+    .kpi span { font-size: 11px; color: var(--muted); }
+    .kpi strong { display: block; font-size: 19px; font-weight: 800; margin-top: 4px; }
 
-    .stat-tile span { font-size: 12px; color: var(--muted); }
-    .stat-tile strong { display: block; font-size: 20px; margin-top: 4px; }
+    .quote-banner {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(0, 0, 0, 0.25);
+      border-right: 3px solid var(--gold);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      font-size: 13px; color: var(--text);
+    }
 
     button {
-      border: none;
-      cursor: pointer;
-      font-family: inherit;
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      border: none; cursor: pointer; font-family: inherit;
+      transition: transform 0.15s ease, opacity 0.15s ease, background 0.2s ease;
     }
-
     button:active { transform: scale(0.96); }
 
     .btn {
-      padding: 10px 16px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 14px;
-      color: #0b1410;
-      background: var(--accent);
+      padding: 10px 16px; border-radius: 13px;
+      font-weight: 700; font-size: 13px;
+      color: #07110c; background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      box-shadow: 0 8px 20px var(--accent-glow);
     }
-
-    .btn-outline {
-      padding: 9px 14px;
-      border-radius: 12px;
-      font-weight: 500;
-      font-size: 13px;
+    .btn-ghost {
+      padding: 9px 13px; border-radius: 13px;
+      font-weight: 600; font-size: 12px;
       color: var(--text);
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.07);
       border: 1px solid var(--glass-border);
     }
-
     .btn-danger {
-      background: rgba(239, 68, 68, 0.18);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.35);
+      background: rgba(248, 113, 113, 0.16);
+      color: #fecaca;
+      border: 1px solid rgba(248, 113, 113, 0.35);
     }
 
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    @media (max-width: 520px) {
-      .form-grid { grid-template-columns: 1fr; }
-    }
-
-    input, select {
+    input, select, textarea {
       width: 100%;
-      padding: 11px 12px;
-      border-radius: 12px;
+      padding: 11px 13px;
+      border-radius: 13px;
       border: 1px solid var(--glass-border);
-      background: rgba(0, 0, 0, 0.28);
+      background: rgba(0, 0, 0, 0.3);
       color: var(--text);
-      font-family: inherit;
-      font-size: 14px;
+      font-family: inherit; font-size: 13px;
       outline: none;
     }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    textarea { resize: vertical; min-height: 92px; line-height: 1.7; }
 
-    input:focus, select:focus { border-color: var(--accent); }
+    .day-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
+    .day-chip {
+      padding: 7px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: rgba(255, 255, 255, 0.06); color: var(--muted); white-space: nowrap;
+    }
+    .day-chip.active { background: var(--accent-soft); color: var(--accent-2); border: 1px solid var(--accent); }
 
-    .schedule-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
-    .schedule-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 14px;
-      border-radius: 14px;
+    .list { display: flex; flex-direction: column; gap: 8px; }
+    .item {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 12px 14px; border-radius: 15px;
       background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.07);
     }
-
-    .schedule-item span { font-size: 12px; color: var(--muted); }
-    .priority-high { color: #fca5a5 !important; }
-    .priority-med { color: #fcd34d !important; }
-    .priority-low { color: #6ee7b7 !important; }
-
-    .timer-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .tab-btn {
-      padding: 10px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--muted);
-      font-weight: 600;
-      font-size: 13px;
-    }
-
-    .tab-btn.active {
-      background: var(--accent-soft);
-      color: var(--text);
-      border: 1px solid var(--accent);
-    }
+    .item.done strong { text-decoration: line-through; opacity: 0.6; }
+    .item small { color: var(--muted); font-size: 11px; }
 
     .timer-display {
-      font-size: 52px;
-      font-weight: 800;
-      text-align: center;
-      letter-spacing: 2px;
-      margin: 18px 0;
-      font-variant-numeric: tabular-nums;
-      text-shadow: 0 0 28px var(--accent-glow);
+      font-size: 56px; font-weight: 900; text-align: center;
+      letter-spacing: 2px; margin: 16px 0; font-variant-numeric: tabular-nums;
+      text-shadow: 0 0 30px var(--accent-glow);
     }
-
-    .timer-controls, .presets {
-      display: flex;
-      gap: 8px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-top: 10px;
+    .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .seg button {
+      padding: 9px; border-radius: 12px; font-size: 12px; font-weight: 700;
+      background: rgba(255, 255, 255, 0.05); color: var(--muted);
     }
+    .seg button.active { background: var(--accent-soft); color: var(--text); border: 1px solid var(--accent); }
 
-    .progress-bar {
-      width: 100%;
-      height: 12px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      overflow: hidden;
-      margin-top: 10px;
+    .bars {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px;
+      align-items: end; height: 150px; padding: 14px; border-radius: 16px;
+      background: rgba(0, 0, 0, 0.25);
     }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--accent), var(--gold));
-      border-radius: 999px;
-      transition: width 0.4s ease;
+    .bar-col { display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
+    .bar-fill {
+      width: 100%; max-width: 28px; border-radius: 9px 9px 4px 4px;
+      background: linear-gradient(180deg, var(--gold), var(--accent));
+      min-height: 6px; transition: height 0.4s ease;
     }
+    .bar-col span { font-size: 10px; color: var(--muted); }
 
-    .theme-pills {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 8px;
-    }
-
-    .settings-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-      flex-wrap: wrap;
-    }
-
-    .settings-row:last-child { border-bottom: none; }
-
-    /* Glass Capsule Floating Dock (Inspired by uploaded video) */
+    /* Floating Glass Capsule Dock */
     .dock-wrap {
-      position: fixed;
-      bottom: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 24px);
-      max-width: 520px;
-      z-index: 999;
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 22px); max-width: 560px; z-index: 999;
     }
-
     .glass-dock {
-      position: relative;
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      align-items: center;
-      padding: 8px;
-      border-radius: 999px;
-      background: rgba(14, 22, 18, 0.72);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      position: relative; display: grid; grid-template-columns: repeat(5, 1fr);
+      padding: 7px; border-radius: 999px;
+      background: rgba(10, 18, 14, 0.72);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.2);
     }
-
     .dock-indicator {
-      position: absolute;
-      top: 8px;
-      bottom: 8px;
-      right: 8px;
-      width: calc((100% - 16px) / 5);
-      border-radius: 999px;
-      background: linear-gradient(135deg, var(--accent), rgba(255, 255, 255, 0.18));
-      box-shadow: 0 8px 24px var(--accent-glow), inset 0 1px 1px rgba(255, 255, 255, 0.35);
-      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      position: absolute; top: 7px; bottom: 7px; right: 7px;
+      width: calc((100% - 14px) / 5); border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), rgba(255, 255, 255, 0.22));
+      box-shadow: 0 8px 24px var(--accent-glow);
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
       pointer-events: none;
     }
-
     .dock-item {
-      position: relative;
-      z-index: 2;
-      background: transparent;
-      color: var(--muted);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      padding: 8px 2px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 600;
-      transition: color 0.25s ease, transform 0.25s ease;
+      position: relative; z-index: 2; background: transparent; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      padding: 8px 2px; border-radius: 999px; font-size: 11px; font-weight: 700;
     }
+    .dock-item svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 2; }
+    .dock-item.active { color: #07110c; transform: translateY(-2px); }
 
-    .dock-item svg {
-      width: 20px;
-      height: 20px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .dock-item.active {
-      color: #0b1410;
-      transform: translateY(-2px);
-    }
-
-    .auth-screen {
-      max-width: 420px;
-      margin: 70px auto;
-      padding: 28px;
-      text-align: center;
-    }
-
-    .auth-screen h2 { margin: 14px 0 8px; font-size: 24px; font-weight: 800; }
-    .auth-screen p { color: var(--muted); font-size: 14px; margin-bottom: 18px; line-height: 1.7; }
-    .auth-screen input { margin-bottom: 12px; text-align: center; }
+    .auth-screen { max-width: 430px; margin: 72px auto; padding: 30px; text-align: center; }
+    .auth-screen h2 { font-size: 24px; font-weight: 900; margin: 14px 0 8px; }
+    .auth-screen p { color: var(--muted); font-size: 13px; line-height: 1.7; margin-bottom: 16px; }
 
     .install-banner {
-      position: fixed;
-      top: 14px;
-      left: 14px;
-      right: 14px;
-      max-width: 560px;
-      margin: 0 auto;
-      background: rgba(12, 22, 18, 0.94);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--accent);
-      border-radius: 16px;
-      padding: 12px 14px;
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      z-index: 1000;
+      position: fixed; top: 12px; left: 12px; right: 12px; max-width: 600px; margin: 0 auto;
+      background: rgba(10, 19, 15, 0.92); backdrop-filter: blur(16px);
+      border: 1px solid var(--accent); border-radius: 16px; padding: 12px 14px;
+      display: none; align-items: center; justify-content: space-between; gap: 10px; z-index: 1000;
     }
-
-    .install-banner p { font-size: 12px; line-height: 1.5; }
     .hidden { display: none !important; }
-    .empty-state { text-align: center; color: var(--muted); font-size: 13px; padding: 18px 8px; }
   </style>
 </head>
 <body data-theme="emerald">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
   <div id="install-banner" class="install-banner">
-    <p id="install-text">برای دسترسی سریع، <strong>Plan</strong> را روی صفحه اصلی گوشی نصب کنید.</p>
+    <p id="install-text" style="font-size:12px;line-height:1.5;">برای دسترسی سریع، <strong>Plan</strong> را روی صفحه اصلی گوشی نصب کنید.</p>
     <div style="display:flex;gap:6px;flex-shrink:0;">
       <button id="install-btn" class="btn" style="padding:7px 12px;font-size:12px;">نصب</button>
-      <button id="close-install" class="btn-outline" style="padding:7px 10px;font-size:12px;">بستن</button>
+      <button id="close-install" class="btn-ghost" style="padding:7px 10px;font-size:12px;">بستن</button>
     </div>
   </div>
 
   <div class="container">
     <section id="auth-view" class="glass auth-screen hidden">
-      <div class="logo" style="margin:0 auto;width:58px;height:58px;font-size:26px;">P</div>
-      <h2>خوش آمدی به Plan</h2>
-      <p>اسمت را وارد کن تا برنامه کلاسی، پیشنهاد مطالعه روزانه و زمان‌های تمرکزت در مرورگر ذخیره بماند.</p>
-      <input id="user-name-input" type="text" placeholder="مثلاً: علی" maxlength="40" />
-      <button id="login-btn" class="btn" style="width:100%;padding:12px;">ورود و شروع</button>
+      <div class="logo" style="margin:0 auto;width:62px;height:62px;font-size:28px;">P</div>
+      <h2>استودیو Plan</h2>
+      <p>اسمت را وارد کن تا برنامه کلاسی، پیشنهاد ۱ تا ۴ ساعته، XP و دفترچه تمرکزت در مرورگر ذخیره بماند.</p>
+      <input id="user-name-input" type="text" placeholder="نام تو (مثلاً: سید علی)" maxlength="40" />
+      <input id="goal-hours-input" type="number" min="1" max="8" value="4" placeholder="هدف روزانه (ساعت)" style="margin-top:8px;" />
+      <button id="login-btn" class="btn" style="width:100%;padding:12px;margin-top:12px;">ورود به داشبورد</button>
     </section>
 
     <main id="app-view" class="hidden">
@@ -463,49 +385,82 @@
             <p id="today-date"></p>
           </div>
         </div>
-        <span class="badge" id="today-day-badge">امروز</span>
+        <div class="header-pills">
+          <span class="pill gold" id="streak-pill">🔥 ۰ روز متوالی</span>
+          <span class="pill" id="level-pill">⚡ سطح ۱</span>
+        </div>
       </header>
 
-      <!-- 1. Home View -->
+      <!-- 1. HOME -->
       <section id="view-home" class="view active">
         <div class="glass card">
-          <div class="card-title">
-            <span>پیشنهاد هوشمند امروز</span>
-            <span class="badge">خودکار</span>
-          </div>
-          <div class="hero-suggestion">
-            <div style="flex:1;min-width:200px;">
-              <p id="suggestion-reason">بر اساس برنامه کلاسی شما:</p>
+          <div class="hero-box">
+            <div>
+              <span class="pill" id="today-day-badge">امروز</span>
               <h2 id="suggestion-subject">هنوز درسی ثبت نشده</h2>
-              <p id="suggestion-tip">از تب «برنامه» درس‌هایت را اضافه کن تا مهم‌ترین درس امروز انتخاب شود.</p>
+              <p id="suggestion-tip">از تب «برنامه» درس‌هایت را اضافه کن تا مهم‌ترین درس امروز و ساعت پیشنهادی (۱ تا ۴ ساعت) محاسبه شود.</p>
+              <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
+                <button class="btn" onclick="startSuggestedFocus()">شروع فوری این درس</button>
+                <button class="btn-ghost" onclick="switchTab('view-schedule', 1)">مدیریت برنامه</button>
+              </div>
             </div>
-            <div class="hours-box">
-              <div class="num" id="suggestion-hours">0</div>
-              <div class="lbl">ساعت پیشنهادی</div>
+            <div class="ring-wrap">
+              <svg viewBox="0 0 120 120">
+                <circle class="ring-bg" cx="60" cy="60" r="50"></circle>
+                <circle class="ring-fg" id="goal-ring" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16"></circle>
+              </svg>
+              <div class="ring-label">
+                <strong id="suggestion-hours">0h</strong>
+                <span id="goal-pct-label">۰٪ هدف</span>
+              </div>
             </div>
           </div>
 
-          <div class="mini-stats">
-            <div class="stat-tile">
-              <span>تعداد کل درس‌ها</span>
-              <strong id="home-course-count">0</strong>
+          <div class="kpi-row">
+            <div class="kpi"><span>مطالعه امروز</span><strong id="kpi-today">0m</strong></div>
+            <div class="kpi"><span>کل درس‌ها</span><strong id="kpi-courses">0</strong></div>
+            <div class="kpi"><span>تسک‌های انجام‌شده</span><strong id="kpi-tasks">0/0</strong></div>
+            <div class="kpi"><span>امتیاز XP</span><strong id="kpi-xp">0</strong></div>
+          </div>
+
+          <div class="quote-banner">
+            <span id="quote-text">یک ساعت تمرکز واقعی از سه ساعت ورق زدن بی‌هدف باارزش‌تر است.</span>
+            <button class="btn-ghost" onclick="nextQuote()">جمله جدید</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="glass card">
+            <div class="card-head">
+              <h3>چک‌لیست تثبیت امروز</h3>
+              <span class="pill" id="task-count-pill">0</span>
             </div>
-            <div class="stat-tile">
-              <span>مطالعه ثبت‌شده</span>
-              <strong id="home-study-time">0 دقیقه</strong>
+            <div style="display:flex;gap:8px;margin-bottom:10px;">
+              <input id="task-input" type="text" placeholder="مثلاً: حل ۵ تست از فصل اول" />
+              <button id="add-task-btn" class="btn">+</button>
             </div>
+            <div id="task-list" class="list"></div>
+          </div>
+
+          <div class="glass card">
+            <div class="card-head">
+              <h3>یادداشت سریع جلسه</h3>
+              <span class="pill" id="note-saved-pill">ذخیره‌شده</span>
+            </div>
+            <textarea id="quick-note" placeholder="نکته‌های مهم، فرمول‌ها یا سوال‌هایی که باید از معلم بپرسی..."></textarea>
           </div>
         </div>
       </section>
 
-      <!-- 2. Schedule View -->
+      <!-- 2. SCHEDULE -->
       <section id="view-schedule" class="view">
         <div class="glass card">
-          <div class="card-title">
-            <span>برنامه کلاسی هفتگی</span>
-            <span class="badge" id="course-count">0 درس</span>
+          <div class="card-head">
+            <h3>برنامه کلاسی هفتگی</h3>
+            <span class="pill" id="course-count">0 درس</span>
           </div>
-          <div class="form-grid">
+          <div class="day-tabs" id="filter-days"></div>
+          <div class="grid-2" style="margin-bottom:10px;">
             <select id="day-select">
               <option value="6">شنبه</option>
               <option value="0">یکشنبه</option>
@@ -521,133 +476,99 @@
               <option value="1">اهمیت کم (۱ ساعت)</option>
             </select>
           </div>
-          <div style="display:flex;gap:8px;">
-            <input id="subject-input" type="text" placeholder="نام درس (مثلاً ریاضی)" maxlength="35" />
-            <button id="add-course-btn" class="btn" style="flex-shrink:0;">افزودن</button>
+          <div style="display:flex;gap:8px;margin-bottom:12px;">
+            <input id="subject-input" type="text" placeholder="نام درس (مثلاً: ریاضی، فیزیک، زبان)" maxlength="40" />
+            <button id="add-course-btn" class="btn">افزودن درس</button>
           </div>
-          <div id="schedule-list" class="schedule-list"></div>
+          <div id="schedule-list" class="list"></div>
         </div>
       </section>
 
-      <!-- 3. Focus Timer View -->
+      <!-- 3. FOCUS -->
       <section id="view-focus" class="view">
         <div class="glass card">
-          <div class="card-title">
-            <span>کرنومتر و تمرکز</span>
-            <span class="badge" id="timer-mode-label">کرنومتر</span>
+          <div class="card-head">
+            <h3>اتاق تمرکز عمیق</h3>
+            <select id="focus-subject-select" style="max-width:210px;"></select>
           </div>
-
-          <div class="timer-tabs">
-            <button id="mode-stopwatch" class="tab-btn active">کرنومتر</button>
-            <button id="mode-countdown" class="tab-btn">تایمر معکوس</button>
+          <div class="seg">
+            <button id="mode-stopwatch" class="active">کرنومتر</button>
+            <button id="mode-pomodoro">پومودورو (۲۵م)</button>
+            <button id="mode-deep">بلوک (۶۰م)</button>
           </div>
-
           <div class="timer-display" id="timer-display">00:00:00</div>
-
-          <div class="timer-controls">
-            <button id="timer-start" class="btn">شروع</button>
-            <button id="timer-pause" class="btn-outline">توقف و ذخیره</button>
-            <button id="timer-reset" class="btn-outline btn-danger">ریست</button>
-          </div>
-
-          <div id="countdown-presets" class="presets hidden">
-            <button class="btn-outline" data-min="25">۲۵ دقیقه</button>
-            <button class="btn-outline" data-min="45">۴۵ دقیقه</button>
-            <button class="btn-outline" data-min="60">۱ ساعت</button>
-            <button class="btn-outline" data-min="120">۲ ساعت</button>
+          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+            <button id="timer-start" class="btn">شروع جلسه</button>
+            <button id="timer-pause" class="btn-ghost">توقف و ثبت XP</button>
+            <button id="timer-reset" class="btn-ghost btn-danger">ریست</button>
           </div>
         </div>
       </section>
 
-      <!-- 4. Stats View -->
+      <!-- 4. STATS -->
       <section id="view-stats" class="view">
         <div class="glass card">
-          <div class="card-title">
-            <span>آمار و پیشرفت</span>
-            <span class="badge">هدف روزانه: ۴ ساعت</span>
+          <div class="card-head">
+            <h3>نمودار مطالعه ۷ روز اخیر</h3>
+            <span class="pill gold" id="stats-total-pill">0 دقیقه</span>
           </div>
-          <div class="stat-tile">
-            <span>مجموع زمان مطالعه‌شده</span>
-            <strong id="stats-total-time">0 دقیقه</strong>
-            <div class="progress-bar">
-              <div class="progress-fill" id="stats-progress-fill"></div>
-            </div>
-          </div>
-          <div class="mini-stats">
-            <div class="stat-tile">
-              <span>جلسات کامل‌شده</span>
-              <strong id="stats-sessions">0</strong>
-            </div>
-            <div class="stat-tile">
-              <span>مهم‌ترین درس</span>
-              <strong id="stats-top-subject" style="font-size:15px;">—</strong>
-            </div>
+          <div class="bars" id="weekly-bars"></div>
+          <div class="kpi-row">
+            <div class="kpi"><span>جلسات ثبت‌شده</span><strong id="stats-sessions">0</strong></div>
+            <div class="kpi"><span>میانگین جلسه</span><strong id="stats-avg">0m</strong></div>
+            <div class="kpi"><span>درس اولویت‌دار</span><strong id="stats-top" style="font-size:14px;">—</strong></div>
+            <div class="kpi"><span>هدف روزانه</span><strong id="stats-goal">4h</strong></div>
           </div>
         </div>
       </section>
 
-      <!-- 5. Settings View -->
+      <!-- 5. SETTINGS -->
       <section id="view-settings" class="view">
         <div class="glass card">
-          <div class="card-title">
-            <span>تنظیمات</span>
-            <span class="badge">Plan</span>
+          <div class="card-head"><h3>تنظیمات و بکاپ</h3><span class="pill">Plan v2</span></div>
+          <div class="item">
+            <div><strong>نوتیفیکیشن ساعت ۱۰ صبح</strong><br><small id="notif-status">بررسی نشده</small></div>
+            <button id="notif-btn" class="btn-ghost">فعال‌سازی</button>
           </div>
-
-          <div class="settings-row">
-            <div>
-              <strong>نوتیفیکیشن ساعت ۱۰ صبح</strong>
-              <p id="notif-status" style="font-size:12px;color:var(--muted);">بررسی نشده</p>
-            </div>
-            <button id="notif-btn" class="btn-outline">فعال‌سازی</button>
-          </div>
-
-          <div class="settings-row" style="flex-direction:column;align-items:flex-start;">
-            <strong>انتخاب تم ظاهری</strong>
-            <div class="theme-pills">
-              <button class="btn-outline" data-set-theme="emerald">سبز زمردی</button>
-              <button class="btn-outline" data-set-theme="gold">طلایی تیره</button>
-              <button class="btn-outline" data-set-theme="midnight">آبی شب</button>
+          <div class="item" style="margin-top:8px;flex-wrap:wrap;">
+            <div><strong>تم گلس‌مورفیسم</strong><br><small>تغییر رنگ هاله‌ها و شیشه</small></div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn-ghost" data-theme="emerald">زمردی</button>
+              <button class="btn-ghost" data-theme="gold">طلایی</button>
+              <button class="btn-ghost" data-theme="midnight">آبی شب</button>
             </div>
           </div>
-
-          <div class="settings-row">
-            <div>
-              <strong>تغییر نام کاربری</strong>
-              <p style="font-size:12px;color:var(--muted);">بازگشت به صفحه ورود</p>
+          <div class="item" style="margin-top:8px;flex-wrap:wrap;">
+            <div><strong>پشتیبان‌گیری اطلاعات</strong><br><small>خروجی JSON برای انتقال به گوشی دیگر</small></div>
+            <div style="display:flex;gap:6px;">
+              <button id="export-btn" class="btn-ghost">دانلود بکاپ</button>
+              <button id="logout-btn" class="btn-ghost btn-danger">خروج</button>
             </div>
-            <button id="logout-btn" class="btn-outline btn-danger">خروج</button>
           </div>
         </div>
       </section>
     </main>
   </div>
 
-  <!-- Floating Glass Capsule Dock -->
-  <nav id="dock-wrap" class="dock-wrap hidden" aria-label="منوی اصلی">
+  <nav id="dock-wrap" class="dock-wrap hidden">
     <div class="glass-dock">
       <div class="dock-indicator" id="dock-indicator"></div>
-
       <button class="dock-item active" data-target="view-home" data-index="0">
         <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
         <span>خانه</span>
       </button>
-
       <button class="dock-item" data-target="view-schedule" data-index="1">
         <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
         <span>برنامه</span>
       </button>
-
       <button class="dock-item" data-target="view-focus" data-index="2">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>
         <span>تمرکز</span>
       </button>
-
       <button class="dock-item" data-target="view-stats" data-index="3">
         <svg viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V8M17 16v-3"/></svg>
         <span>آمار</span>
       </button>
-
       <button class="dock-item" data-target="view-settings" data-index="4">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.2.6.75 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         <span>تنظیمات</span>
@@ -656,23 +577,41 @@
   </nav>
 
   <script>
-    const KEYS = {
-      name: 'plan_user_name',
-      courses: 'plan_courses',
-      studySeconds: 'plan_study_seconds',
-      sessions: 'plan_study_sessions',
-      theme: 'plan_theme',
-      lastNotif: 'plan_last_notif_date'
+    const K = {
+      name: 'plan_v2_name',
+      goal: 'plan_v2_goal',
+      courses: 'plan_v2_courses',
+      tasks: 'plan_v2_tasks',
+      note: 'plan_v2_note',
+      history: 'plan_v2_history',
+      sessions: 'plan_v2_sessions',
+      streak: 'plan_v2_streak',
+      lastStudyDay: 'plan_v2_last_study_day',
+      theme: 'plan_v2_theme',
+      lastNotif: 'plan_v2_last_notif'
     };
-
     const DAYS = { 6: 'شنبه', 0: 'یکشنبه', 1: 'دوشنبه', 2: 'سه‌شنبه', 3: 'چهارشنبه', 4: 'پنجشنبه', 5: 'جمعه' };
+    const QUOTES = [
+      'یک ساعت تمرکز واقعی از سه ساعت ورق زدن بی‌هدف باارزش‌تر است.',
+      'استمرار کوچک هر روز، نتیجه بزرگی که در شب امتحان می‌خواهی می‌سازد.',
+      'سخت‌ترین درس امروز، فردا سبک‌ترین درس کارنامه تو می‌شود.'
+    ];
+
+    const todayKey = () => new Date().toISOString().slice(0, 10);
 
     const state = {
-      name: localStorage.getItem(KEYS.name) || '',
-      courses: JSON.parse(localStorage.getItem(KEYS.courses) || '[]'),
-      studySeconds: Number(localStorage.getItem(KEYS.studySeconds) || 0),
-      sessions: Number(localStorage.getItem(KEYS.sessions) || 0),
-      theme: localStorage.getItem(KEYS.theme) || 'emerald',
+      name: localStorage.getItem(K.name) || '',
+      goalHours: Number(localStorage.getItem(K.goal) || 4),
+      courses: JSON.parse(localStorage.getItem(K.courses) || '[]'),
+      tasks: JSON.parse(localStorage.getItem(K.tasks) || '[]'),
+      note: localStorage.getItem(K.note) || '',
+      history: JSON.parse(localStorage.getItem(K.history) || '{}'),
+      sessions: Number(localStorage.getItem(K.sessions) || 0),
+      streak: Number(localStorage.getItem(K.streak) || 0),
+      lastStudyDay: localStorage.getItem(K.lastStudyDay) || '',
+      theme: localStorage.getItem(K.theme) || 'emerald',
+      filterDay: 'all',
+      quoteIdx: 0,
       mode: 'stopwatch',
       running: false,
       seconds: 0,
@@ -683,305 +622,269 @@
 
     document.body.setAttribute('data-theme', state.theme);
 
-    const authView = document.getElementById('auth-view');
-    const appView = document.getElementById('app-view');
-    const dockWrap = document.getElementById('dock-wrap');
-    const dockIndicator = document.getElementById('dock-indicator');
-
-    function getRecommendedHours(p) { return p === 3 ? 4 : p === 2 ? 2 : 1; }
-    function getPriorityMeta(p) {
-      if (p === 3) return { text: 'اهمیت بالا', cls: 'priority-high' };
-      if (p === 2) return { text: 'اهمیت متوسط', cls: 'priority-med' };
-      return { text: 'اهمیت کم', cls: 'priority-low' };
-    }
-
-    function formatMinutes(sec) {
-      const m = Math.floor(sec / 60);
-      if (m < 60) return `${m} دقیقه`;
-      return `${(m / 60).toFixed(1)} ساعت`;
-    }
-
-    function switchTab(targetId, index) {
+    function switchTab(id, idx) {
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-      document.getElementById(targetId).classList.add('active');
-      document.querySelectorAll('.dock-item').forEach(btn => btn.classList.remove('active'));
-      document.querySelector(`.dock-item[data-index="${index}"]`).classList.add('active');
-      dockIndicator.style.transform = `translateX(-${index * 100}%)`;
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('.dock-item').forEach(b => b.classList.remove('active'));
+      document.querySelector(`.dock-item[data-index="${idx}"]`).classList.add('active');
+      document.getElementById('dock-indicator').style.transform = `translateX(-${idx * 100}%)`;
+    }
+    document.querySelectorAll('.dock-item').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.target, Number(b.dataset.index))));
+
+    function recHours(p) { return p === 3 ? 4 : p === 2 ? 2 : 1; }
+    function fmtMin(sec) {
+      const m = Math.floor(sec / 60);
+      return m < 60 ? `${m} دقیقه` : `${(m / 60).toFixed(1)} ساعت`;
     }
 
-    document.querySelectorAll('.dock-item').forEach(btn => {
-      btn.addEventListener('click', () => {
-        switchTab(btn.dataset.target, Number(btn.dataset.index));
-      });
-    });
+    function nextQuote() {
+      state.quoteIdx = (state.quoteIdx + 1) % QUOTES.length;
+      document.getElementById('quote-text').textContent = QUOTES[state.quoteIdx];
+    }
 
-    document.querySelectorAll('[data-set-theme]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.theme = btn.dataset.setTheme;
-        document.body.setAttribute('data-theme', state.theme);
-        localStorage.setItem(KEYS.theme, state.theme);
-      });
-    });
-
-    function renderApp() {
+    function renderAll() {
       if (!state.name) {
-        authView.classList.remove('hidden');
-        appView.classList.add('hidden');
-        dockWrap.classList.add('hidden');
+        document.getElementById('auth-view').classList.remove('hidden');
+        document.getElementById('app-view').classList.add('hidden');
+        document.getElementById('dock-wrap').classList.add('hidden');
         return;
       }
-
-      authView.classList.add('hidden');
-      appView.classList.remove('hidden');
-      dockWrap.classList.remove('hidden');
+      document.getElementById('auth-view').classList.add('hidden');
+      document.getElementById('app-view').classList.remove('hidden');
+      document.getElementById('dock-wrap').classList.remove('hidden');
 
       const now = new Date();
-      const dayIndex = now.getDay();
+      const dIdx = now.getDay();
       document.getElementById('welcome-text').textContent = `سلام ${state.name}!`;
-      document.getElementById('today-date').textContent = now.toLocaleDateString('fa-IR', {
-        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
-      });
-      document.getElementById('today-day-badge').textContent = DAYS[dayIndex];
+      document.getElementById('today-date').textContent = now.toLocaleDateString('fa-IR', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+      document.getElementById('today-day-badge').textContent = `امروز: ${DAYS[dIdx]}`;
 
-      renderSchedule();
-      renderSuggestion(dayIndex);
-      renderStats();
+      const todaySec = Number(state.history[todayKey()] || 0);
+      const totalSec = Object.values(state.history).reduce((a, b) => a + Number(b || 0), 0);
+      const xp = Math.floor(totalSec / 60) * 5 + state.sessions * 25 + state.tasks.filter(t => t.done).length * 15;
+      const level = Math.floor(xp / 250) + 1;
+
+      document.getElementById('streak-pill').textContent = `🔥 ${state.streak} روز متوالی`;
+      document.getElementById('level-pill').textContent = `⚡ سطح ${level}`;
+      document.getElementById('kpi-today').textContent = fmtMin(todaySec);
+      document.getElementById('kpi-courses').textContent = String(state.courses.length);
+      document.getElementById('kpi-tasks').textContent = `${state.tasks.filter(t => t.done).length}/${state.tasks.length}`;
+      document.getElementById('kpi-xp').textContent = String(xp);
+
+      const todayCourses = state.courses.filter(c => Number(c.day) === dIdx).sort((a, b) => b.priority - a.priority);
+      const picked = todayCourses[0] || [...state.courses].sort((a, b) => b.priority - a.priority)[0];
+      const hrs = picked ? recHours(Number(picked.priority)) : 0;
+
+      document.getElementById('suggestion-subject').textContent = picked ? picked.subject : 'هنوز درسی ثبت نشده';
+      document.getElementById('suggestion-tip').textContent = picked
+        ? `پیشنهاد هوشمند: ${hrs} ساعت مطالعه روی «${picked.subject}» در ${todayCourses[0] ? 'برنامه امروز' : 'اولویت‌های هفتگی'}.`
+        : 'از تب «برنامه» درس‌هایت را اضافه کن تا پیشنهاد ۱ تا ۴ ساعته فعال شود.';
+      document.getElementById('suggestion-hours').textContent = `${hrs}h`;
+
+      const pct = Math.min(100, Math.round((todaySec / (state.goalHours * 3600)) * 100));
+      const circ = 314.16;
+      document.getElementById('goal-ring').style.strokeDashoffset = String(circ - (circ * pct) / 100);
+      document.getElementById('goal-pct-label').textContent = `${pct}٪ هدف`;
+
+      renderTasks();
+      renderFilterChips();
+      renderCourses();
+      renderFocusSelect();
+      renderStats(totalSec);
+      document.getElementById('quick-note').value = state.note;
       updateNotifStatus();
     }
 
-    function renderSuggestion(dayIndex) {
-      const todayCourses = state.courses.filter(c => Number(c.day) === dayIndex).sort((a, b) => b.priority - a.priority);
-      const fallback = [...state.courses].sort((a, b) => b.priority - a.priority);
-      const picked = todayCourses[0] || fallback[0];
-
-      const subEl = document.getElementById('suggestion-subject');
-      const reasonEl = document.getElementById('suggestion-reason');
-      const tipEl = document.getElementById('suggestion-tip');
-      const hrsEl = document.getElementById('suggestion-hours');
-
-      if (!picked) {
-        subEl.textContent = 'هنوز درسی ثبت نشده';
-        reasonEl.textContent = 'برنامه امروز خالی است';
-        tipEl.textContent = 'از تب «برنامه» حداقل یک درس اضافه کن.';
-        hrsEl.textContent = '0';
-        return;
+    function startSuggestedFocus() {
+      switchTab('view-focus', 2);
+      if (state.mode !== 'stopwatch') {
+        state.mode = 'pomodoro';
+        state.seconds = 25 * 60;
+        document.getElementById('timer-display').textContent = '00:25:00';
       }
-
-      const hrs = getRecommendedHours(Number(picked.priority));
-      subEl.textContent = picked.subject;
-      hrsEl.textContent = String(hrs);
-      reasonEl.textContent = todayCourses[0] ? `مهم‌ترین درس امروز (${DAYS[dayIndex]}):` : `پیشنهاد از ${DAYS[picked.day]}:`;
-      tipEl.textContent = `پیشنهاد می‌شود امروز ${hrs} ساعت روی «${picked.subject}» تمرکز کنی.`;
     }
 
-    function renderSchedule() {
+    function renderTasks() {
+      document.getElementById('task-count-pill').textContent = `${state.tasks.filter(t => t.done).length}/${state.tasks.length}`;
+      const el = document.getElementById('task-list');
+      if (!state.tasks.length) { el.innerHTML = '<small style="color:var(--muted)">تسکی ثبت نشده است.</small>'; return; }
+      el.innerHTML = state.tasks.map(t => `
+        <div class="item ${t.done ? 'done' : ''}">
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;flex:1;">
+            <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask(${t.id})" style="width:auto;" />
+            <strong>${t.text}</strong>
+          </label>
+          <button class="btn-ghost btn-danger" onclick="delTask(${t.id})">×</button>
+        </div>`).join('');
+    }
+    window.toggleTask = id => { state.tasks = state.tasks.map(t => t.id === id ? { ...t, done: !t.done } : t); localStorage.setItem(K.tasks, JSON.stringify(state.tasks)); renderAll(); };
+    window.delTask = id => { state.tasks = state.tasks.filter(t => t.id !== id); localStorage.setItem(K.tasks, JSON.stringify(state.tasks)); renderAll(); };
+
+    document.getElementById('add-task-btn').addEventListener('click', () => {
+      const inp = document.getElementById('task-input');
+      const v = inp.value.trim();
+      if (!v) return;
+      state.tasks.unshift({ id: Date.now(), text: v, done: false });
+      localStorage.setItem(K.tasks, JSON.stringify(state.tasks));
+      inp.value = '';
+      renderAll();
+    });
+
+    document.getElementById('quick-note').addEventListener('input', e => {
+      state.note = e.target.value;
+      localStorage.setItem(K.note, state.note);
+    });
+
+    function renderFilterChips() {
+      const wrap = document.getElementById('filter-days');
+      const chips = [['all', 'همه'], ['6', 'شنبه'], ['0', 'یکشنبه'], ['1', 'دوشنبه'], ['2', 'سه‌شنبه'], ['3', 'چهارشنبه'], ['4', 'پنجشنبه'], ['5', 'جمعه']];
+      wrap.innerHTML = chips.map(([val, lbl]) => `<button class="day-chip ${state.filterDay === val ? 'active' : ''}" onclick="setFilter('${val}')">${lbl}</button>`).join('');
+    }
+    window.setFilter = v => { state.filterDay = v; renderFilterChips(); renderCourses(); };
+
+    function renderCourses() {
       document.getElementById('course-count').textContent = `${state.courses.length} درس`;
-      document.getElementById('home-course-count').textContent = String(state.courses.length);
-      const list = document.getElementById('schedule-list');
-      if (!state.courses.length) {
-        list.innerHTML = '<div class="empty-state">هنوز درسی اضافه نکرده‌ای.</div>';
-        return;
-      }
-      const sorted = [...state.courses].sort((a, b) => b.priority - a.priority || a.day - b.day);
-      list.innerHTML = sorted.map(c => {
-        const meta = getPriorityMeta(Number(c.priority));
-        return `
-          <div class="schedule-item">
-            <div>
-              <strong>${c.subject}</strong>
-              <div><span>${DAYS[c.day]}</span> • <span class="${meta.cls}">${meta.text}</span> • <span>${getRecommendedHours(Number(c.priority))} ساعت</span></div>
-            </div>
-            <button class="btn-outline btn-danger" onclick="deleteCourse(${c.id})">حذف</button>
-          </div>`;
-      }).join('');
+      const rows = state.courses.filter(c => state.filterDay === 'all' || String(c.day) === state.filterDay).sort((a, b) => b.priority - a.priority);
+      const el = document.getElementById('schedule-list');
+      if (!rows.length) { el.innerHTML = '<small style="color:var(--muted)">درسی در این فیلتر نیست.</small>'; return; }
+      el.innerHTML = rows.map(c => `
+        <div class="item">
+          <div><strong>${c.subject}</strong><br><small>${DAYS[c.day]} • ${recHours(Number(c.priority))} ساعت پیشنهادی</small></div>
+          <button class="btn-ghost btn-danger" onclick="delCourse(${c.id})">حذف</button>
+        </div>`).join('');
     }
-
-    function renderStats() {
-      const formatted = formatMinutes(state.studySeconds);
-      document.getElementById('home-study-time').textContent = formatted;
-      document.getElementById('stats-total-time').textContent = formatted;
-      document.getElementById('stats-sessions').textContent = String(state.sessions);
-      const pct = Math.min(100, Math.round((state.studySeconds / (4 * 3600)) * 100));
-      document.getElementById('stats-progress-fill').style.width = `${pct}%`;
-
-      const top = [...state.courses].sort((a, b) => b.priority - a.priority)[0];
-      document.getElementById('stats-top-subject').textContent = top ? top.subject : '—';
-    }
-
-    window.deleteCourse = function(id) {
-      state.courses = state.courses.filter(c => c.id !== id);
-      localStorage.setItem(KEYS.courses, JSON.stringify(state.courses));
-      renderApp();
-    };
-
-    document.getElementById('login-btn').addEventListener('click', () => {
-      const val = document.getElementById('user-name-input').value.trim();
-      if (!val) return;
-      state.name = val;
-      localStorage.setItem(KEYS.name, val);
-      renderApp();
-    });
-
-    document.getElementById('logout-btn').addEventListener('click', () => {
-      localStorage.removeItem(KEYS.name);
-      state.name = '';
-      renderApp();
-    });
+    window.delCourse = id => { state.courses = state.courses.filter(c => c.id !== id); localStorage.setItem(K.courses, JSON.stringify(state.courses)); renderAll(); };
 
     document.getElementById('add-course-btn').addEventListener('click', () => {
-      const day = Number(document.getElementById('day-select').value);
       const subject = document.getElementById('subject-input').value.trim();
+      const day = Number(document.getElementById('day-select').value);
       const priority = Number(document.getElementById('priority-select').value);
       if (!subject) return;
       state.courses.push({ id: Date.now(), day, subject, priority });
-      localStorage.setItem(KEYS.courses, JSON.stringify(state.courses));
+      localStorage.setItem(K.courses, JSON.stringify(state.courses));
       document.getElementById('subject-input').value = '';
-      renderApp();
+      renderAll();
     });
 
-    function formatClock(total) {
-      const s = Math.max(0, total);
-      const h = String(Math.floor(s / 3600)).padStart(2, '0');
-      const m = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
-      const sec = String(s % 60).padStart(2, '0');
-      return `${h}:${m}:${sec}`;
+    function renderFocusSelect() {
+      const sel = document.getElementById('focus-subject-select');
+      const names = [...new Set(state.courses.map(c => c.subject))];
+      sel.innerHTML = (names.length ? names : ['مطالعه عمومی']).map(n => `<option value="${n}">${n}</option>`).join('');
     }
 
-    function updateTimerUI() { document.getElementById('timer-display').textContent = formatClock(state.seconds); }
+    function fmtClock(s) {
+      const x = Math.max(0, s);
+      return `${String(Math.floor(x / 3600)).padStart(2, '0')}:${String(Math.floor((x % 3600) / 60)).padStart(2, '0')}:${String(x % 60).padStart(2, '0')}`;
+    }
 
-    function saveElapsed() {
-      if (state.runElapsed >= 5) {
-        state.studySeconds += state.runElapsed;
-        state.sessions += 1;
-        localStorage.setItem(KEYS.studySeconds, String(state.studySeconds));
-        localStorage.setItem(KEYS.sessions, String(state.sessions));
-        renderStats();
+    function setTimerMode(mode, sec) {
+      stopTimer(true);
+      state.mode = mode; state.seconds = sec;
+      document.querySelectorAll('.seg button').forEach(b => b.classList.remove('active'));
+      document.getElementById(`mode-${mode}`).classList.add('active');
+      document.getElementById('timer-display').textContent = fmtClock(sec);
+    }
+    document.getElementById('mode-stopwatch').addEventListener('click', () => setTimerMode('stopwatch', 0));
+    document.getElementById('mode-pomodoro').addEventListener('click', () => setTimerMode('pomodoro', 25 * 60));
+    document.getElementById('mode-deep').addEventListener('click', () => setTimerMode('deep', 60 * 60));
+
+    function saveRun() {
+      if (state.runElapsed < 5) { state.runElapsed = 0; return; }
+      const k = todayKey();
+      state.history[k] = Number(state.history[k] || 0) + state.runElapsed;
+      state.sessions += 1;
+      if (state.lastStudyDay !== k) {
+        const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+        state.streak = state.lastStudyDay === yesterday ? state.streak + 1 : 1;
+        state.lastStudyDay = k;
+        localStorage.setItem(K.streak, String(state.streak));
+        localStorage.setItem(K.lastStudyDay, k);
       }
+      localStorage.setItem(K.history, JSON.stringify(state.history));
+      localStorage.setItem(K.sessions, String(state.sessions));
       state.runElapsed = 0;
+      renderAll();
     }
 
     function stopTimer(save = false) {
-      clearInterval(state.interval);
-      state.interval = null;
-      state.running = false;
-      if (save) saveElapsed();
+      clearInterval(state.interval); state.interval = null; state.running = false;
+      if (save) saveRun();
     }
-
-    function playChime() {
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.frequency.setValueAtTime(523.25, ctx.currentTime);
-        gain.gain.setValueAtTime(0.08, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 1.2);
-        osc.connect(gain); gain.connect(ctx.destination);
-        osc.start(); osc.stop(ctx.currentTime + 1.2);
-      } catch (_) {}
-    }
-
-    document.getElementById('mode-stopwatch').addEventListener('click', () => {
-      stopTimer(true);
-      state.mode = 'stopwatch';
-      state.seconds = 0;
-      document.getElementById('mode-stopwatch').classList.add('active');
-      document.getElementById('mode-countdown').classList.remove('active');
-      document.getElementById('countdown-presets').classList.add('hidden');
-      document.getElementById('timer-mode-label').textContent = 'کرنومتر';
-      updateTimerUI();
-    });
-
-    document.getElementById('mode-countdown').addEventListener('click', () => {
-      stopTimer(true);
-      state.mode = 'countdown';
-      state.seconds = 25 * 60;
-      document.getElementById('mode-countdown').classList.add('active');
-      document.getElementById('mode-stopwatch').classList.remove('active');
-      document.getElementById('countdown-presets').classList.remove('hidden');
-      document.getElementById('timer-mode-label').textContent = 'تایمر معکوس';
-      updateTimerUI();
-    });
-
-    document.querySelectorAll('#countdown-presets button').forEach(btn => {
-      btn.addEventListener('click', () => {
-        stopTimer(false);
-        state.seconds = Number(btn.dataset.min) * 60;
-        updateTimerUI();
-      });
-    });
 
     document.getElementById('timer-start').addEventListener('click', () => {
       if (state.running) return;
       state.running = true;
       state.interval = setInterval(() => {
         state.runElapsed += 1;
-        if (state.mode === 'stopwatch') {
-          state.seconds += 1;
-        } else {
-          state.seconds -= 1;
-          if (state.seconds <= 0) {
-            state.seconds = 0;
-            stopTimer(true);
-            playChime();
-          }
-        }
-        updateTimerUI();
+        if (state.mode === 'stopwatch') state.seconds += 1;
+        else { state.seconds -= 1; if (state.seconds <= 0) { state.seconds = 0; stopTimer(true); } }
+        document.getElementById('timer-display').textContent = fmtClock(state.seconds);
       }, 1000);
     });
-
     document.getElementById('timer-pause').addEventListener('click', () => stopTimer(true));
     document.getElementById('timer-reset').addEventListener('click', () => {
-      stopTimer(false);
-      state.runElapsed = 0;
-      state.seconds = state.mode === 'countdown' ? 25 * 60 : 0;
-      updateTimerUI();
+      stopTimer(false); state.runElapsed = 0;
+      state.seconds = state.mode === 'pomodoro' ? 25 * 60 : state.mode === 'deep' ? 60 * 60 : 0;
+      document.getElementById('timer-display').textContent = fmtClock(state.seconds);
+    });
+
+    function renderStats(totalSec) {
+      document.getElementById('stats-total-pill').textContent = fmtMin(totalSec);
+      document.getElementById('stats-sessions').textContent = String(state.sessions);
+      document.getElementById('stats-avg').textContent = state.sessions ? fmtMin(Math.round(totalSec / state.sessions)) : '0m';
+      document.getElementById('stats-goal').textContent = `${state.goalHours}h`;
+      const top = [...state.courses].sort((a, b) => b.priority - a.priority)[0];
+      document.getElementById('stats-top').textContent = top ? top.subject : '—';
+
+      const bars = document.getElementById('weekly-bars');
+      const days = [];
+      for (let i = 6; i >= 0; i--) {
+        const dt = new Date(Date.now() - i * 86400000);
+        const key = dt.toISOString().slice(0, 10);
+        days.push({ lbl: DAYS[dt.getDay()].slice(0, 2), sec: Number(state.history[key] || 0) });
+      }
+      const maxSec = Math.max(3600, ...days.map(d => d.sec));
+      bars.innerHTML = days.map(d => `<div class="bar-col"><div class="bar-fill" style="height:${Math.max(8, Math.round((d.sec / maxSec) * 100))}%"></div><span>${d.lbl}</span></div>`).join('');
+    }
+
+    document.getElementById('login-btn').addEventListener('click', () => {
+      const name = document.getElementById('user-name-input').value.trim();
+      const goal = Math.max(1, Math.min(8, Number(document.getElementById('goal-hours-input').value || 4)));
+      if (!name) return;
+      state.name = name; state.goalHours = goal;
+      localStorage.setItem(K.name, name); localStorage.setItem(K.goal, String(goal));
+      renderAll();
+    });
+
+    document.getElementById('logout-btn').addEventListener('click', () => { localStorage.removeItem(K.name); state.name = ''; renderAll(); });
+    document.querySelectorAll('[data-theme]').forEach(b => b.addEventListener('click', () => { state.theme = b.dataset.theme; document.body.setAttribute('data-theme', state.theme); localStorage.setItem(K.theme, state.theme); }));
+
+    document.getElementById('export-btn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify({ name: state.name, goalHours: state.goalHours, courses: state.courses, tasks: state.tasks, note: state.note, history: state.history, sessions: state.sessions, streak: state.streak }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'plan-backup.json'; a.click();
     });
 
     function updateNotifStatus() {
       const el = document.getElementById('notif-status');
-      if (!('Notification' in window)) { el.textContent = 'مرورگر پشتیبانی نمی‌کند'; return; }
-      const p = Notification.permission;
-      el.textContent = p === 'granted' ? 'فعال (ساعت ۱۰ صبح)' : p === 'denied' ? 'مسدود در مرورگر' : 'غیرفعال';
+      if (!('Notification' in window)) { el.textContent = 'پشتیبانی نمی‌شود'; return; }
+      el.textContent = Notification.permission === 'granted' ? 'فعال (هنگام باز بودن در ساعت ۱۰ صبح)' : Notification.permission === 'denied' ? 'مسدود در مرورگر' : 'غیرفعال';
     }
-
-    document.getElementById('notif-btn').addEventListener('click', async () => {
-      if (!('Notification' in window)) return;
-      await Notification.requestPermission();
-      updateNotifStatus();
-    });
+    document.getElementById('notif-btn').addEventListener('click', async () => { if ('Notification' in window) { await Notification.requestPermission(); updateNotifStatus(); } });
 
     setInterval(() => {
       if (!('Notification' in window) || Notification.permission !== 'granted' || !state.name) return;
-      const now = new Date();
-      const todayKey = now.toISOString().slice(0, 10);
-      if (now.getHours() === 10 && localStorage.getItem(KEYS.lastNotif) !== todayKey) {
+      const now = new Date(); const k = todayKey();
+      if (now.getHours() === 10 && localStorage.getItem(K.lastNotif) !== k) {
         new Notification(`سلام ${state.name} 👋`, { body: 'وقت بررسی برنامه درسی امروزت در Plan است!' });
-        localStorage.setItem(KEYS.lastNotif, todayKey);
+        localStorage.setItem(K.lastNotif, k);
       }
     }, 60000);
 
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
-    }
-
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
     const installBanner = document.getElementById('install-banner');
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      state.deferredPrompt = e;
-      installBanner.style.display = 'flex';
-    });
-
-    document.getElementById('install-btn').addEventListener('click', async () => {
-      if (!state.deferredPrompt) return;
-      state.deferredPrompt.prompt();
-      await state.deferredPrompt.userChoice;
-      state.deferredPrompt = null;
-      installBanner.style.display = 'none';
-    });
-
-    document.getElementById('close-install').addEventListener('click', () => {
-      installBanner.style.display = 'none';
-    });
+    window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); state.deferredPrompt = e; installBanner.style.display = 'flex'; });
+    document.getElementById('install-btn').addEventListener('click', async () => { if (!state.deferredPrompt) return; state.deferredPrompt.prompt(); await state.deferredPrompt.userChoice; state.deferredPrompt = null; installBanner.style.display = 'none'; });
+    document.getElementById('close-install').addEventListener('click', () => { installBanner.style.display = 'none'; });
 
     const isIos = /iphone|ipad|ipod/.test(navigator.userAgent.toLowerCase());
     const isStandalone = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
@@ -991,7 +894,7 @@
       installBanner.style.display = 'flex';
     }
 
-    renderApp();
+    renderAll();
   </script>
 </body>
 </html>
