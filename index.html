@@ -291,7 +291,6 @@
         </div>
       </div>
 
-      <!-- 0. HOME -->
       <section id="view-home" class="view active">
         <div class="glass card">
           <div class="hero-box">
@@ -342,7 +341,6 @@
         </div>
       </section>
 
-      <!-- 1. SCHEDULE -->
       <section id="view-schedule" class="view">
         <div class="glass card">
           <div class="card-head"><h3>برنامه کلاسی هفتگی</h3><span class="pill" id="course-count">0 درس</span></div>
@@ -364,7 +362,6 @@
         </div>
       </section>
 
-      <!-- 2. FOCUS -->
       <section id="view-focus" class="view">
         <div class="glass card">
           <div class="card-head"><h3>اتاق تمرکز عمیق</h3><select id="focus-subject-select" style="max-width:230px;"></select></div>
@@ -388,7 +385,6 @@
         </div>
       </section>
 
-      <!-- 3. ALARMS -->
       <section id="view-alarms" class="view">
         <div class="glass card">
           <div class="card-head"><h3>استودیو آلارم شخصی</h3><span class="pill peach">تقویم فارسی</span></div>
@@ -440,7 +436,6 @@
         </div>
       </section>
 
-      <!-- 4. STATS -->
       <section id="view-stats" class="view">
         <div class="glass card">
           <div class="card-head"><h3>آمار دقیق مطالعه</h3><span class="pill" id="stats-range-badge">۱ روز اخیر</span></div>
@@ -460,7 +455,6 @@
         </div>
       </section>
 
-      <!-- 5. SETTINGS -->
       <section id="view-settings" class="view">
         <div class="glass card">
           <div class="card-head"><h3>حساب‌ها و جابه‌جایی</h3><span class="pill active-acc" id="accounts-count-pill">۱ حساب</span></div>
@@ -548,9 +542,9 @@
       'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'
     ];
     const K = {
-      accounts: 'plan_v8_accounts', activeAccountId: 'plan_v8_active_account',
-      timerRun: 'plan_v9_timer_run', lastSeenTs: 'plan_v4_last_seen_ts',
-      theme: 'plan_pastel_theme', lastAlarmFire: 'plan_v4_last_alarm_fire'
+      accounts: 'Plan_v8_accounts', activeAccountId: 'Plan_v8_active_account',
+      timerRun: 'Plan_v9_timer_run', lastSeenTs: 'Plan_v4_last_seen_ts',
+      theme: 'Plan_pastel_theme', lastAlarmFire: 'Plan_v4_last_alarm_fire'
     };
     const DAYS = { 6: 'شنبه', 0: 'یکشنبه', 1: 'دوشنبه', 2: 'سه‌شنبه', 3: 'چهارشنبه', 4: 'پنجشنبه', 5: 'جمعه' };
     const RANGE_LABELS = { '1d': '۱ روز اخیر', '1m': '۱ ماه اخیر', '3m': '۳ ماه اخیر', '1y': '۱ سال اخیر' };
@@ -682,7 +676,6 @@
     }
     function nextQuote() { state.quoteIdx = (state.quoteIdx + 1) % QUOTES.length; document.getElementById('quote-text').textContent = QUOTES[state.quoteIdx]; }
 
-    /* ---- Background Timer Engine ---- */
     function readSavedTimer() {
       try { return JSON.parse(localStorage.getItem(K.timerRun) || 'null'); } catch (_) { return null; }
     }
@@ -726,11 +719,8 @@
         state.runElapsed = Math.min(totalPlanned, Math.max(0, totalPlanned - rem));
         state.seconds = rem;
         document.getElementById('timer-display').textContent = fmtClock(rem);
-        if (rem <= 0) {
-          stopTimer(true);
-        } else if (statusEl) {
-          statusEl.textContent = 'تایمر در پس‌زمینه فعال است';
-        }
+        if (rem <= 0) stopTimer(true);
+        else if (statusEl) statusEl.textContent = 'تایمر در پس‌زمینه فعال است';
       }
     }
 
@@ -741,9 +731,7 @@
 
     function setTimerMode(mode, sec) {
       if (state.running) stopTimer(true);
-      state.mode = mode;
-      state.seconds = sec;
-      state.runElapsed = 0;
+      state.mode = mode; state.seconds = sec; state.runElapsed = 0;
       writeSavedTimer(null);
       document.querySelectorAll('.seg button').forEach(b => b.classList.remove('active'));
       document.getElementById(`mode-${mode}`).classList.add('active');
@@ -772,8 +760,7 @@
         acc.streak = acc.lastStudyDay === y ? acc.streak + 1 : 1; acc.lastStudyDay = k;
       }
       persistAccounts();
-      noteEl.value = '';
-      state.runElapsed = 0;
+      noteEl.value = ''; state.runElapsed = 0;
       state.seconds = state.mode === 'pomodoro' ? 1500 : state.mode === 'deep' ? 3600 : 0;
       renderAll();
     }
@@ -789,9 +776,7 @@
           state.runElapsed = Math.min(totalPlanned, Math.max(0, totalPlanned - rem));
         }
       }
-      clearInterval(state.interval);
-      state.interval = null;
-      state.running = false;
+      clearInterval(state.interval); state.interval = null; state.running = false;
       writeSavedTimer(null);
       if (save) saveRun(saved?.accountId || null);
       else {
@@ -807,26 +792,20 @@
       const now = Date.now();
       const subject = document.getElementById('focus-subject-select').value || CORE_SUBJECTS[0];
       const baseSec = state.mode === 'stopwatch' ? state.seconds : (state.seconds > 0 ? state.seconds : (state.mode === 'pomodoro' ? 1500 : 3600));
-      const payload = {
+      writeSavedTimer({
         running: true, accountId: acc.id, mode: state.mode, subject,
         startedAtTs: now - (state.mode === 'stopwatch' ? baseSec * 1000 : 0),
         totalPlanned: state.mode === 'stopwatch' ? 0 : (state.mode === 'pomodoro' ? 1500 : 3600),
         targetEndTs: state.mode === 'stopwatch' ? 0 : now + baseSec * 1000
-      };
-      writeSavedTimer(payload);
-      state.running = true;
-      syncTimerFromClock();
-      startTimerLoop();
+      });
+      state.running = true; syncTimerFromClock(); startTimerLoop();
     });
     document.getElementById('timer-pause').addEventListener('click', () => stopTimer(true));
     document.getElementById('timer-reset').addEventListener('click', () => stopTimer(false));
 
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden) { checkMissedAlarmsOnOpen(); syncTimerFromClock(); renderAll(); }
-    });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) { checkMissedAlarmsOnOpen(); syncTimerFromClock(); renderAll(); } });
     window.addEventListener('pageshow', () => { checkMissedAlarmsOnOpen(); syncTimerFromClock(); renderAll(); });
 
-    /* ---- Missed Alarms ---- */
     function checkMissedAlarmsOnOpen() {
       const acc = currentAccount();
       const now = new Date(), nowTs = now.getTime(), lastSeen = Number(localStorage.getItem(K.lastSeenTs) || 0);
@@ -870,12 +849,10 @@
     }
     window.jumpToSubjectFocus = subject => { switchTab('view-focus', 2); const sel = document.getElementById('focus-subject-select'); if ([...sel.options].some(o => o.value === subject)) sel.value = subject; };
 
-    /* ---- Accounts ---- */
     function renderAccountsSection() {
       const acc = currentAccount();
       document.getElementById('accounts-count-pill').textContent = `${state.accounts.length} حساب`;
-      const el = document.getElementById('accounts-list');
-      el.innerHTML = state.accounts.map(a => {
+      document.getElementById('accounts-list').innerHTML = state.accounts.map(a => {
         const isCurrent = acc && a.id === acc.id;
         return `
         <div class="item">
@@ -905,47 +882,31 @@
       state.accounts.unshift(newAcc); state.activeAccountId = newAcc.id; persistAccounts(); nameInp.value = ''; renderAll();
     });
 
-    /* ---- Backup Box (Export, Copy, Restore) ---- */
-    function buildBackupJson() {
-      return JSON.stringify({ activeAccountId: state.activeAccountId, accounts: state.accounts }, null, 2);
-    }
+    function buildBackupJson() { return JSON.stringify({ activeAccountId: state.activeAccountId, accounts: state.accounts }, null, 2); }
     function refreshBackupBox(msg = '') {
-      const ta = document.getElementById('backup-text');
-      if (ta) ta.value = buildBackupJson();
-      const st = document.getElementById('backup-status');
-      if (st && msg) st.textContent = msg;
+      const ta = document.getElementById('backup-text'); if (ta) ta.value = buildBackupJson();
+      const st = document.getElementById('backup-status'); if (st && msg) st.textContent = msg;
     }
     document.getElementById('refresh-backup-btn').addEventListener('click', () => refreshBackupBox('متن بکاپ به‌روزرسانی شد.'));
     document.getElementById('copy-backup-btn').addEventListener('click', async () => {
-      const text = buildBackupJson();
-      document.getElementById('backup-text').value = text;
-      try { await navigator.clipboard.writeText(text); } catch (_) {
-        const ta = document.getElementById('backup-text'); ta.select(); document.execCommand('copy');
-      }
+      const text = buildBackupJson(); document.getElementById('backup-text').value = text;
+      try { await navigator.clipboard.writeText(text); } catch (_) { const ta = document.getElementById('backup-text'); ta.select(); document.execCommand('copy'); }
       document.getElementById('backup-status').textContent = 'متن بکاپ کپی شد. هر جا خواستی بچسبان و بارگذاری کن.';
     });
     document.getElementById('restore-backup-btn').addEventListener('click', () => {
-      const raw = document.getElementById('backup-text').value.trim();
-      const st = document.getElementById('backup-status');
+      const raw = document.getElementById('backup-text').value.trim(), st = document.getElementById('backup-status');
       if (!raw) { st.textContent = 'ابتدا متن بکاپ را در کادر بچسبان.'; return; }
       try {
         const parsed = JSON.parse(raw);
-        if (!Array.isArray(parsed.accounts) || !parsed.accounts.length) {
-          st.textContent = 'ساختار بکاپ معتبر نیست.'; return;
-        }
+        if (!Array.isArray(parsed.accounts) || !parsed.accounts.length) { st.textContent = 'ساختار بکاپ معتبر نیست.'; return; }
         if (state.running) stopTimer(false);
         state.accounts = parsed.accounts;
-        state.activeAccountId = parsed.activeAccountId && parsed.accounts.some(a => a.id === parsed.activeAccountId)
-          ? parsed.activeAccountId : parsed.accounts[0].id;
-        persistAccounts();
-        renderAll();
+        state.activeAccountId = parsed.activeAccountId && parsed.accounts.some(a => a.id === parsed.activeAccountId) ? parsed.activeAccountId : parsed.accounts[0].id;
+        persistAccounts(); renderAll();
         st.textContent = 'اطلاعات بکاپ با موفقیت بارگذاری شد.';
-      } catch (_) {
-        st.textContent = 'متن JSON نامعتبر است؛ متن را کامل و بدون تغییر بچسبان.';
-      }
+      } catch (_) { st.textContent = 'متن JSON نامعتبر است؛ متن را کامل و بدون تغییر بچسبان.'; }
     });
 
-    /* ---- Renderers ---- */
     function renderAll() {
       const acc = currentAccount();
       if (!acc) {
@@ -986,8 +947,7 @@
       renderMissedBanner(); renderMissedList(); renderTasks(); renderFilterChips(); renderCourses();
       renderSubjectSelects(); renderSessionHistory(); renderStats(); renderAlarms(); renderAccountsSection();
       document.getElementById('quick-note').value = acc.note;
-      updateNotifStatus();
-      syncTimerFromClock();
+      updateNotifStatus(); syncTimerFromClock();
     }
 
     function startSuggestedFocus() {
@@ -1001,8 +961,7 @@
     function renderTasks() {
       const acc = currentAccount(); if (!acc) return;
       document.getElementById('task-count-pill').textContent = `${acc.tasks.filter(t => t.done).length}/${acc.tasks.length}`;
-      const el = document.getElementById('task-list');
-      el.innerHTML = acc.tasks.length ? acc.tasks.map(t => `<div class="item ${t.done ? 'done' : ''}"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;flex:1;"><input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask(${t.id})" style="width:auto;" /><strong>${t.text}</strong></label><button class="btn-ghost btn-danger" onclick="delTask(${t.id})">×</button></div>`).join('') : '<small style="color:var(--muted)">تسکی ثبت نشده است.</small>';
+      document.getElementById('task-list').innerHTML = acc.tasks.length ? acc.tasks.map(t => `<div class="item ${t.done ? 'done' : ''}"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;flex:1;"><input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask(${t.id})" style="width:auto;" /><strong>${t.text}</strong></label><button class="btn-ghost btn-danger" onclick="delTask(${t.id})">×</button></div>`).join('') : '<small style="color:var(--muted)">تسکی ثبت نشده است.</small>';
     }
     window.toggleTask = id => { const acc = currentAccount(); if (!acc) return; acc.tasks = acc.tasks.map(t => t.id === id ? { ...t, done: !t.done } : t); persistAccounts(); renderAll(); };
     window.delTask = id => { const acc = currentAccount(); if (!acc) return; acc.tasks = acc.tasks.filter(t => t.id !== id); persistAccounts(); renderAll(); };
@@ -1141,7 +1100,7 @@
       const json = buildBackupJson();
       document.getElementById('backup-text').value = json;
       const blob = new Blob([json], { type: 'application/json' });
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'plan-accounts-backup.json'; a.click();
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'Plan-accounts-backup.json'; a.click();
       document.getElementById('backup-status').textContent = 'فایل بکاپ دانلود شد و متن آن هم در کادر پایین قرار گرفت.';
     });
 
