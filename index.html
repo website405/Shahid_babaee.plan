@@ -6,7 +6,7 @@
   <title>Plan | استودیو هوشمند مطالعه</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/jpeg" href="./plan.jpg" />
-  <link rel="apple-touch-icon" href="./Plan.jpg" />
+  <link rel="apple-touch-icon" href="./plan.jpg" />
   <meta name="theme-color" content="#7dd3b0" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -267,7 +267,7 @@
     <main id="app-view" class="hidden">
       <header class="glass">
         <div class="brand">
-          <div class="logo"><img src="./Plan.jpg" alt="لوگوی Plan" /></div>
+          <div class="logo"><img src="./plan.jpg" alt="لوگوی Plan" /></div>
           <div>
             <h1 id="welcome-text">سلام!</h1>
             <p id="today-date"></p>
@@ -1111,7 +1111,7 @@
     }
     document.getElementById('notif-btn').addEventListener('click', async () => { if ('Notification' in window) { await Notification.requestPermission(); updateNotifStatus(); } });
 
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./main.js').catch(() => {});
     const installBanner = document.getElementById('install-banner');
     window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); state.deferredPrompt = e; installBanner.style.display = 'flex'; });
     document.getElementById('install-btn').addEventListener('click', async () => { if (!state.deferredPrompt) return; state.deferredPrompt.prompt(); await state.deferredPrompt.userChoice; state.deferredPrompt = null; installBanner.style.display = 'none'; });
