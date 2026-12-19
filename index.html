@@ -239,6 +239,16 @@
       background: var(--glass-strong); backdrop-filter: blur(16px); border: 1px solid var(--accent);
       border-radius: 16px; padding: 12px 14px; display: none; align-items: center; justify-content: space-between; gap: 10px; z-index: 1000;
     }
+    .install-modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 18, 28, 0.58);
+      backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center;
+      padding: 16px; z-index: 2000;
+    }
+    .install-modal-backdrop.open { display: flex; }
+    .install-modal { width: 100%; max-width: 460px; padding: 20px; }
+    .install-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 12px 0; }
+    .install-steps { display: flex; flex-direction: column; gap: 8px; margin: 12px 0 16px; font-size: 13px; line-height: 1.7; }
+    .install-step { padding: 10px 12px; border-radius: 13px; background: var(--tile-bg); border: 1px solid var(--glass-border); }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -478,10 +488,10 @@
           </div>
           <div class="item" style="margin-top:8px;">
             <div>
-              <strong>نصب اپ روی دستگاه (PWA)</strong><br>
-              <small id="settings-install-status">اگر بنر نصب را بستی، از اینجا دوباره نصب کن</small>
+              <strong>نصب اپ روی دستگاه</strong><br>
+              <small id="settings-install-status">اگر به پیام نصب نرسیدی یا بستی، همین دکمه را بزن</small>
             </div>
-            <button id="settings-install-btn" class="btn">نصب برنامه</button>
+            <button id="settings-install-btn" type="button" class="btn">نصب اپ</button>
           </div>
           <div class="item" style="margin-top:8px;">
             <div><strong>مجوز نوتیفیکیشن مرورگر</strong><br><small id="notif-status">بررسی نشده</small></div>
@@ -508,6 +518,28 @@
         </div>
       </section>
     </main>
+  </div>
+
+  <div id="install-modal-backdrop" class="install-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
+    <div class="glass install-modal">
+      <div class="card-head" style="margin-bottom:6px;">
+        <h3 id="install-modal-title">نصب برنامه Plan</h3>
+        <button id="close-install-modal" class="btn-ghost" type="button">بستن</button>
+      </div>
+      <p id="install-modal-desc" style="font-size:12.5px;color:var(--muted);line-height:1.7;">
+        اگر پنجره نصب مستقیم باز نشد، تب دستگاه خودت را انتخاب کن و طبق مراحل زیر برنامه را روی صفحه اصلی اضافه کن.
+      </p>
+      <div class="install-tabs">
+        <button type="button" class="btn-ghost active" data-install-os="android">اندروید</button>
+        <button type="button" class="btn-ghost" data-install-os="ios">آیفون / iOS</button>
+        <button type="button" class="btn-ghost" data-install-os="desktop">دسکتاپ</button>
+      </div>
+      <div id="install-steps" class="install-steps"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button id="modal-direct-install-btn" type="button" class="btn" style="flex:1;">تلاش برای نصب مستقیم</button>
+        <button id="modal-done-btn" type="button" class="btn-ghost" onclick="closeInstallModal()">متوجه شدم</button>
+      </div>
+    </div>
   </div>
 
   <nav id="dock-wrap" class="dock-wrap hidden">
@@ -642,6 +674,7 @@
       statsRange: '1d', filterDay: 'all', quoteIdx: 0, mode: 'stopwatch',
       running: false, seconds: 0, runElapsed: 0, interval: null, deferredPrompt: null
     };
+    window.__planInstallPrompt = window.__planInstallPrompt || null;
 
     function currentAccount() { return state.accounts.find(a => a.id === state.activeAccountId) || null; }
     function persistAccounts() {
@@ -1124,12 +1157,66 @@
     const installBanner = document.getElementById('install-banner');
     const settingsInstallBtn = document.getElementById('settings-install-btn');
     const settingsInstallStatus = document.getElementById('settings-install-status');
+    const installModalBackdrop = document.getElementById('install-modal-backdrop');
+    const installStepsEl = document.getElementById('install-steps');
+    const modalDirectInstallBtn = document.getElementById('modal-direct-install-btn');
+
+    const INSTALL_GUIDES = {
+      android: [
+        '۱. روی آیکون سه‌نقطه (⋮) در گوشه بالای مرورگر کروم بزن.',
+        '۲. گزینه «Install app» یا «Add to Home screen» را انتخاب کن.',
+        '۳. روی «Install» بزن تا آیکون Plan روی صفحه اصلی قرار بگیرد.'
+      ],
+      ios: [
+        '۱. در سافاری روی دکمه اشتراک‌گذاری (Share / مربع با فلش بالا) بزن.',
+        '۲. صفحه را کمی پایین بکش و «Add to Home Screen» را انتخاب کن.',
+        '۳. در بالا سمت راست روی «Add» بزن.'
+      ],
+      desktop: [
+        '۱. در نوار آدرس کروم یا اج روی آیکون نصب (مانیتور/فلش پایین) کلیک کن.',
+        '۲. یا از منوی مرورگر مسیر Cast, save, and share ← Install page as app را بزن.',
+        '۳. پنجره نصب را تأیید کن.'
+      ]
+    };
+
+    function detectInstallOs() {
+      const ua = navigator.userAgent || '';
+      if (/iphone|ipad|ipod/i.test(ua)) return 'ios';
+      if (/android/i.test(ua)) return 'android';
+      return 'desktop';
+    }
 
     function isStandaloneMode() {
       return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
     }
 
+    function renderInstallGuide(os) {
+      document.querySelectorAll('[data-install-os]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.installOs === os);
+      });
+      const steps = INSTALL_GUIDES[os] || INSTALL_GUIDES.android;
+      installStepsEl.innerHTML = steps.map(s => `<div class="install-step">${s}</div>`).join('');
+    }
+
+    function openInstallModal() {
+      const promptEvt = state.deferredPrompt || window.__planInstallPrompt;
+      renderInstallGuide(detectInstallOs());
+      if (modalDirectInstallBtn) {
+        modalDirectInstallBtn.disabled = isStandaloneMode() || !promptEvt;
+        modalDirectInstallBtn.textContent = isStandaloneMode()
+          ? 'برنامه نصب شده است'
+          : (promptEvt ? 'نصب مستقیم هم‌اکنون' : 'پنجره خودکار در این مرورگر فعال نیست');
+      }
+      installModalBackdrop.classList.add('open');
+    }
+
+    function closeInstallModal() {
+      installModalBackdrop.classList.remove('open');
+    }
+    window.closeInstallModal = closeInstallModal;
+
     function syncInstallUi() {
+      const promptEvt = state.deferredPrompt || window.__planInstallPrompt;
       if (!settingsInstallBtn || !settingsInstallStatus) return;
       if (isStandaloneMode()) {
         settingsInstallBtn.textContent = 'نصب شده';
@@ -1139,48 +1226,66 @@
         return;
       }
       settingsInstallBtn.disabled = false;
-      if (state.deferredPrompt) {
-        settingsInstallBtn.textContent = 'نصب برنامه';
-        settingsInstallStatus.textContent = 'آماده نصب مستقیم روی صفحه اصلی.';
+      if (promptEvt) {
+        settingsInstallBtn.textContent = 'نصب اپ';
+        settingsInstallStatus.textContent = 'آماده نصب مستقیم؛ اگر باز نشد راهنما باز می‌شود.';
       } else {
-        settingsInstallBtn.textContent = 'راهنمای نصب';
-        settingsInstallStatus.textContent = 'در کروم/اج: منوی ⋮ ← Install app | در آیفون: Share ← Add to Home Screen';
+        settingsInstallBtn.textContent = 'نصب اپ';
+        settingsInstallStatus.textContent = 'اگر به پیام نرسیدی بزن تا راهنمای نصب همان دستگاه باز شود.';
       }
     }
 
-    async function triggerAppInstall() {
+    async function handleSettingsInstallClick() {
+      const promptEvt = state.deferredPrompt || window.__planInstallPrompt;
       if (isStandaloneMode()) {
         syncInstallUi();
+        if (settingsInstallStatus) settingsInstallStatus.textContent = 'برنامه هم‌اکنون نصب شده است.';
         return;
       }
-      if (state.deferredPrompt) {
-        state.deferredPrompt.prompt();
-        const choice = await state.deferredPrompt.userChoice;
-        state.deferredPrompt = null;
-        if (installBanner) installBanner.style.display = 'none';
-        if (choice && choice.outcome === 'accepted' && settingsInstallStatus) {
-          settingsInstallStatus.textContent = 'درخواست نصب تأیید شد.';
+      if (promptEvt) {
+        try {
+          promptEvt.prompt();
+          const result = await promptEvt.userChoice;
+          state.deferredPrompt = null;
+          window.__planInstallPrompt = null;
+          if (installBanner) installBanner.style.display = 'none';
+          syncInstallUi();
+          if (result && result.outcome === 'accepted') {
+            if (settingsInstallStatus) settingsInstallStatus.textContent = 'نصب شروع شد.';
+            return;
+          }
+        } catch (_) {
+          state.deferredPrompt = null;
+          window.__planInstallPrompt = null;
         }
-        syncInstallUi();
-        return;
       }
-      if (settingsInstallStatus) {
-        settingsInstallStatus.textContent = 'پرامپت خودکار در دسترس نیست؛ از منوی مرورگر «Install app» یا «Add to Home Screen» را بزن.';
-      }
+      openInstallModal();
     }
 
     window.addEventListener('beforeinstallprompt', e => {
       e.preventDefault();
       state.deferredPrompt = e;
+      window.__planInstallPrompt = e;
       if (installBanner && !isStandaloneMode()) installBanner.style.display = 'flex';
       syncInstallUi();
     });
     window.addEventListener('appinstalled', () => {
       state.deferredPrompt = null;
+      window.__planInstallPrompt = null;
+      if (installBanner) installBanner.style.display = 'none';
+      closeInstallModal();
       syncInstallUi();
     });
-    document.getElementById('install-btn').addEventListener('click', triggerAppInstall);
-    settingsInstallBtn.addEventListener('click', triggerAppInstall);
+    document.querySelectorAll('[data-install-os]').forEach(btn => {
+      btn.addEventListener('click', () => renderInstallGuide(btn.dataset.installOs));
+    });
+    document.getElementById('install-btn').addEventListener('click', handleSettingsInstallClick);
+    settingsInstallBtn.addEventListener('click', handleSettingsInstallClick);
+    modalDirectInstallBtn.addEventListener('click', handleSettingsInstallClick);
+    document.getElementById('close-install-modal').addEventListener('click', closeInstallModal);
+    installModalBackdrop.addEventListener('click', e => {
+      if (e.target === installModalBackdrop) closeInstallModal();
+    });
     document.getElementById('close-install').addEventListener('click', () => {
       installBanner.style.display = 'none';
       syncInstallUi();
