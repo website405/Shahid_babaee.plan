@@ -63,3 +63,16 @@ self.addEventListener('fetch', event => {
     })
   );
 });
+{
+  "name": "Plan | استودیو هوشمند مطالعه",
+  "short_name": "Plan",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f8ff",
+  "theme_color": "#7dd3b0",
+  "icons": [
+    { "src": "./plan.jpg", "sizes": "192x192", "type": "image/jpeg" },
+    { "src": "./plan.jpg", "sizes": "512x512", "type": "image/jpeg" }
+  ]
+}
