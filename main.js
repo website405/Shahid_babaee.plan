@@ -1,4 +1,4 @@
-const CACHE_NAME = 'plan-studio-v2';
+const CACHE_NAME = 'plan-studio-v3';
 const ASSETS = [
   './',
   './index.html',
