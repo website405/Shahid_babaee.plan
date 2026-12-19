@@ -84,9 +84,10 @@
     header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; margin-bottom: 14px; flex-wrap: wrap; }
     .brand { display: flex; align-items: center; gap: 12px; }
     .logo {
-      width: 46px; height: 46px; border-radius: 15px; background: linear-gradient(135deg, var(--accent), var(--pastel-lav));
-      display: grid; place-items: center; font-weight: 900; font-size: 22px; color: #fff; box-shadow: 0 10px 24px var(--accent-glow);
+      width: 46px; height: 46px; border-radius: 15px; overflow: hidden;
+      border: 1px solid var(--glass-border); box-shadow: 0 10px 24px var(--accent-glow); flex-shrink: 0;
     }
+    .logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .brand h1 { font-size: 19px; font-weight: 800; }
     .brand p { font-size: 12px; color: var(--muted); }
 
@@ -255,7 +256,7 @@
 
   <div class="container">
     <section id="auth-view" class="glass auth-screen hidden">
-      <div class="logo" style="margin:0 auto;width:62px;height:62px;font-size:28px;">P</div>
+      <div class="logo" style="margin:0 auto;width:62px;height:62px;"><img src="./plan.jpg" alt="لوگوی Plan" /></div>
       <h2>استودیو Plan</h2>
       <p>اسمت را وارد کن تا حساب مطالعاتی تو ساخته شود و هر زمان بخواهی بتوانی حساب دیگری هم اضافه کنی.</p>
       <input id="user-name-input" type="text" placeholder="نام تو (مثلاً: سید علی حسینی)" maxlength="40" />
@@ -266,7 +267,7 @@
     <main id="app-view" class="hidden">
       <header class="glass">
         <div class="brand">
-          <div class="logo">P</div>
+          <div class="logo"><img src="./plan.jpg" alt="لوگوی Plan" /></div>
           <div>
             <h1 id="welcome-text">سلام!</h1>
             <p id="today-date"></p>
