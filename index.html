@@ -150,6 +150,7 @@
     button { border: none; cursor: pointer; font-family: inherit; transition: transform 0.15s ease, opacity 0.15s ease; }
     button:active { transform: scale(0.96); }
     .btn { padding: 10px 16px; border-radius: 13px; font-weight: 700; font-size: 13px; color: #fff; background: linear-gradient(135deg, var(--accent), var(--pastel-lav)); box-shadow: 0 8px 20px var(--accent-glow); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-ghost { padding: 9px 13px; border-radius: 13px; font-weight: 600; font-size: 12px; color: var(--text); background: var(--tile-bg); border: 1px solid var(--glass-border); }
     .btn-ghost.active { background: var(--accent-soft); border-color: var(--accent); font-weight: 800; }
     .btn-danger { background: var(--danger-soft); color: var(--danger); border: 1px solid rgba(225, 91, 100, 0.25); }
@@ -476,6 +477,13 @@
             </div>
           </div>
           <div class="item" style="margin-top:8px;">
+            <div>
+              <strong>نصب اپ روی دستگاه (PWA)</strong><br>
+              <small id="settings-install-status">اگر بنر نصب را بستی، از اینجا دوباره نصب کن</small>
+            </div>
+            <button id="settings-install-btn" class="btn">نصب برنامه</button>
+          </div>
+          <div class="item" style="margin-top:8px;">
             <div><strong>مجوز نوتیفیکیشن مرورگر</strong><br><small id="notif-status">بررسی نشده</small></div>
             <button id="notif-btn" class="btn-ghost">فعال‌سازی</button>
           </div>
@@ -660,7 +668,7 @@
       document.querySelectorAll('.dock-item').forEach(b => b.classList.remove('active'));
       document.querySelector(`.dock-item[data-index="${idx}"]`).classList.add('active');
       document.getElementById('dock-indicator').style.transform = `translateX(-${idx * 100}%)`;
-      if (id === 'view-settings') refreshBackupBox();
+      if (id === 'view-settings') { refreshBackupBox(); syncInstallUi(); }
     }
     window.switchTab = switchTab;
     document.querySelectorAll('.dock-item').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.target, Number(b.dataset.index))));
@@ -947,7 +955,7 @@
       renderMissedBanner(); renderMissedList(); renderTasks(); renderFilterChips(); renderCourses();
       renderSubjectSelects(); renderSessionHistory(); renderStats(); renderAlarms(); renderAccountsSection();
       document.getElementById('quick-note').value = acc.note;
-      updateNotifStatus(); syncTimerFromClock();
+      updateNotifStatus(); syncTimerFromClock(); syncInstallUi();
     }
 
     function startSuggestedFocus() {
@@ -1112,13 +1120,75 @@
     document.getElementById('notif-btn').addEventListener('click', async () => { if ('Notification' in window) { await Notification.requestPermission(); updateNotifStatus(); } });
 
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('./main.js').catch(() => {});
+
     const installBanner = document.getElementById('install-banner');
-    window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); state.deferredPrompt = e; installBanner.style.display = 'flex'; });
-    document.getElementById('install-btn').addEventListener('click', async () => { if (!state.deferredPrompt) return; state.deferredPrompt.prompt(); await state.deferredPrompt.userChoice; state.deferredPrompt = null; installBanner.style.display = 'none'; });
-    document.getElementById('close-install').addEventListener('click', () => { installBanner.style.display = 'none'; });
+    const settingsInstallBtn = document.getElementById('settings-install-btn');
+    const settingsInstallStatus = document.getElementById('settings-install-status');
+
+    function isStandaloneMode() {
+      return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    }
+
+    function syncInstallUi() {
+      if (!settingsInstallBtn || !settingsInstallStatus) return;
+      if (isStandaloneMode()) {
+        settingsInstallBtn.textContent = 'نصب شده';
+        settingsInstallBtn.disabled = true;
+        settingsInstallStatus.textContent = 'Plan هم‌اکنون به‌صورت اپ نصب است.';
+        if (installBanner) installBanner.style.display = 'none';
+        return;
+      }
+      settingsInstallBtn.disabled = false;
+      if (state.deferredPrompt) {
+        settingsInstallBtn.textContent = 'نصب برنامه';
+        settingsInstallStatus.textContent = 'آماده نصب مستقیم روی صفحه اصلی.';
+      } else {
+        settingsInstallBtn.textContent = 'راهنمای نصب';
+        settingsInstallStatus.textContent = 'در کروم/اج: منوی ⋮ ← Install app | در آیفون: Share ← Add to Home Screen';
+      }
+    }
+
+    async function triggerAppInstall() {
+      if (isStandaloneMode()) {
+        syncInstallUi();
+        return;
+      }
+      if (state.deferredPrompt) {
+        state.deferredPrompt.prompt();
+        const choice = await state.deferredPrompt.userChoice;
+        state.deferredPrompt = null;
+        if (installBanner) installBanner.style.display = 'none';
+        if (choice && choice.outcome === 'accepted' && settingsInstallStatus) {
+          settingsInstallStatus.textContent = 'درخواست نصب تأیید شد.';
+        }
+        syncInstallUi();
+        return;
+      }
+      if (settingsInstallStatus) {
+        settingsInstallStatus.textContent = 'پرامپت خودکار در دسترس نیست؛ از منوی مرورگر «Install app» یا «Add to Home Screen» را بزن.';
+      }
+    }
+
+    window.addEventListener('beforeinstallprompt', e => {
+      e.preventDefault();
+      state.deferredPrompt = e;
+      if (installBanner && !isStandaloneMode()) installBanner.style.display = 'flex';
+      syncInstallUi();
+    });
+    window.addEventListener('appinstalled', () => {
+      state.deferredPrompt = null;
+      syncInstallUi();
+    });
+    document.getElementById('install-btn').addEventListener('click', triggerAppInstall);
+    settingsInstallBtn.addEventListener('click', triggerAppInstall);
+    document.getElementById('close-install').addEventListener('click', () => {
+      installBanner.style.display = 'none';
+      syncInstallUi();
+    });
 
     checkMissedAlarmsOnOpen();
     renderAll();
+    syncInstallUi();
     if (readSavedTimer()?.running) startTimerLoop();
   </script>
 </body>
