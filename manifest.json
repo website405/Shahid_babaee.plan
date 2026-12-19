@@ -1,25 +1,21 @@
 {
   "name": "Plan | استودیو هوشمند مطالعه",
   "short_name": "Plan",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f6f8ff",
   "theme_color": "#7dd3b0",
-  "lang": "fa",
-  "dir": "rtl",
   "icons": [
     {
-      "src": ".Plan.jpg",
-      "sizes": "192x192",
-      "type": "image/jpeg",
-      "purpose": "any maskable"
+      "src": "./darkplan.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
     },
     {
-      "src": "./Plan.jpg",
-      "sizes": "512x512",
-      "type": "image/jpeg",
-      "purpose": "any maskable"
+      "src": "./lightplan.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
     }
   ]
 }
