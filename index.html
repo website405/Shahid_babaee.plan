@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Plan | استودیو هوشمند مطالعه</title>
   <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/jpeg" href="./plan.jpg" />
-  <link rel="apple-touch-icon" href="./plan.jpg" />
+  <link rel="icon" type="image/jpeg" href="./darkplan.jpg" />
+  <link rel="apple-touch-icon" href="./darkplan.jpg" />
   <meta name="theme-color" content="#7dd3b0" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -267,7 +267,7 @@
 
   <div class="container">
     <section id="auth-view" class="glass auth-screen hidden">
-      <div class="logo" style="margin:0 auto;width:62px;height:62px;"><img src="./plan.jpg" alt="لوگوی Plan" /></div>
+      <div class="logo" style="margin:0 auto;width:62px;height:62px;"><img src="./darkplan.jpg" alt="لوگوی Plan" /></div>
       <h2>استودیو Plan</h2>
       <p>اسمت را وارد کن تا حساب مطالعاتی تو ساخته شود و هر زمان بخواهی بتوانی حساب دیگری هم اضافه کنی.</p>
       <input id="user-name-input" type="text" placeholder="نام تو (مثلاً: سید علی حسینی)" maxlength="40" />
@@ -278,7 +278,7 @@
     <main id="app-view" class="hidden">
       <header class="glass">
         <div class="brand">
-          <div class="logo"><img src="./plan.jpg" alt="لوگوی Plan" /></div>
+          <div class="logo"><img src="./darkplan.jpg" alt="لوگوی Plan" /></div>
           <div>
             <h1 id="welcome-text">سلام!</h1>
             <p id="today-date"></p>
@@ -486,6 +486,16 @@
               <button class="btn-ghost" onclick="setTheme('dark')">🌙 دارک</button>
             </div>
           </div>
+          <div class="item" style="margin-top:8px;flex-wrap:wrap;">
+            <div>
+              <strong>استایل آیکون برنامه</strong><br>
+              <small id="icon-style-status">آیکون فعلی: تیره (darkplan.jpg)</small>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn-ghost" data-icon-style="dark">تیره (darkplan.jpg)</button>
+              <button type="button" class="btn-ghost" data-icon-style="light">روشن (lightplan.jpg)</button>
+            </div>
+          </div>
           <div class="item" style="margin-top:8px;">
             <div>
               <strong>نصب اپ روی دستگاه</strong><br>
@@ -584,7 +594,12 @@
     const K = {
       accounts: 'Plan_v8_accounts', activeAccountId: 'Plan_v8_active_account',
       timerRun: 'Plan_v9_timer_run', lastSeenTs: 'Plan_v4_last_seen_ts',
-      theme: 'Plan_pastel_theme', lastAlarmFire: 'Plan_v4_last_alarm_fire'
+      theme: 'Plan_pastel_theme', lastAlarmFire: 'Plan_v4_last_alarm_fire',
+      iconStyle: 'Plan_icon_style'
+    };
+    const ICON_PATHS = {
+      dark: { src: './darkplan.jpg', label: 'تیره (darkplan.jpg)' },
+      light: { src: './lightplan.jpg', label: 'روشن (lightplan.jpg)' }
     };
     const DAYS = { 6: 'شنبه', 0: 'یکشنبه', 1: 'دوشنبه', 2: 'سه‌شنبه', 3: 'چهارشنبه', 4: 'پنجشنبه', 5: 'جمعه' };
     const RANGE_LABELS = { '1d': '۱ روز اخیر', '1m': '۱ ماه اخیر', '3m': '۳ ماه اخیر', '1y': '۱ سال اخیر' };
@@ -671,6 +686,7 @@
       accounts,
       activeAccountId: activeAcc ? activeAcc.id : '',
       theme: localStorage.getItem(K.theme) || 'light',
+      iconStyle: localStorage.getItem(K.iconStyle) || 'dark',
       statsRange: '1d', filterDay: 'all', quoteIdx: 0, mode: 'stopwatch',
       running: false, seconds: 0, runElapsed: 0, interval: null, deferredPrompt: null
     };
@@ -683,6 +699,29 @@
       else localStorage.removeItem(K.activeAccountId);
     }
 
+    function applyIconStyle(styleKey) {
+      const key = ICON_PATHS[styleKey] ? styleKey : 'dark';
+      const { src, label } = ICON_PATHS[key];
+      state.iconStyle = key;
+      localStorage.setItem(K.iconStyle, key);
+
+      document.querySelectorAll('.logo img').forEach(img => { img.src = src; });
+      const fav = document.querySelector('link[rel="icon"]');
+      if (fav) { fav.type = 'image/jpeg'; fav.href = src; }
+      const appleIcon = document.querySelector('link[rel="apple-touch-icon"]');
+      if (appleIcon) appleIcon.href = src;
+
+      document.querySelectorAll('[data-icon-style]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.iconStyle === key);
+      });
+      const statusEl = document.getElementById('icon-style-status');
+      if (statusEl) statusEl.textContent = `آیکون فعلی: ${label}`;
+    }
+
+    document.querySelectorAll('[data-icon-style]').forEach(btn => {
+      btn.addEventListener('click', () => applyIconStyle(btn.dataset.iconStyle));
+    });
+
     function applyTheme(t) {
       state.theme = t === 'dark' ? 'dark' : 'light';
       document.body.setAttribute('data-theme', state.theme);
@@ -694,6 +733,7 @@
     window.setTheme = applyTheme;
     document.getElementById('quick-theme-btn').addEventListener('click', () => applyTheme(state.theme === 'light' ? 'dark' : 'light'));
     applyTheme(state.theme);
+    applyIconStyle(state.iconStyle);
 
     function switchTab(id, idx) {
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
@@ -701,7 +741,7 @@
       document.querySelectorAll('.dock-item').forEach(b => b.classList.remove('active'));
       document.querySelector(`.dock-item[data-index="${idx}"]`).classList.add('active');
       document.getElementById('dock-indicator').style.transform = `translateX(-${idx * 100}%)`;
-      if (id === 'view-settings') { refreshBackupBox(); syncInstallUi(); }
+      if (id === 'view-settings') { refreshBackupBox(); syncInstallUi(); applyIconStyle(state.iconStyle); }
     }
     window.switchTab = switchTab;
     document.querySelectorAll('.dock-item').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.target, Number(b.dataset.index))));
@@ -988,7 +1028,7 @@
       renderMissedBanner(); renderMissedList(); renderTasks(); renderFilterChips(); renderCourses();
       renderSubjectSelects(); renderSessionHistory(); renderStats(); renderAlarms(); renderAccountsSection();
       document.getElementById('quick-note').value = acc.note;
-      updateNotifStatus(); syncTimerFromClock(); syncInstallUi();
+      updateNotifStatus(); syncTimerFromClock(); syncInstallUi(); applyIconStyle(state.iconStyle);
     }
 
     function startSuggestedFocus() {
