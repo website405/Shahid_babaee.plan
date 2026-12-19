@@ -1,9 +1,9 @@
-const CACHE_NAME = 'Plan-studio-v3';
+const CACHE_NAME = 'Plan-studio-v4';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './Plan.jpg'
+  './plan.jpg'
 ];
 
 self.addEventListener('install', event => {
