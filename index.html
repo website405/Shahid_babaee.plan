@@ -272,6 +272,7 @@
             <h3>📓 دفترچه یادداشت</h3>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button id="nb-lock-toggle-btn" class="btn-ghost" type="button">🔒 قفل دفترچه</button>
+              <button id="nb-reset-pin-top-btn" class="btn-ghost btn-danger" type="button">تنظیم مجدد رمز</button>
               <button id="nb-back-grid-btn" class="btn-ghost hidden" type="button">⊞ همه یادداشت‌ها</button>
             </div>
           </div>
@@ -282,6 +283,7 @@
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <input id="nb-unlock-pin" type="password" placeholder="رمز عبور" style="max-width:220px;" />
               <button id="nb-unlock-btn" class="btn" type="button">باز کردن</button>
+              <button id="nb-reset-pin-btn" class="btn-ghost btn-danger" type="button">تنظیم مجدد رمز</button>
             </div>
             <div id="nb-lock-status" class="backup-status"></div>
           </div>
@@ -790,6 +792,46 @@
         document.getElementById('nb-workspace').classList.add('hidden');
         document.getElementById('nb-unlock-box').classList.remove('hidden');
       });
+
+      async function resetNotebookPinFlow() {
+        if (!window.isSecureContext || !crypto?.subtle) {
+          setLockStatus('خطا: Web Crypto (AES-GCM) فقط در HTTPS یا localhost فعال است.');
+          return;
+        }
+        const confirmCode = prompt('برای تنظیم مجدد رمز، رمز تایید را وارد کن:');
+        if (confirmCode === null) { setLockStatus('تنظیم مجدد لغو شد.'); return; }
+        if (String(confirmCode).trim() !== '1234') {
+          setLockStatus('خطا: رمز تایید اشتباه است (باید 1234 باشد).');
+          return;
+        }
+        const newPin = prompt('رمز عبور جدید دفترچه را وارد کن:');
+        if (!newPin || !String(newPin).trim()) {
+          setLockStatus('خطا: رمز جدید خالی است.');
+          return;
+        }
+        try {
+          const derived = await deriveKey(String(newPin).trim());
+          localStorage.setItem(NB_LOCK_KEY, JSON.stringify({ saltB64: derived.saltB64 }));
+          nbState.masterKey = derived.key;
+
+          const legacyLockedCount = nbState.notes.filter(n => n.locked && n.cipher).length;
+          document.getElementById('nb-unlock-pin').value = '';
+          document.getElementById('nb-unlock-box').classList.add('hidden');
+          document.getElementById('nb-workspace').classList.remove('hidden');
+          renderGrid();
+
+          if (legacyLockedCount > 0) {
+            setStatus(`رمز جدید ثبت شد. توجه: ${legacyLockedCount} یادداشتِ رمزدار قبلی با رمز جدید قابل رمزگشایی نیستند.`);
+          } else {
+            setStatus('رمز جدید دفترچه با موفقیت ثبت شد.');
+          }
+        } catch (err) {
+          setLockStatus(`خطا در ذخیره رمز جدید (PBKDF2): ${err?.message || 'نامشخص'}`);
+        }
+      }
+
+      document.getElementById('nb-reset-pin-btn').addEventListener('click', resetNotebookPinFlow);
+      document.getElementById('nb-reset-pin-top-btn').addEventListener('click', resetNotebookPinFlow);
 
       document.getElementById('nb-unlock-btn').addEventListener('click', async () => {
         const pin = document.getElementById('nb-unlock-pin').value;
