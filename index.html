@@ -13,265 +13,108 @@
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-1: #f6f8ff;
-      --bg-2: #fdf6fb;
-      --orb-1: #b8f2dc;
-      --orb-2: #ffd6e0;
-      --orb-3: #d8ccff;
-      --accent: #5ec4a0;
-      --accent-2: #8ce0c2;
-      --accent-glow: rgba(94, 196, 160, 0.32);
-      --accent-soft: rgba(94, 196, 160, 0.16);
-      --pastel-lav: #a78bfa;
-      --pastel-peach: #f9a875;
-      --glass: rgba(255, 255, 255, 0.62);
-      --glass-strong: rgba(255, 255, 255, 0.82);
-      --glass-border: rgba(255, 255, 255, 0.78);
-      --card-shadow: 0 18px 44px rgba(110, 125, 160, 0.16);
-      --text: #222938;
-      --muted: #647087;
-      --input-bg: rgba(255, 255, 255, 0.78);
-      --tile-bg: rgba(255, 255, 255, 0.52);
-      --danger: #e15b64;
-      --danger-soft: rgba(225, 91, 100, 0.12);
-      --dock-bg: rgba(255, 255, 255, 0.74);
-      --radius: 22px;
+      --bg-1: #f6f8ff; --bg-2: #fdf6fb; --orb-1: #b8f2dc; --orb-2: #ffd6e0; --orb-3: #d8ccff;
+      --accent: #5ec4a0; --accent-2: #8ce0c2; --accent-glow: rgba(94, 196, 160, 0.32); --accent-soft: rgba(94, 196, 160, 0.16);
+      --pastel-lav: #a78bfa; --pastel-peach: #f9a875; --glass: rgba(255, 255, 255, 0.62); --glass-strong: rgba(255, 255, 255, 0.82);
+      --glass-border: rgba(255, 255, 255, 0.78); --card-shadow: 0 18px 44px rgba(110, 125, 160, 0.16); --text: #222938; --muted: #647087;
+      --input-bg: rgba(255, 255, 255, 0.78); --tile-bg: rgba(255, 255, 255, 0.52); --danger: #e15b64; --danger-soft: rgba(225, 91, 100, 0.12);
+      --dock-bg: rgba(255, 255, 255, 0.74); --radius: 22px;
     }
-
     body[data-theme="dark"] {
-      --bg-1: #161822;
-      --bg-2: #1f2230;
-      --orb-1: rgba(110, 212, 178, 0.34);
-      --orb-2: rgba(244, 166, 190, 0.28);
-      --orb-3: rgba(167, 139, 250, 0.28);
-      --accent: #7fd8b8;
-      --accent-2: #a8e8d1;
-      --accent-glow: rgba(127, 216, 184, 0.3);
-      --accent-soft: rgba(127, 216, 184, 0.16);
-      --pastel-lav: #c4b5fd;
-      --pastel-peach: #fbc49d;
-      --glass: rgba(34, 38, 54, 0.62);
-      --glass-strong: rgba(42, 47, 66, 0.82);
-      --glass-border: rgba(255, 255, 255, 0.12);
-      --card-shadow: 0 22px 50px rgba(0, 0, 0, 0.35);
-      --text: #eef1f8;
-      --muted: #a4adc4;
-      --input-bg: rgba(22, 25, 36, 0.68);
-      --tile-bg: rgba(255, 255, 255, 0.05);
-      --danger: #ff8c94;
-      --danger-soft: rgba(255, 140, 148, 0.14);
+      --bg-1: #161822; --bg-2: #1f2230; --orb-1: rgba(110, 212, 178, 0.34); --orb-2: rgba(244, 166, 190, 0.28); --orb-3: rgba(167, 139, 250, 0.28);
+      --accent: #7fd8b8; --accent-2: #a8e8d1; --accent-glow: rgba(127, 216, 184, 0.3); --accent-soft: rgba(127, 216, 184, 0.16);
+      --pastel-lav: #c4b5fd; --pastel-peach: #fbc49d; --glass: rgba(34, 38, 54, 0.62); --glass-strong: rgba(42, 47, 66, 0.82);
+      --glass-border: rgba(255, 255, 255, 0.12); --card-shadow: 0 22px 50px rgba(0, 0, 0, 0.35); --text: #eef1f8; --muted: #a4adc4;
+      --input-bg: rgba(22, 25, 36, 0.68); --tile-bg: rgba(255, 255, 255, 0.05); --danger: #ff8c94; --danger-soft: rgba(255, 140, 148, 0.14);
       --dock-bg: rgba(28, 31, 45, 0.78);
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body {
-      min-height: 100vh; color: var(--text); background: linear-gradient(155deg, var(--bg-1), var(--bg-2));
-      padding: 18px 14px 132px; overflow-x: hidden; position: relative; transition: background 0.35s ease, color 0.25s ease;
-    }
-    .orb { position: fixed; border-radius: 999px; filter: blur(75px); pointer-events: none; z-index: 0; animation: floatOrb 14s ease-in-out infinite alternate; }
+    body { min-height: 100vh; color: var(--text); background: linear-gradient(155deg, var(--bg-1), var(--bg-2)); padding: 18px 14px 132px; overflow-x: hidden; position: relative; }
+    .orb { position: fixed; border-radius: 999px; filter: blur(75px); pointer-events: none; z-index: 0; }
     .orb-1 { width: 360px; height: 360px; top: -100px; right: -80px; background: var(--orb-1); }
-    .orb-2 { width: 330px; height: 330px; bottom: 30px; left: -90px; background: var(--orb-2); animation-delay: -5s; }
-    .orb-3 { width: 280px; height: 280px; top: 42%; left: 40%; background: var(--orb-3); animation-delay: -9s; }
-    @keyframes floatOrb { from { transform: translate(0,0) scale(1); } to { transform: translate(24px,-22px) scale(1.1); } }
-
+    .orb-2 { width: 330px; height: 330px; bottom: 30px; left: -90px; background: var(--orb-2); }
+    .orb-3 { width: 280px; height: 280px; top: 42%; left: 40%; background: var(--orb-3); }
     .container { position: relative; z-index: 1; max-width: 920px; margin: 0 auto; }
-    .glass {
-      background: var(--glass); backdrop-filter: blur(22px) saturate(145%); -webkit-backdrop-filter: blur(22px) saturate(145%);
-      border: 1px solid var(--glass-border); border-radius: var(--radius);
-      box-shadow: var(--card-shadow), inset 0 1px 0 rgba(255,255,255,0.35);
-    }
-
+    .glass { background: var(--glass); backdrop-filter: blur(22px) saturate(145%); -webkit-backdrop-filter: blur(22px) saturate(145%); border: 1px solid var(--glass-border); border-radius: var(--radius); box-shadow: var(--card-shadow); }
     header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; margin-bottom: 14px; flex-wrap: wrap; }
     .brand { display: flex; align-items: center; gap: 12px; }
-    .logo {
-      width: 46px; height: 46px; border-radius: 15px; overflow: hidden;
-      border: 1px solid var(--glass-border); box-shadow: 0 10px 24px var(--accent-glow); flex-shrink: 0;
-    }
+    .logo { width: 46px; height: 46px; border-radius: 15px; overflow: hidden; border: 1px solid var(--glass-border); flex-shrink: 0; }
     .logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .brand h1 { font-size: 19px; font-weight: 800; }
     .brand p { font-size: 12px; color: var(--muted); }
-
     .header-pills { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    .pill {
-      font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 999px;
-      background: var(--glass-strong); border: 1px solid var(--glass-border); display: inline-flex; align-items: center; gap: 6px; color: var(--text);
-    }
+    .pill { font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: var(--glass-strong); border: 1px solid var(--glass-border); display: inline-flex; align-items: center; gap: 6px; color: var(--text); }
     .pill.peach { color: var(--pastel-peach); }
     .pill.active-acc { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
     .theme-toggle { padding: 7px 12px; border-radius: 999px; background: var(--glass-strong); border: 1px solid var(--glass-border); color: var(--text); font-size: 12px; font-weight: 700; }
-
-    .missed-banner {
-      padding: 14px 16px; margin-bottom: 14px; border-right: 4px solid var(--danger);
-      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
-    }
-    .missed-banner strong { font-size: 14px; display: block; margin-bottom: 3px; }
-    .missed-banner small { color: var(--muted); font-size: 12px; }
-
-    .view { display: none; animation: viewIn 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+    .missed-banner { padding: 14px 16px; margin-bottom: 14px; border-right: 4px solid var(--danger); display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .view { display: none; }
     .view.active { display: block; }
-    @keyframes viewIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
     @media (max-width: 720px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } .grid-4 { grid-template-columns: repeat(2, 1fr); } }
-
     .card { padding: 20px; margin-bottom: 14px; }
     .card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
     .card-head h3 { font-size: 16px; font-weight: 800; }
-
-    .hero-box {
-      display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: center; padding: 20px; border-radius: 18px;
-      background: linear-gradient(135deg, var(--accent-soft), rgba(167, 139, 250, 0.1)); border: 1px solid var(--glass-border);
-    }
+    .hero-box { display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: center; padding: 20px; border-radius: 18px; background: linear-gradient(135deg, var(--accent-soft), rgba(167, 139, 250, 0.1)); border: 1px solid var(--glass-border); }
     @media (max-width: 640px) { .hero-box { grid-template-columns: 1fr; } }
-    .hero-box h2 { font-size: 25px; font-weight: 900; margin: 6px 0; }
-    .hero-box p { font-size: 13px; color: var(--muted); line-height: 1.7; }
-
     .ring-wrap { position: relative; width: 122px; height: 122px; margin: 0 auto; display: grid; place-items: center; }
     .ring-wrap svg { transform: rotate(-90deg); width: 122px; height: 122px; }
     .ring-bg { fill: none; stroke: rgba(120, 130, 155, 0.2); stroke-width: 10; }
-    .ring-fg { fill: none; stroke: var(--accent); stroke-width: 10; stroke-linecap: round; transition: stroke-dashoffset 0.5s ease; }
+    .ring-fg { fill: none; stroke: var(--accent); stroke-width: 10; stroke-linecap: round; }
     .ring-label { position: absolute; text-align: center; }
-    .ring-label strong { display: block; font-size: 22px; font-weight: 900; }
-    .ring-label span { font-size: 11px; color: var(--muted); }
-
     .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
     @media (max-width: 720px) { .kpi-row { grid-template-columns: repeat(2, 1fr); } }
     .kpi { padding: 14px; border-radius: 16px; background: var(--tile-bg); border: 1px solid var(--glass-border); }
-    .kpi span { font-size: 11px; color: var(--muted); }
-    .kpi strong { display: block; font-size: 16px; font-weight: 800; margin-top: 4px; }
-
-    .quote-banner {
-      margin-top: 14px; padding: 14px 16px; border-radius: 16px; background: var(--tile-bg);
-      border-right: 4px solid var(--pastel-lav); display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px;
-    }
-
-    button { border: none; cursor: pointer; font-family: inherit; transition: transform 0.15s ease, opacity 0.15s ease; }
-    button:active { transform: scale(0.96); }
-    .btn { padding: 10px 16px; border-radius: 13px; font-weight: 700; font-size: 13px; color: #fff; background: linear-gradient(135deg, var(--accent), var(--pastel-lav)); box-shadow: 0 8px 20px var(--accent-glow); }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .quote-banner { margin-top: 14px; padding: 14px 16px; border-radius: 16px; background: var(--tile-bg); border-right: 4px solid var(--pastel-lav); display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; }
+    button { border: none; cursor: pointer; font-family: inherit; }
+    .btn { padding: 10px 16px; border-radius: 13px; font-weight: 700; font-size: 13px; color: #fff; background: linear-gradient(135deg, var(--accent), var(--pastel-lav)); }
     .btn-ghost { padding: 9px 13px; border-radius: 13px; font-weight: 600; font-size: 12px; color: var(--text); background: var(--tile-bg); border: 1px solid var(--glass-border); }
     .btn-ghost.active { background: var(--accent-soft); border-color: var(--accent); font-weight: 800; }
     .btn-danger { background: var(--danger-soft); color: var(--danger); border: 1px solid rgba(225, 91, 100, 0.25); }
-
-    input, select, textarea {
-      width: 100%; padding: 11px 13px; border-radius: 13px; border: 1px solid var(--glass-border);
-      background: var(--input-bg); color: var(--text); font-family: inherit; font-size: 13px; outline: none;
-    }
-    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    input, select, textarea { width: 100%; padding: 11px 13px; border-radius: 13px; border: 1px solid var(--glass-border); background: var(--input-bg); color: var(--text); font-family: inherit; font-size: 13px; outline: none; }
     textarea { resize: vertical; min-height: 84px; line-height: 1.7; }
-
     .jalali-box { padding: 12px 14px; border-radius: 16px; background: var(--tile-bg); border: 1px solid var(--glass-border); margin-bottom: 10px; }
     .jalali-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
-    .jalali-head span { font-size: 12px; font-weight: 700; color: var(--muted); }
-
     .day-picker { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
-    .day-chip {
-      padding: 7px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
-      background: var(--tile-bg); color: var(--muted); border: 1px solid var(--glass-border);
-    }
+    .day-chip { padding: 7px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--tile-bg); color: var(--muted); border: 1px solid var(--glass-border); }
     .day-chip.active { background: var(--accent-soft); color: var(--text); border-color: var(--accent); }
-
     .list { display: flex; flex-direction: column; gap: 8px; }
-    .item {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      padding: 12px 14px; border-radius: 15px; background: var(--tile-bg); border: 1px solid var(--glass-border); flex-wrap: wrap;
-    }
+    .item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 15px; background: var(--tile-bg); border: 1px solid var(--glass-border); flex-wrap: wrap; }
     .item.done strong { text-decoration: line-through; opacity: 0.55; }
-    .item small { color: var(--muted); font-size: 11px; }
-
-    .alarm-card {
-      padding: 15px 16px; border-radius: 18px; background: var(--tile-bg); border: 1px solid var(--glass-border);
-      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
-    }
+    .alarm-card { padding: 15px 16px; border-radius: 18px; background: var(--tile-bg); border: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
     .alarm-time-big { font-size: 26px; font-weight: 900; font-variant-numeric: tabular-nums; }
-    .alarm-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
-    .switch-btn {
-      padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 800;
-      background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent);
-    }
+    .switch-btn { padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 800; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); }
     .switch-btn.off { background: var(--tile-bg); color: var(--muted); border-color: var(--glass-border); }
-
     .session-card { padding: 14px 16px; border-radius: 16px; background: var(--tile-bg); border: 1px solid var(--glass-border); display: flex; flex-direction: column; gap: 8px; }
-    .session-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .session-meta { font-size: 11px; color: var(--muted); display: flex; gap: 8px; flex-wrap: wrap; }
-    .session-note { font-size: 12.5px; line-height: 1.7; padding: 10px 12px; border-radius: 12px; background: var(--input-bg); border-right: 3px solid var(--accent); white-space: pre-wrap; }
-
     .timer-display { font-size: 54px; font-weight: 900; text-align: center; letter-spacing: 2px; margin: 14px 0; font-variant-numeric: tabular-nums; }
-    .timer-sub { text-align: center; font-size: 12px; color: var(--muted); margin-bottom: 10px; }
     .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
     .seg button { padding: 9px; border-radius: 12px; font-size: 12px; font-weight: 700; background: var(--tile-bg); color: var(--muted); border: 1px solid var(--glass-border); }
     .seg button.active { background: var(--accent-soft); color: var(--text); border-color: var(--accent); }
-
     .bars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; align-items: end; height: 155px; padding: 14px; border-radius: 16px; background: var(--tile-bg); }
     .bar-col { display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
     .bar-fill { width: 100%; max-width: 28px; border-radius: 9px 9px 4px 4px; background: linear-gradient(180deg, var(--pastel-lav), var(--accent)); min-height: 6px; }
-    .bar-col span { font-size: 10px; color: var(--muted); }
-
     .backup-box { margin-top: 12px; padding: 14px; border-radius: 16px; background: var(--tile-bg); border: 1px solid var(--glass-border); }
     .backup-status { font-size: 12px; color: var(--accent); font-weight: 700; margin-top: 8px; min-height: 18px; }
-
     .dock-wrap { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); width: calc(100% - 16px); max-width: 760px; z-index: 999; }
-    .glass-dock {
-      position: relative; display: grid; grid-template-columns: repeat(7, 1fr); padding: 6px; border-radius: 999px;
-      background: var(--dock-bg); backdrop-filter: blur(24px) saturate(160%); -webkit-backdrop-filter: blur(24px) saturate(160%);
-      border: 1px solid var(--glass-border); box-shadow: var(--card-shadow), inset 0 1px 0 rgba(255,255,255,0.35);
-    }
-    .dock-indicator {
-      position: absolute; top: 6px; bottom: 6px; right: 6px; width: calc((100% - 12px) / 7); border-radius: 999px;
-      background: linear-gradient(135deg, var(--accent), var(--pastel-lav)); box-shadow: 0 8px 22px var(--accent-glow);
-      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1); pointer-events: none;
-    }
-    .dock-item {
-      position: relative; z-index: 2; background: transparent; color: var(--muted);
-      display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 2px; border-radius: 999px; font-size: 9.5px; font-weight: 700;
-    }
+    .glass-dock { position: relative; display: grid; grid-template-columns: repeat(7, 1fr); padding: 6px; border-radius: 999px; background: var(--dock-bg); backdrop-filter: blur(24px) saturate(160%); border: 1px solid var(--glass-border); }
+    .dock-indicator { position: absolute; top: 6px; bottom: 6px; right: 6px; width: calc((100% - 12px) / 7); border-radius: 999px; background: linear-gradient(135deg, var(--accent), var(--pastel-lav)); transition: transform 0.36s ease; pointer-events: none; }
+    .dock-item { position: relative; z-index: 2; background: transparent; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 2px; border-radius: 999px; font-size: 9.5px; font-weight: 700; }
     .dock-item svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 2; }
-    .dock-item.active { color: #fff; transform: translateY(-2px); }
-
+    .dock-item.active { color: #fff; }
     .auth-screen { max-width: 430px; margin: 72px auto; padding: 30px; text-align: center; }
-    .auth-screen h2 { font-size: 24px; font-weight: 900; margin: 14px 0 8px; }
-    .auth-screen p { color: var(--muted); font-size: 13px; line-height: 1.7; margin-bottom: 16px; }
-
-    .install-banner {
-      position: fixed; top: 12px; left: 12px; right: 12px; max-width: 600px; margin: 0 auto;
-      background: var(--glass-strong); backdrop-filter: blur(16px); border: 1px solid var(--accent);
-      border-radius: 16px; padding: 12px 14px; display: none; align-items: center; justify-content: space-between; gap: 10px; z-index: 1000;
-    }
-    .install-modal-backdrop {
-      position: fixed; inset: 0; background: rgba(15, 18, 28, 0.58);
-      backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center;
-      padding: 16px; z-index: 2000;
-    }
-    .install-modal-backdrop.open { display: flex; }
-    .install-modal { width: 100%; max-width: 460px; padding: 20px; }
-    .install-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 12px 0; }
-    .install-steps { display: flex; flex-direction: column; gap: 8px; margin: 12px 0 16px; font-size: 13px; line-height: 1.7; }
-    .install-step { padding: 10px 12px; border-radius: 13px; background: var(--tile-bg); border: 1px solid var(--glass-border); }
     .hidden { display: none !important; }
   </style>
 </head>
 <body data-theme="light">
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-  <div class="orb orb-3"></div>
-
-  <div id="install-banner" class="install-banner">
-    <p id="install-text" style="font-size:12px;line-height:1.5;">برای دسترسی سریع، <strong>Plan</strong> را روی صفحه اصلی گوشی نصب کنید.</p>
-    <div style="display:flex;gap:6px;flex-shrink:0;">
-      <button id="install-btn" class="btn" style="padding:7px 12px;font-size:12px;">نصب</button>
-      <button id="close-install" class="btn-ghost" style="padding:7px 10px;font-size:12px;">بستن</button>
-    </div>
-  </div>
-
+  <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
   <div class="container">
     <section id="auth-view" class="glass auth-screen hidden">
       <div class="logo" style="margin:0 auto;width:62px;height:62px;"><img src="./darkplan.jpg?v=6" alt="لوگوی Plan" /></div>
-      <h2>استودیو Plan</h2>
-      <p>اسمت را وارد کن تا حساب مطالعاتی تو ساخته شود و هر زمان بخواهی بتوانی حساب دیگری هم اضافه کنی.</p>
+      <h2 style="margin:14px 0 8px;">استودیو Plan</h2>
       <input id="user-name-input" type="text" placeholder="نام تو (مثلاً: سید علی حسینی)" maxlength="40" />
-      <input id="goal-hours-input" type="number" min="1" max="8" value="4" placeholder="هدف روزانه (ساعت)" style="margin-top:8px;" />
+      <input id="goal-hours-input" type="number" min="1" max="8" value="4" style="margin-top:8px;" />
       <button id="login-btn" class="btn" style="width:100%;padding:12px;margin-top:12px;">ورود به داشبورد</button>
     </section>
 
@@ -279,10 +122,7 @@
       <header class="glass">
         <div class="brand">
           <div class="logo"><img src="./darkplan.jpg?v=6" alt="لوگوی Plan" /></div>
-          <div>
-            <h1 id="welcome-text">سلام!</h1>
-            <p id="today-date"></p>
-          </div>
+          <div><h1 id="welcome-text">سلام!</h1><p id="today-date"></p></div>
         </div>
         <div class="header-pills">
           <button id="quick-theme-btn" class="theme-toggle">🌙 دارک</button>
@@ -292,12 +132,9 @@
       </header>
 
       <div id="missed-banner" class="glass missed-banner hidden">
-        <div>
-          <strong id="missed-title">یک آلارم از دست رفته دارید</strong>
-          <small id="missed-details"></small>
-        </div>
+        <div><strong id="missed-title"></strong><small id="missed-details"></small></div>
         <div style="display:flex;gap:6px;">
-          <button class="btn" style="padding:8px 12px;font-size:12px;" onclick="switchTab('view-alarms', 3)">مشاهده آلارم‌ها</button>
+          <button class="btn" onclick="switchTab('view-alarms', 3)">مشاهده آلارم‌ها</button>
           <button id="dismiss-missed-btn" class="btn-ghost btn-danger">متوجه شدم</button>
         </div>
       </div>
@@ -307,22 +144,16 @@
           <div class="hero-box">
             <div>
               <span class="pill" id="today-day-badge">امروز</span>
-              <h2 id="suggestion-subject">هنوز درسی ثبت نشده</h2>
-              <p id="suggestion-tip">از تب «برنامه» درس‌هایت را اضافه کن تا مهم‌ترین درس امروز و ساعت پیشنهادی (۱ تا ۴ ساعت) محاسبه شود.</p>
+              <h2 id="suggestion-subject" style="margin:6px 0;">هنوز درسی ثبت نشده</h2>
+              <p id="suggestion-tip" style="font-size:13px;color:var(--muted);"></p>
               <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
                 <button class="btn" onclick="startSuggestedFocus()">شروع فوری این درس</button>
                 <button class="btn-ghost" onclick="switchTab('view-schedule', 1)">مدیریت برنامه</button>
               </div>
             </div>
             <div class="ring-wrap">
-              <svg viewBox="0 0 120 120">
-                <circle class="ring-bg" cx="60" cy="60" r="50"></circle>
-                <circle class="ring-fg" id="goal-ring" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16"></circle>
-              </svg>
-              <div class="ring-label">
-                <strong id="suggestion-hours">0h</strong>
-                <span id="goal-pct-label">۰٪ هدف</span>
-              </div>
+              <svg viewBox="0 0 120 120"><circle class="ring-bg" cx="60" cy="60" r="50"></circle><circle class="ring-fg" id="goal-ring" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16"></circle></svg>
+              <div class="ring-label"><strong id="suggestion-hours">0h</strong><span id="goal-pct-label">۰٪ هدف</span></div>
             </div>
           </div>
           <div class="kpi-row">
@@ -331,23 +162,17 @@
             <div class="kpi"><span>تسک‌های انجام‌شده</span><strong id="kpi-tasks">0/0</strong></div>
             <div class="kpi"><span>امتیاز XP</span><strong id="kpi-xp">0</strong></div>
           </div>
-          <div class="quote-banner">
-            <span id="quote-text">یک ساعت تمرکز واقعی از سه ساعت ورق زدن بی‌هدف باارزش‌تر است.</span>
-            <button class="btn-ghost" onclick="nextQuote()">جمله جدید</button>
-          </div>
+          <div class="quote-banner"><span id="quote-text"></span><button class="btn-ghost" onclick="nextQuote()">جمله جدید</button></div>
         </div>
         <div class="grid-2">
           <div class="glass card">
             <div class="card-head"><h3>چک‌لیست تثبیت امروز</h3><span class="pill" id="task-count-pill">0</span></div>
-            <div style="display:flex;gap:8px;margin-bottom:10px;">
-              <input id="task-input" type="text" placeholder="مثلاً: حل ۵ تست از فصل اول" />
-              <button id="add-task-btn" class="btn">+</button>
-            </div>
+            <div style="display:flex;gap:8px;margin-bottom:10px;"><input id="task-input" type="text" placeholder="مثلاً: حل ۵ تست" /><button id="add-task-btn" class="btn">+</button></div>
             <div id="task-list" class="list"></div>
           </div>
           <div class="glass card">
             <div class="card-head"><h3>یادداشت سریع روز</h3><span class="pill">ذخیره‌شده</span></div>
-            <textarea id="quick-note" placeholder="نکته‌های عمومی امروز یا سوال‌هایی که باید بپرسی..."></textarea>
+            <textarea id="quick-note" placeholder="نکته‌های عمومی امروز..."></textarea>
           </div>
         </div>
       </section>
@@ -357,18 +182,10 @@
           <div class="card-head"><h3>برنامه کلاسی هفتگی</h3><span class="pill" id="course-count">0 درس</span></div>
           <div class="day-picker" id="filter-days"></div>
           <div class="grid-2" style="margin-bottom:10px;">
-            <select id="day-select">
-              <option value="6">شنبه</option><option value="0">یکشنبه</option><option value="1">دوشنبه</option>
-              <option value="2">سه‌شنبه</option><option value="3">چهارشنبه</option><option value="4">پنجشنبه</option><option value="5">جمعه</option>
-            </select>
-            <select id="priority-select">
-              <option value="3">اهمیت بالا (۴ ساعت)</option><option value="2">اهمیت متوسط (۲ ساعت)</option><option value="1">اهمیت کم (۱ ساعت)</option>
-            </select>
+            <select id="day-select"><option value="6">شنبه</option><option value="0">یکشنبه</option><option value="1">دوشنبه</option><option value="2">سه‌شنبه</option><option value="3">چهارشنبه</option><option value="4">پنجشنبه</option><option value="5">جمعه</option></select>
+            <select id="priority-select"><option value="3">اهمیت بالا (۴ ساعت)</option><option value="2">اهمیت متوسط (۲ ساعت)</option><option value="1">اهمیت کم (۱ ساعت)</option></select>
           </div>
-          <div style="display:flex;gap:8px;margin-bottom:12px;">
-            <input id="subject-input" type="text" placeholder="نام درس (مثلاً: ریاضی، فیزیک، زبان)" maxlength="40" />
-            <button id="add-course-btn" class="btn">افزودن درس</button>
-          </div>
+          <div style="display:flex;gap:8px;margin-bottom:12px;"><input id="subject-input" type="text" placeholder="نام درس" /><button id="add-course-btn" class="btn">افزودن درس</button></div>
           <div id="schedule-list" class="list"></div>
         </div>
       </section>
@@ -376,81 +193,40 @@
       <section id="view-focus" class="view">
         <div class="glass card">
           <div class="card-head"><h3>اتاق تمرکز عمیق</h3><select id="focus-subject-select" style="max-width:230px;"></select></div>
-          <div class="seg">
-            <button id="mode-stopwatch" class="active">کرنومتر</button>
-            <button id="mode-pomodoro">پومودورو (۲۵م)</button>
-            <button id="mode-deep">بلوک (۶۰م)</button>
-          </div>
+          <div class="seg"><button id="mode-stopwatch" class="active">کرنومتر</button><button id="mode-pomodoro">پومودورو (۲۵م)</button><button id="mode-deep">بلوک (۶۰م)</button></div>
           <div class="timer-display" id="timer-display">00:00:00</div>
-          <div class="timer-sub" id="timer-bg-status">در حالت آماده</div>
+          <div class="timer-sub" id="timer-bg-status" style="text-align:center;font-size:12px;color:var(--muted);margin-bottom:10px;">در حالت آماده</div>
           <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:14px;">
-            <button id="timer-start" class="btn">شروع جلسه</button>
-            <button id="timer-pause" class="btn-ghost">توقف و ثبت جلسه</button>
-            <button id="timer-reset" class="btn-ghost btn-danger">ریست</button>
+            <button id="timer-start" class="btn">شروع جلسه</button><button id="timer-pause" class="btn-ghost">توقف و ثبت جلسه</button><button id="timer-reset" class="btn-ghost btn-danger">ریست</button>
           </div>
-          <textarea id="session-note-input" placeholder="یادداشت مخصوص همین جلسه — هنگام ثبت جلسه جداگانه ذخیره می‌شود..."></textarea>
+          <textarea id="session-note-input" placeholder="یادداشت مخصوص همین جلسه..."></textarea>
         </div>
-        <div class="glass card">
-          <div class="card-head"><h3>تاریخچه کامل جلسات</h3><span class="pill" id="session-history-count">0 جلسه</span></div>
-          <div id="session-history-list" class="list"></div>
-        </div>
+        <div class="glass card"><div class="card-head"><h3>تاریخچه کامل جلسات</h3><span class="pill" id="session-history-count">0 جلسه</span></div><div id="session-history-list" class="list"></div></div>
       </section>
 
       <section id="view-alarms" class="view">
         <div class="glass card">
           <div class="card-head"><h3>استودیو آلارم شخصی</h3><span class="pill peach">تقویم فارسی</span></div>
           <div class="jalali-box">
-            <div class="jalali-head">
-              <span>انتخاب تاریخ دقیق در تقویم فارسی (سال / ماه / روز)</span>
-              <button type="button" class="btn-ghost" id="set-today-jalali">امروز</button>
-            </div>
-            <div class="grid-4">
-              <select id="jalali-year"></select>
-              <select id="jalali-month"></select>
-              <select id="jalali-day"></select>
-              <input id="alarm-time" type="time" value="07:30" />
-            </div>
+            <div class="jalali-head"><span>تاریخ شمسی</span><button type="button" class="btn-ghost" id="set-today-jalali">امروز</button></div>
+            <div class="grid-4"><select id="jalali-year"></select><select id="jalali-month"></select><select id="jalali-day"></select><input id="alarm-time" type="time" value="07:30" /></div>
           </div>
           <div class="grid-3" style="margin-bottom:10px;">
             <select id="alarm-subject"></select>
-            <select id="alarm-snooze">
-              <option value="5">اسنوز ۵ دقیقه</option>
-              <option value="10" selected>اسنوز ۱۰ دقیقه</option>
-              <option value="15">اسنوز ۱۵ دقیقه</option>
-            </select>
-            <select id="alarm-vibration">
-              <option value="standard">ویبره استاندارد</option>
-              <option value="pulse">ویبره پالسی سریع</option>
-              <option value="gentle">ویبره ملایم</option>
-            </select>
+            <select id="alarm-snooze"><option value="5">اسنوز ۵ دقیقه</option><option value="10" selected>اسنوز ۱۰ دقیقه</option><option value="15">اسنوز ۱۵ دقیقه</option></select>
+            <select id="alarm-vibration"><option value="standard">ویبره استاندارد</option><option value="pulse">ویبره پالسی سریع</option><option value="gentle">ویبره ملایم</option></select>
           </div>
           <div class="grid-2" style="margin-bottom:10px;">
-            <select id="alarm-sound">
-              <option value="bell">زنگ نرم مطالعه</option>
-              <option value="digital">زنگ دیجیتال</option>
-              <option value="wake">زنگ بیدارباش</option>
-            </select>
-            <input id="alarm-label" type="text" placeholder="عنوان دلخواه (مثلاً: آزمون ریاضی)" />
+            <select id="alarm-sound"><option value="bell">زنگ نرم مطالعه</option><option value="digital">زنگ دیجیتال</option><option value="wake">زنگ بیدارباش</option></select>
+            <input id="alarm-label" type="text" placeholder="عنوان دلخواه" />
           </div>
-          <div style="margin-bottom:12px;">
-            <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;">
-              <input id="alarm-silent" type="checkbox" style="width:auto;" />
-              <span>اعلان بی‌صدا (فقط ویبره و نمایش نوت)</span>
-            </label>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button id="add-alarm-btn" class="btn">ساخت آلارم</button>
-            <button id="test-alarm-btn" class="btn-ghost">تست ویبره و صدا</button>
-          </div>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;margin-bottom:12px;">
+            <input id="alarm-silent" type="checkbox" style="width:auto;" /><span>اعلان بی‌صدا (فقط ویبره و نمایش نوت)</span>
+          </label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;"><button id="add-alarm-btn" class="btn">ساخت آلارم</button><button id="test-alarm-btn" class="btn-ghost">تست ویبره و صدا</button></div>
         </div>
-        <div class="glass card">
-          <div class="card-head"><h3>آلارم‌های ثبت‌شده</h3><span class="pill" id="alarm-count-pill">0</span></div>
-          <div id="alarm-list" class="list"></div>
-        </div>
-        <div class="glass card">
-          <div class="card-head"><h3>آلارم‌های از دست‌رفته</h3><button id="clear-missed-list-btn" class="btn-ghost btn-danger">پاک کردن</button></div>
-          <div id="missed-alarms-list" class="list"></div>
-        </div>
+        <div class="glass card"><div class="card-head"><h3>آلارم‌های ثبت‌شده</h3><span class="pill" id="alarm-count-pill">0</span></div><div id="alarm-list" class="list"></div></div>
+        <div class="glass card"><div class="card-head"><h3>آلارم‌های از دست‌رفته</h3><button id="clear-missed-list-btn" class="btn-ghost btn-danger">پاک کردن</button></div><div id="missed-alarms-list" class="list"></div></div>
       </section>
 
       <section id="view-notebook" class="view">
@@ -462,53 +238,33 @@
               <button id="nb-new-btn" class="btn" type="button">+ یادداشت جدید</button>
             </div>
           </div>
-
           <div id="nb-unlock-box" class="jalali-box hidden">
             <strong>این دفترچه قفل است</strong>
-            <p style="font-size:12px;color:var(--muted);margin:6px 0 10px;">رمز عبور را وارد کن تا یادداشت‌ها باز شوند.</p>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
               <input id="nb-unlock-pin" type="password" placeholder="رمز عبور" style="max-width:220px;" />
               <button id="nb-unlock-btn" class="btn" type="button">باز کردن</button>
             </div>
           </div>
-
           <div id="nb-workspace">
             <div class="grid-2" style="gap:14px;">
               <div class="jalali-box" style="margin:0;">
-                <div class="jalali-head">
-                  <span>یادداشت‌های ذخیره شده</span>
-                  <input id="nb-search" type="text" placeholder="جستجو..." style="max-width:160px;padding:7px 10px;" />
-                </div>
+                <div class="jalali-head"><span>یادداشت‌ها</span><input id="nb-search" type="text" placeholder="جستجو..." style="max-width:160px;padding:7px 10px;" /></div>
                 <div id="nb-list" class="list" style="max-height:420px;overflow:auto;"></div>
               </div>
-
               <div class="jalali-box" style="margin:0;">
                 <div class="jalali-head">
                   <input id="nb-title" type="text" placeholder="عنوان یادداشت..." style="flex:1;" />
-                  <label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;white-space:nowrap;">
-                    <input id="nb-item-lock" type="checkbox" style="width:auto;" />
-                    <span>قفل این یادداشت</span>
-                  </label>
+                  <label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;"><input id="nb-item-lock" type="checkbox" style="width:auto;" /><span>قفل</span></label>
                 </div>
-
                 <textarea id="nb-body" placeholder="اینجا بنویس..." style="min-height:130px;margin-bottom:10px;"></textarea>
-
                 <div class="grid-2" style="gap:8px;margin-bottom:10px;">
-                  <label class="btn-ghost" style="text-align:center;cursor:pointer;">
-                    🖼️ افزودن تصویر
-                    <input id="nb-img-input" type="file" accept="image/*" capture="environment" class="hidden" />
-                  </label>
-                  <div style="display:flex;gap:6px;">
-                    <button id="nb-rec-btn" class="btn-ghost" type="button" style="flex:1;">🎙️ ضبط صدا</button>
-                    <button id="nb-stop-btn" class="btn-ghost btn-danger" type="button" disabled>توقف</button>
-                  </div>
+                  <label class="btn-ghost" style="text-align:center;cursor:pointer;">🖼️ تصویر<input id="nb-img-input" type="file" accept="image/*" capture="environment" class="hidden" /></label>
+                  <div style="display:flex;gap:6px;"><button id="nb-rec-btn" class="btn-ghost" type="button" style="flex:1;">🎙️ ضبط صدا</button><button id="nb-stop-btn" class="btn-ghost btn-danger" type="button" disabled>توقف</button></div>
                 </div>
-
                 <div id="nb-media-preview" class="list" style="margin-bottom:10px;"></div>
-
                 <div class="jalali-box" style="margin-bottom:10px;">
                   <div class="jalali-head">
-                    <span>🎨 بوم نقاشی</span>
+                    <span>🎨 نقاشی</span>
                     <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
                       <input id="nb-brush-color" type="color" value="#5ec4a0" style="width:42px;height:34px;padding:2px;" />
                       <input id="nb-brush-size" type="range" min="2" max="18" value="4" style="width:80px;padding:0;" />
@@ -516,13 +272,9 @@
                       <button id="nb-clear-canvas-btn" class="btn-ghost btn-danger" type="button">پاک کردن</button>
                     </div>
                   </div>
-                  <canvas id="nb-canvas" width="460" height="210" style="width:100%;height:210px;border-radius:12px;background:#ffffff;touch-action:none;border:1px solid var(--glass-border);"></canvas>
+                  <canvas id="nb-canvas" width="460" height="210" style="width:100%;height:210px;border-radius:12px;background:#fff;touch-action:none;"></canvas>
                 </div>
-
-                <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                  <button id="nb-save-btn" class="btn" type="button">ذخیره یادداشت</button>
-                  <button id="nb-delete-btn" class="btn-ghost btn-danger" type="button">حذف</button>
-                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;"><button id="nb-save-btn" class="btn" type="button">ذخیره یادداشت</button><button id="nb-delete-btn" class="btn-ghost btn-danger" type="button">حذف</button></div>
                 <div id="nb-status" class="backup-status"></div>
               </div>
             </div>
@@ -534,1190 +286,189 @@
         <div class="glass card">
           <div class="card-head"><h3>آمار دقیق مطالعه</h3><span class="pill" id="stats-range-badge">۱ روز اخیر</span></div>
           <div class="grid-4" style="margin-bottom:14px;">
-            <button class="btn-ghost active" data-range="1d">۱ روز</button>
-            <button class="btn-ghost" data-range="1m">۱ ماه</button>
-            <button class="btn-ghost" data-range="3m">۳ ماه</button>
-            <button class="btn-ghost" data-range="1y">۱ سال اخیر</button>
+            <button class="btn-ghost active" data-range="1d">۱ روز</button><button class="btn-ghost" data-range="1m">۱ ماه</button>
+            <button class="btn-ghost" data-range="3m">۳ ماه</button><button class="btn-ghost" data-range="1y">۱ سال اخیر</button>
           </div>
           <div class="bars" id="weekly-bars"></div>
           <div class="kpi-row">
             <div class="kpi"><span>مجموع بازه</span><strong id="stats-total-pill">0 ثانیه</strong></div>
             <div class="kpi"><span>جلسات بازه</span><strong id="stats-sessions">0</strong></div>
             <div class="kpi"><span>میانگین جلسه</span><strong id="stats-avg">0 ثانیه</strong></div>
-            <div class="kpi"><span>درس اولویت‌دار</span><strong id="stats-top" style="font-size:14px;">—</strong></div>
+            <div class="kpi"><span>درس اولویت‌دار</span><strong id="stats-top">—</strong></div>
           </div>
         </div>
       </section>
 
       <section id="view-settings" class="view">
         <div class="glass card">
-          <div class="card-head"><h3>حساب‌ها و جابه‌جایی</h3><span class="pill active-acc" id="accounts-count-pill">۱ حساب</span></div>
+          <div class="card-head"><h3>حساب‌ها</h3><span class="pill active-acc" id="accounts-count-pill">۱ حساب</span></div>
           <div class="grid-3" style="margin-bottom:12px;">
-            <input id="new-account-name" type="text" placeholder="نام حساب جدید (مثلاً: حساب دوم)" maxlength="40" />
-            <input id="new-account-goal" type="number" min="1" max="8" value="4" placeholder="هدف روزانه (ساعت)" />
+            <input id="new-account-name" type="text" placeholder="نام حساب جدید" maxlength="40" />
+            <input id="new-account-goal" type="number" min="1" max="8" value="4" />
             <button id="add-account-btn" class="btn">+ افزودن حساب</button>
           </div>
           <div id="accounts-list" class="list"></div>
         </div>
-
         <div class="glass card">
           <div class="card-head"><h3>تنظیمات و تم</h3><span class="pill">Plan</span></div>
-          <div class="item">
-            <div><strong>تم ظاهری</strong><br><small>روشن یا تاریک پاستلی</small></div>
-            <div style="display:flex;gap:6px;">
-              <button class="btn-ghost" onclick="setTheme('light')">☀️ لایت</button>
-              <button class="btn-ghost" onclick="setTheme('dark')">🌙 دارک</button>
-            </div>
-          </div>
+          <div class="item"><div><strong>تم ظاهری</strong></div><div style="display:flex;gap:6px;"><button class="btn-ghost" onclick="setTheme('light')">☀️ لایت</button><button class="btn-ghost" onclick="setTheme('dark')">🌙 دارک</button></div></div>
+          <div class="item" style="margin-top:8px;"><div><strong>استایل آیکون</strong><br><small id="icon-style-status"></small></div><div style="display:flex;gap:6px;"><button type="button" class="btn-ghost" data-icon-style="dark">تیره</button><button type="button" class="btn-ghost" data-icon-style="light">روشن</button></div></div>
+          <div class="item" style="margin-top:8px;"><div><strong>به‌روزرسانی و پاک‌سازی کش</strong><br><small>اطلاعاتت پاک نمی‌شود</small></div><button id="force-update-btn" type="button" class="btn-ghost">آپدیت و رفرش</button></div>
+          <div class="item" style="margin-top:8px;"><div><strong>نوتیفیکیشن</strong><br><small id="notif-status"></small></div><button id="notif-btn" class="btn-ghost">فعال‌سازی</button></div>
           <div class="item" style="margin-top:8px;flex-wrap:wrap;">
-            <div>
-              <strong>استایل آیکون برنامه</strong><br>
-              <small id="icon-style-status">آیکون فعلی: تیره (darkplan.jpg)</small>
-            </div>
+            <div><strong>بکاپ</strong></div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button type="button" class="btn-ghost" data-icon-style="dark">تیره (darkplan.jpg)</button>
-              <button type="button" class="btn-ghost" data-icon-style="light">روشن (lightplan.jpg)</button>
+              <button id="export-btn" class="btn-ghost">دانلود بکاپ</button><button id="copy-backup-btn" class="btn-ghost">کپی متن</button>
+              <button id="restore-backup-btn" class="btn">بارگذاری</button><button id="logout-btn" class="btn-ghost btn-danger">خروج</button>
             </div>
           </div>
-          <div class="item" style="margin-top:8px;">
-            <div>
-              <strong>نصب اپ روی دستگاه</strong><br>
-              <small id="settings-install-status">اگر به پیام نصب نرسیدی یا بستی، همین دکمه را بزن</small>
-            </div>
-            <button id="settings-install-btn" type="button" class="btn">نصب اپ</button>
-          </div>
-          <div class="item" style="margin-top:8px;">
-            <div>
-              <strong>به‌روزرسانی و پاک‌سازی کش مرورگر</strong><br>
-              <small>اگر تغییرات جدید در کروم نمایش داده نمی‌شود، این دکمه را بزن (اطلاعاتت پاک نمی‌شود)</small>
-            </div>
-            <button id="force-update-btn" type="button" class="btn-ghost">آپدیت و رفرش</button>
-          </div>
-          <div class="item" style="margin-top:8px;">
-            <div><strong>مجوز نوتیفیکیشن مرورگر</strong><br><small id="notif-status">بررسی نشده</small></div>
-            <button id="notif-btn" class="btn-ghost">فعال‌سازی</button>
-          </div>
-          <div class="item" style="margin-top:8px;flex-wrap:wrap;">
-            <div><strong>پشتیبان‌گیری و انتقال اطلاعات</strong><br><small>دانلود فایل، کپی متن بکاپ و بارگذاری فوری از متن</small></div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button id="export-btn" class="btn-ghost">دانلود بکاپ</button>
-              <button id="copy-backup-btn" class="btn-ghost">کپی متن بکاپ</button>
-              <button id="restore-backup-btn" class="btn">بارگذاری بکاپ</button>
-              <button id="logout-btn" class="btn-ghost btn-danger">خروج از حساب فعلی</button>
-            </div>
-          </div>
-
-          <div class="backup-box">
-            <div class="card-head" style="margin-bottom:8px;">
-              <h3>متن بکاپ (کپی / جایگذاری برای بازیابی)</h3>
-              <button id="refresh-backup-btn" class="btn-ghost">تازه‌سازی متن</button>
-            </div>
-            <textarea id="backup-text" placeholder="متن بکاپ اینجا نمایش داده می‌شود؛ برای بازیابی، متن JSON کپی‌شده را اینجا بچسبان و «بارگذاری بکاپ» را بزن."></textarea>
-            <div id="backup-status" class="backup-status"></div>
-          </div>
+          <div class="backup-box"><textarea id="backup-text"></textarea><div id="backup-status" class="backup-status"></div></div>
         </div>
       </section>
     </main>
   </div>
 
-  <div id="install-modal-backdrop" class="install-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
-    <div class="glass install-modal">
-      <div class="card-head" style="margin-bottom:6px;">
-        <h3 id="install-modal-title">نصب برنامه Plan</h3>
-        <button id="close-install-modal" class="btn-ghost" type="button">بستن</button>
-      </div>
-      <p id="install-modal-desc" style="font-size:12.5px;color:var(--muted);line-height:1.7;">
-        اگر پنجره نصب مستقیم باز نشد، تب دستگاه خودت را انتخاب کن و طبق مراحل زیر برنامه را روی صفحه اصلی اضافه کن.
-      </p>
-      <div class="install-tabs">
-        <button type="button" class="btn-ghost active" data-install-os="android">اندروید</button>
-        <button type="button" class="btn-ghost" data-install-os="ios">آیفون / iOS</button>
-        <button type="button" class="btn-ghost" data-install-os="desktop">دسکتاپ</button>
-      </div>
-      <div id="install-steps" class="install-steps"></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button id="modal-direct-install-btn" type="button" class="btn" style="flex:1;">تلاش برای نصب مستقیم</button>
-        <button id="modal-done-btn" type="button" class="btn-ghost" onclick="closeInstallModal()">متوجه شدم</button>
-      </div>
-    </div>
-  </div>
-
   <nav id="dock-wrap" class="dock-wrap hidden">
     <div class="glass-dock">
       <div class="dock-indicator" id="dock-indicator"></div>
-      <button class="dock-item active" data-target="view-home" data-index="0">
-        <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
-        <span>خانه</span>
-      </button>
-      <button class="dock-item" data-target="view-schedule" data-index="1">
-        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
-        <span>برنامه</span>
-      </button>
-      <button class="dock-item" data-target="view-focus" data-index="2">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>
-        <span>تمرکز</span>
-      </button>
-      <button class="dock-item" data-target="view-alarms" data-index="3">
-        <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-        <span>آلارم</span>
-      </button>
-      <button class="dock-item" data-target="view-notebook" data-index="4">
-        <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-        <span>دفترچه</span>
-      </button>
-      <button class="dock-item" data-target="view-stats" data-index="5">
-        <svg viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V8M17 16v-3"/></svg>
-        <span>آمار</span>
-      </button>
-      <button class="dock-item" data-target="view-settings" data-index="6">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.2.6.75 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        <span>تنظیمات</span>
-      </button>
+      <button class="dock-item active" data-target="view-home" data-index="0"><svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg><span>خانه</span></button>
+      <button class="dock-item" data-target="view-schedule" data-index="1"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg><span>برنامه</span></button>
+      <button class="dock-item" data-target="view-focus" data-index="2"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><span>تمرکز</span></button>
+      <button class="dock-item" data-target="view-alarms" data-index="3"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/></svg><span>آلارم</span></button>
+      <button class="dock-item" data-target="view-notebook" data-index="4"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>دفترچه</span></button>
+      <button class="dock-item" data-target="view-stats" data-index="5"><svg viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V8M17 16v-3"/></svg><span>آمار</span></button>
+      <button class="dock-item" data-target="view-settings" data-index="6"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/></svg><span>تنظیمات</span></button>
     </div>
   </nav>
 
   <script>
-    const CORE_SUBJECTS = [
-      'ریاضی', 'علوم', 'فارسی', 'نگارش و ادبیات', 'مطالعات اجتماعی',
-      'عربی', 'زبان انگلیسی', 'تفکر و سواد رسانه‌ای', 'کار و فناوری'
-    ];
-    const JALALI_MONTHS = [
-      'فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور',
-      'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'
-    ];
-    const K = {
-      accounts: 'Plan_v8_accounts', activeAccountId: 'Plan_v8_active_account',
-      timerRun: 'Plan_v9_timer_run', lastSeenTs: 'Plan_v4_last_seen_ts',
-      theme: 'Plan_pastel_theme', lastAlarmFire: 'Plan_v4_last_alarm_fire',
-      iconStyle: 'Plan_icon_style'
-    };
-    const ICON_PATHS = {
-      dark: { src: './darkplan.jpg?v=6', label: 'تیره (darkplan.jpg)' },
-      light: { src: './lightplan.jpg?v=6', label: 'روشن (lightplan.jpg)' }
-    };
-    const DAYS = { 6: 'شنبه', 0: 'یکشنبه', 1: 'دوشنبه', 2: 'سه‌شنبه', 3: 'چهارشنبه', 4: 'پنجشنبه', 5: 'جمعه' };
-    const RANGE_LABELS = { '1d': '۱ روز اخیر', '1m': '۱ ماه اخیر', '3m': '۳ ماه اخیر', '1y': '۱ سال اخیر' };
-    const RANGE_DAYS = { '1d': 1, '1m': 30, '3m': 90, '1y': 365 };
-    const QUOTES = [
-      'یک ساعت تمرکز واقعی از سه ساعت ورق زدن بی‌هدف باارزش‌تر است.',
-      'استمرار کوچک هر روز، نتیجه بزرگی که در شب امتحان می‌خواهی می‌سازد.',
-      'سخت‌ترین درس امروز، فردا سبک‌ترین درس کارنامه تو می‌شود.'
-    ];
-    const todayKey = () => new Date().toISOString().slice(0, 10);
+    const CORE_SUBJECTS = ['ریاضی','علوم','فارسی','نگارش و ادبیات','مطالعات اجتماعی','عربی','زبان انگلیسی','تفکر و سواد رسانه‌ای','کار و فناوری'];
+    const JALALI_MONTHS = ['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+    const K = { accounts:'Plan_v8_accounts', activeAccountId:'Plan_v8_active_account', timerRun:'Plan_v9_timer_run', lastSeenTs:'Plan_v4_last_seen_ts', theme:'Plan_pastel_theme', lastAlarmFire:'Plan_v4_last_alarm_fire', iconStyle:'Plan_icon_style' };
+    const ICON_PATHS = { dark:{src:'./darkplan.jpg?v=6',label:'تیره (darkplan.jpg)'}, light:{src:'./lightplan.jpg?v=6',label:'روشن (lightplan.jpg)'} };
+    const DAYS = { 6:'شنبه',0:'یکشنبه',1:'دوشنبه',2:'سه‌شنبه',3:'چهارشنبه',4:'پنجشنبه',5:'جمعه' };
+    const RANGE_LABELS = { '1d':'۱ روز اخیر','1m':'۱ ماه اخیر','3m':'۳ ماه اخیر','1y':'۱ سال اخیر' };
+    const RANGE_DAYS = { '1d':1,'1m':30,'3m':90,'1y':365 };
+    const QUOTES = ['یک ساعت تمرکز واقعی از سه ساعت ورق زدن بی‌هدف باارزش‌تر است.','استمرار کوچک هر روز، نتیجه بزرگی که در شب امتحان می‌خواهی می‌سازد.'];
+    const todayKey = () => new Date().toISOString().slice(0,10);
 
-    function createEmptyAccount(id, name, goalHours = 4) {
-      return {
-        id, name, goalHours: Math.max(1, Math.min(8, Number(goalHours) || 4)),
-        courses: [], tasks: [], note: '', history: {}, sessionsLog: [],
-        alarms: [], missedAlarms: [], streak: 0, lastStudyDay: ''
-      };
-    }
-
-    function loadAccounts() {
-      let list = JSON.parse(localStorage.getItem(K.accounts) || 'null');
-      if (!Array.isArray(list)) {
-        const legacyName = localStorage.getItem('plan_v2_name') || '';
-        list = [];
-        if (legacyName) {
-          list.push({
-            id: 'acc_default', name: legacyName,
-            goalHours: Number(localStorage.getItem('plan_v2_goal') || 4),
-            courses: JSON.parse(localStorage.getItem('plan_v2_courses') || '[]'),
-            tasks: JSON.parse(localStorage.getItem('plan_v2_tasks') || '[]'),
-            note: localStorage.getItem('plan_v2_note') || '',
-            history: JSON.parse(localStorage.getItem('plan_v2_history') || '{}'),
-            sessionsLog: JSON.parse(localStorage.getItem('plan_v3_sessions_log') || '[]'),
-            alarms: JSON.parse(localStorage.getItem('plan_v7_alarms') || '[]'),
-            missedAlarms: JSON.parse(localStorage.getItem('plan_v4_missed_alarms') || '[]'),
-            streak: Number(localStorage.getItem('plan_v2_streak') || 0),
-            lastStudyDay: localStorage.getItem('plan_v2_last_study_day') || ''
-          });
-        }
-        localStorage.setItem(K.accounts, JSON.stringify(list));
-      }
-      return list;
-    }
-
-    function toAsciiDigits(str) {
-      const map = { '۰': '0', '۱': '1', '۲': '2', '۳': '3', '۴': '4', '۵': '5', '۶': '6', '۷': '7', '۸': '8', '۹': '9' };
-      return String(str).replace(/[۰-۹]/g, ch => map[ch] ?? ch);
-    }
-
-    function getJalaliParts(dateObj) {
-      const parts = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(dateObj);
-      const jy = Number(toAsciiDigits(parts.find(p => p.type === 'year')?.value || '1405'));
-      const jm = Number(toAsciiDigits(parts.find(p => p.type === 'month')?.value || '1'));
-      const jd = Number(toAsciiDigits(parts.find(p => p.type === 'day')?.value || '1'));
-      return { jy, jm, jd, key: `${jy}-${String(jm).padStart(2, '0')}-${String(jd).padStart(2, '0')}` };
-    }
-
-    function initJalaliPicker() {
-      const nowJ = getJalaliParts(new Date());
-      const ySel = document.getElementById('jalali-year'), mSel = document.getElementById('jalali-month'), dSel = document.getElementById('jalali-day');
-      ySel.innerHTML = [nowJ.jy, nowJ.jy + 1, nowJ.jy + 2].map(y => `<option value="${y}">${y}</option>`).join('');
-      mSel.innerHTML = JALALI_MONTHS.map((name, i) => `<option value="${i + 1}">${name}</option>`).join('');
-      function fillDays() {
-        const m = Number(mSel.value), y = Number(ySel.value);
-        const isLeap = ((y + 38) * 31) % 128 < 31;
-        const maxD = m <= 6 ? 31 : (m <= 11 ? 30 : (isLeap ? 30 : 29));
-        const prevD = Number(dSel.value || nowJ.jd);
-        dSel.innerHTML = Array.from({ length: maxD }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join('');
-        dSel.value = String(Math.min(prevD, maxD));
-      }
-      ySel.value = String(nowJ.jy); mSel.value = String(nowJ.jm); fillDays(); dSel.value = String(nowJ.jd);
-      ySel.addEventListener('change', fillDays); mSel.addEventListener('change', fillDays);
-      document.getElementById('set-today-jalali').addEventListener('click', () => {
-        const t = getJalaliParts(new Date()); ySel.value = String(t.jy); mSel.value = String(t.jm); fillDays(); dSel.value = String(t.jd);
-      });
-    }
+    function createEmptyAccount(id,name,goalHours=4){return{id,name,goalHours:Math.max(1,Math.min(8,Number(goalHours)||4)),courses:[],tasks:[],note:'',history:{},sessionsLog:[],alarms:[],missedAlarms:[],streak:0,lastStudyDay:''};}
+    function loadAccounts(){let list=JSON.parse(localStorage.getItem(K.accounts)||'null');if(!Array.isArray(list))list=[];return list;}
+    function toAsciiDigits(str){const m={'۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9'};return String(str).replace(/[۰-۹]/g,c=>m[c]??c);}
+    function getJalaliParts(d){const p=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{year:'numeric',month:'numeric',day:'numeric'}).formatToParts(d);const jy=Number(toAsciiDigits(p.find(x=>x.type==='year')?.value||'1405'));const jm=Number(toAsciiDigits(p.find(x=>x.type==='month')?.value||'1'));const jd=Number(toAsciiDigits(p.find(x=>x.type==='day')?.value||'1'));return{jy,jm,jd,key:`${jy}-${String(jm).padStart(2,'0')}-${String(jd).padStart(2,'0')}`};}
+    function initJalaliPicker(){const nowJ=getJalaliParts(new Date()),ySel=document.getElementById('jalali-year'),mSel=document.getElementById('jalali-month'),dSel=document.getElementById('jalali-day');ySel.innerHTML=[nowJ.jy,nowJ.jy+1,nowJ.jy+2].map(y=>`<option value="${y}">${y}</option>`).join('');mSel.innerHTML=JALALI_MONTHS.map((n,i)=>`<option value="${i+1}">${n}</option>`).join('');function fill(){const m=Number(mSel.value),y=Number(ySel.value),leap=((y+38)*31)%128<31,maxD=m<=6?31:(m<=11?30:(leap?30:29));dSel.innerHTML=Array.from({length:maxD},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('');dSel.value=String(Math.min(Number(dSel.value||nowJ.jd),maxD));}ySel.value=String(nowJ.jy);mSel.value=String(nowJ.jm);fill();dSel.value=String(nowJ.jd);ySel.addEventListener('change',fill);mSel.addEventListener('change',fill);document.getElementById('set-today-jalali').addEventListener('click',()=>{const t=getJalaliParts(new Date());ySel.value=String(t.jy);mSel.value=String(t.jm);fill();dSel.value=String(t.jd);});}
     initJalaliPicker();
 
-    const accounts = loadAccounts();
-    const savedActive = localStorage.getItem(K.activeAccountId);
-    const activeAcc = accounts.find(a => a.id === savedActive) || accounts[0] || null;
+    const accounts=loadAccounts(),savedActive=localStorage.getItem(K.activeAccountId),activeAcc=accounts.find(a=>a.id===savedActive)||accounts[0]||null;
+    const state={accounts,activeAccountId:activeAcc?activeAcc.id:'',theme:localStorage.getItem(K.theme)||'light',iconStyle:localStorage.getItem(K.iconStyle)||'dark',statsRange:'1d',filterDay:'all',quoteIdx:0,mode:'stopwatch',running:false,seconds:0,runElapsed:0,interval:null};
+    function currentAccount(){return state.accounts.find(a=>a.id===state.activeAccountId)||null;}
+    function persistAccounts(){localStorage.setItem(K.accounts,JSON.stringify(state.accounts));if(state.activeAccountId)localStorage.setItem(K.activeAccountId,state.activeAccountId);else localStorage.removeItem(K.activeAccountId);}
+    function applyIconStyle(k){const key=ICON_PATHS[k]?k:'dark';state.iconStyle=key;localStorage.setItem(K.iconStyle,key);document.querySelectorAll('.logo img').forEach(img=>img.src=ICON_PATHS[key].src);const el=document.getElementById('icon-style-status');if(el)el.textContent=ICON_PATHS[key].label;}
+    document.querySelectorAll('[data-icon-style]').forEach(b=>b.addEventListener('click',()=>applyIconStyle(b.dataset.iconStyle)));
+    function applyTheme(t){state.theme=t==='dark'?'dark':'light';document.body.setAttribute('data-theme',state.theme);localStorage.setItem(K.theme,state.theme);document.getElementById('quick-theme-btn').textContent=state.theme==='light'?'🌙 دارک':'☀️ لایت';}
+    window.setTheme=applyTheme;document.getElementById('quick-theme-btn').addEventListener('click',()=>applyTheme(state.theme==='light'?'dark':'light'));applyTheme(state.theme);applyIconStyle(state.iconStyle);
 
-    const state = {
-      accounts,
-      activeAccountId: activeAcc ? activeAcc.id : '',
-      theme: localStorage.getItem(K.theme) || 'light',
-      iconStyle: localStorage.getItem(K.iconStyle) || 'dark',
-      statsRange: '1d', filterDay: 'all', quoteIdx: 0, mode: 'stopwatch',
-      running: false, seconds: 0, runElapsed: 0, interval: null, deferredPrompt: null
-    };
-    window.__planInstallPrompt = window.__planInstallPrompt || null;
+    function switchTab(id,idx){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id)?.classList.add('active');const items=[...document.querySelectorAll('.dock-item')];const btn=items.find(b=>b.dataset.target===id)||items[idx];const i=btn?Number(btn.dataset.index):0;items.forEach(b=>b.classList.remove('active'));btn?.classList.add('active');document.getElementById('dock-indicator').style.transform=`translateX(-${i*100}%)`;if(id==='view-settings')refreshBackupBox();}
+    window.switchTab=switchTab;document.querySelectorAll('.dock-item').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.target,Number(b.dataset.index))));
+    function recHours(p){return p===3?4:p===2?2:1;}
+    function fmtSecSmart(s){s=Math.max(0,Math.floor(s));if(s<60)return`${s} ثانیه`;const m=Math.floor(s/60);return s<3600?`${m} دقیقه`:`${Math.floor(s/3600)} ساعت و ${m%60} دقیقه`;}
+    function nextQuote(){state.quoteIdx=(state.quoteIdx+1)%QUOTES.length;document.getElementById('quote-text').textContent=QUOTES[state.quoteIdx];}
+    function readSavedTimer(){try{return JSON.parse(localStorage.getItem(K.timerRun)||'null');}catch(_){return null;}}
+    function writeSavedTimer(o){if(!o)localStorage.removeItem(K.timerRun);else localStorage.setItem(K.timerRun,JSON.stringify(o));}
+    function fmtClock(s){s=Math.max(0,Math.floor(s));return`${String(Math.floor(s/3600)).padStart(2,'0')}:${String(Math.floor((s%3600)/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;}
+    function syncTimerFromClock(){const saved=readSavedTimer();if(!saved||!saved.running){state.running=false;document.getElementById('timer-display').textContent=fmtClock(state.seconds);return;}const now=Date.now();state.running=true;state.mode=saved.mode||'stopwatch';if(state.mode==='stopwatch'){state.runElapsed=Math.floor((now-saved.startedAtTs)/1000);document.getElementById('timer-display').textContent=fmtClock(state.runElapsed);}else{const rem=Math.max(0,Math.ceil((saved.targetEndTs-now)/1000));state.runElapsed=Math.max(0,(saved.totalPlanned||1500)-rem);document.getElementById('timer-display').textContent=fmtClock(rem);if(rem<=0)stopTimer(true);}}
+    function startTimerLoop(){clearInterval(state.interval);state.interval=setInterval(syncTimerFromClock,1000);}
+    function stopTimer(save=false){const saved=readSavedTimer();if(saved&&saved.running){const now=Date.now();state.runElapsed=saved.mode==='stopwatch'?Math.floor((now-saved.startedAtTs)/1000):Math.max(0,(saved.totalPlanned||1500)-Math.max(0,Math.ceil((saved.targetEndTs-now)/1000)));}clearInterval(state.interval);state.interval=null;state.running=false;writeSavedTimer(null);if(save){const acc=currentAccount();if(acc&&state.runElapsed>0){const k=todayKey();acc.sessionsLog.unshift({id:Date.now(),ts:Date.now(),subject:document.getElementById('focus-subject-select').value||CORE_SUBJECTS[0],durationSec:state.runElapsed,weekday:DAYS[new Date().getDay()],timeFa:new Date().toLocaleTimeString('fa-IR'),note:document.getElementById('session-note-input').value.trim()||'بدون یادداشت'});acc.history[k]=Number(acc.history[k]||0)+state.runElapsed;persistAccounts();document.getElementById('session-note-input').value='';renderAll();}}state.runElapsed=0;state.seconds=0;document.getElementById('timer-display').textContent='00:00:00';}
+    document.getElementById('timer-start').addEventListener('click',()=>{const acc=currentAccount();if(!acc||state.running)return;const now=Date.now();writeSavedTimer({running:true,mode:state.mode,startedAtTs:now,totalPlanned:state.mode==='pomodoro'?1500:3600,targetEndTs:now+(state.mode==='pomodoro'?1500:3600)*1000});state.running=true;startTimerLoop();});
+    document.getElementById('timer-pause').addEventListener('click',()=>stopTimer(true));
+    document.getElementById('timer-reset').addEventListener('click',()=>stopTimer(false));
+    document.getElementById('mode-stopwatch').addEventListener('click',()=>{state.mode='stopwatch';});
+    document.getElementById('mode-pomodoro').addEventListener('click',()=>{state.mode='pomodoro';});
+    document.getElementById('mode-deep').addEventListener('click',()=>{state.mode='deep';});
 
-    function currentAccount() { return state.accounts.find(a => a.id === state.activeAccountId) || null; }
-    function persistAccounts() {
-      localStorage.setItem(K.accounts, JSON.stringify(state.accounts));
-      if (state.activeAccountId) localStorage.setItem(K.activeAccountId, state.activeAccountId);
-      else localStorage.removeItem(K.activeAccountId);
+    function buildBackupJson(){return JSON.stringify({activeAccountId:state.activeAccountId,accounts:state.accounts},null,2);}
+    function refreshBackupBox(msg=''){const ta=document.getElementById('backup-text');if(ta)ta.value=buildBackupJson();if(msg)document.getElementById('backup-status').textContent=msg;}
+    document.getElementById('copy-backup-btn').addEventListener('click',async()=>{const t=buildBackupJson();document.getElementById('backup-text').value=t;try{await navigator.clipboard.writeText(t);}catch(_){}document.getElementById('backup-status').textContent='کپی شد.';});
+    document.getElementById('restore-backup-btn').addEventListener('click',()=>{try{const p=JSON.parse(document.getElementById('backup-text').value);if(Array.isArray(p.accounts)){state.accounts=p.accounts;state.activeAccountId=p.activeAccountId||p.accounts[0]?.id||'';persistAccounts();renderAll();document.getElementById('backup-status').textContent='بارگذاری شد.';}}catch(_){document.getElementById('backup-status').textContent='نامعتبر است.';}});
+    document.getElementById('export-btn').addEventListener('click',()=>{const b=new Blob([buildBackupJson()],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Plan-backup.json';a.click();});
+
+    function renderAll(){
+      const acc=currentAccount();
+      if(!acc){document.getElementById('auth-view').classList.remove('hidden');document.getElementById('app-view').classList.add('hidden');document.getElementById('dock-wrap').classList.add('hidden');return;}
+      document.getElementById('auth-view').classList.add('hidden');document.getElementById('app-view').classList.remove('hidden');document.getElementById('dock-wrap').classList.remove('hidden');
+      const now=new Date(),j=getJalaliParts(now);
+      document.getElementById('welcome-text').textContent=`سلام ${acc.name}!`;
+      document.getElementById('today-date').textContent=`${DAYS[now.getDay()]} ${j.jd} ${JALALI_MONTHS[j.jm-1]} ${j.jy}`;
+      const todaySec=Number(acc.history[todayKey()]||0);
+      document.getElementById('kpi-today').textContent=fmtSecSmart(todaySec);
+      document.getElementById('kpi-courses').textContent=String(acc.courses.length);
+      document.getElementById('kpi-tasks').textContent=`${acc.tasks.filter(t=>t.done).length}/${acc.tasks.length}`;
+      document.getElementById('kpi-xp').textContent=String(Math.floor(todaySec/12)+acc.sessionsLog.length*25);
+      document.getElementById('quote-text').textContent=QUOTES[state.quoteIdx];
+      document.getElementById('task-list').innerHTML=acc.tasks.map(t=>`<div class="item ${t.done?'done':''}"><label style="display:flex;gap:8px;flex:1;"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${t.id})" style="width:auto;" /><strong>${t.text}</strong></label><button class="btn-ghost btn-danger" onclick="delTask(${t.id})">×</button></div>`).join('');
+      document.getElementById('quick-note').value=acc.note||'';
+      const allSubjects=[...CORE_SUBJECTS,...new Set(acc.courses.map(c=>c.subject))];
+      ['focus-subject-select','alarm-subject'].forEach(id=>{const s=document.getElementById(id);if(s)s.innerHTML=allSubjects.map(n=>`<option value="${n}">${n}</option>`).join('');});
+      document.getElementById('alarm-list').innerHTML=acc.alarms.map(a=>`<div class="alarm-card"><div><div class="alarm-time-big">${a.time}</div><strong>${a.subject} — ${a.label||'یادآور'}</strong></div><button class="switch-btn ${a.enabled?'':'off'}" onclick="toggleAlarm(${a.id})">${a.enabled?'فعال':'خاموش'}</button></div>`).join('');
+      document.getElementById('accounts-list').innerHTML=state.accounts.map(a=>`<div class="item"><strong>${a.name}</strong>${a.id!==acc.id?`<button class="btn" onclick="switchAccount('${a.id}')">ورود</button>`:'<span class="pill active-acc">فعال</span>'}</div>`).join('');
+      document.getElementById('notif-status').textContent=('Notification' in window)?Notification.permission:'پشتیبانی نمی‌شود';
     }
+    window.toggleTask=id=>{const a=currentAccount();if(!a)return;a.tasks=a.tasks.map(t=>t.id===id?{...t,done:!t.done}:t);persistAccounts();renderAll();};
+    window.delTask=id=>{const a=currentAccount();if(!a)return;a.tasks=a.tasks.filter(t=>t.id!==id);persistAccounts();renderAll();};
+    window.toggleAlarm=id=>{const a=currentAccount();if(!a)return;a.alarms=a.alarms.map(x=>x.id===id?{...x,enabled:!x.enabled}:x);persistAccounts();renderAll();};
+    window.switchAccount=id=>{state.activeAccountId=id;persistAccounts();renderAll();};
+    window.startSuggestedFocus=()=>switchTab('view-focus',2);
 
-    function applyIconStyle(styleKey) {
-      const key = ICON_PATHS[styleKey] ? styleKey : 'dark';
-      const { src, label } = ICON_PATHS[key];
-      state.iconStyle = key;
-      localStorage.setItem(K.iconStyle, key);
-
-      document.querySelectorAll('.logo img').forEach(img => { img.src = src; });
-
-      const fav = document.querySelector('link[rel="icon"]');
-      if (fav) { fav.type = 'image/jpeg'; fav.href = src; }
-
-      const appleIcon = document.querySelector('link[rel="apple-touch-icon"]');
-      if (appleIcon) appleIcon.href = src;
-
-      document.querySelectorAll('[data-icon-style]').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.iconStyle === key);
-      });
-
-      const statusEl = document.getElementById('icon-style-status');
-      if (statusEl) {
-        statusEl.textContent = `آیکون فعلی: ${label} — برای تغییر آیکون روی صفحه اصلی، اپ قبلی را حذف و دوباره نصب کن.`;
-      }
-    }
-
-    document.querySelectorAll('[data-icon-style]').forEach(btn => {
-      btn.addEventListener('click', () => applyIconStyle(btn.dataset.iconStyle));
-    });
-
-    function applyTheme(t) {
-      state.theme = t === 'dark' ? 'dark' : 'light';
-      document.body.setAttribute('data-theme', state.theme);
-      localStorage.setItem(K.theme, state.theme);
-      const btn = document.getElementById('quick-theme-btn');
-      if (btn) btn.textContent = state.theme === 'light' ? '🌙 دارک' : '☀️ لایت';
-      document.querySelector('meta[name="theme-color"]').setAttribute('content', state.theme === 'light' ? '#7dd3b0' : '#161822');
-    }
-    window.setTheme = applyTheme;
-    document.getElementById('quick-theme-btn').addEventListener('click', () => applyTheme(state.theme === 'light' ? 'dark' : 'light'));
-    applyTheme(state.theme);
-    applyIconStyle(state.iconStyle);
-
-    function switchTab(id, idx) {
-      const views = [...document.querySelectorAll('.view')];
-      const items = [...document.querySelectorAll('.dock-item')];
-      views.forEach(v => v.classList.remove('active'));
-      const targetView = document.getElementById(id);
-      if (targetView) targetView.classList.add('active');
-
-      const btn = items.find(b => b.dataset.target === id) || items[idx];
-      const finalIdx = btn ? Number(btn.dataset.index) : 0;
-
-      items.forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      const indicator = document.getElementById('dock-indicator');
-      if (indicator) indicator.style.transform = `translateX(-${finalIdx * 100}%)`;
-
-      if (id === 'view-settings') { refreshBackupBox(); syncInstallUi(); applyIconStyle(state.iconStyle); }
-    }
-    window.switchTab = switchTab;
-    document.querySelectorAll('.dock-item').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.target, Number(b.dataset.index))));
-
-    function recHours(p) { return p === 3 ? 4 : p === 2 ? 2 : 1; }
-    function fmtSecSmart(sec) {
-      const s = Math.max(0, Math.floor(sec));
-      if (s < 60) return `${s} ثانیه`;
-      const m = Math.floor(s / 60), remS = s % 60;
-      if (s < 3600) return remS ? `${m} دقیقه و ${remS} ثانیه` : `${m} دقیقه`;
-      const h = Math.floor(s / 3600), remM = Math.floor((s % 3600) / 60);
-      return `${h} ساعت و ${remM} دقیقه و ${remS} ثانیه`;
-    }
-    function nextQuote() { state.quoteIdx = (state.quoteIdx + 1) % QUOTES.length; document.getElementById('quote-text').textContent = QUOTES[state.quoteIdx]; }
-
-    function readSavedTimer() {
-      try { return JSON.parse(localStorage.getItem(K.timerRun) || 'null'); } catch (_) { return null; }
-    }
-    function writeSavedTimer(obj) {
-      if (!obj) localStorage.removeItem(K.timerRun);
-      else localStorage.setItem(K.timerRun, JSON.stringify(obj));
-    }
-    function fmtClock(s) {
-      const x = Math.max(0, Math.floor(s));
-      return `${String(Math.floor(x / 3600)).padStart(2, '0')}:${String(Math.floor((x % 3600) / 60)).padStart(2, '0')}:${String(x % 60).padStart(2, '0')}`;
-    }
-
-    function syncTimerFromClock() {
-      const saved = readSavedTimer();
-      const statusEl = document.getElementById('timer-bg-status');
-      if (!saved || !saved.running) {
-        state.running = false;
-        document.getElementById('timer-display').textContent = fmtClock(state.seconds);
-        if (statusEl) statusEl.textContent = 'در حالت آماده';
-        return;
-      }
-      const now = Date.now();
-      state.running = true;
-      state.mode = saved.mode || 'stopwatch';
-      if (saved.accountId && saved.accountId !== state.activeAccountId && state.accounts.some(a => a.id === saved.accountId)) {
-        state.activeAccountId = saved.accountId;
-        persistAccounts();
-      }
-      const sel = document.getElementById('focus-subject-select');
-      if (saved.subject && [...sel.options].some(o => o.value === saved.subject)) sel.value = saved.subject;
-
-      if (state.mode === 'stopwatch') {
-        const elapsed = Math.max(0, Math.floor((now - saved.startedAtTs) / 1000));
-        state.runElapsed = elapsed;
-        state.seconds = elapsed;
-        document.getElementById('timer-display').textContent = fmtClock(elapsed);
-        if (statusEl) statusEl.textContent = 'در حال شمارش در پس‌زمینه';
-      } else {
-        const totalPlanned = Number(saved.totalPlanned || 1500);
-        const rem = Math.max(0, Math.ceil((saved.targetEndTs - now) / 1000));
-        state.runElapsed = Math.min(totalPlanned, Math.max(0, totalPlanned - rem));
-        state.seconds = rem;
-        document.getElementById('timer-display').textContent = fmtClock(rem);
-        if (rem <= 0) stopTimer(true);
-        else if (statusEl) statusEl.textContent = 'تایمر در پس‌زمینه فعال است';
-      }
-    }
-
-    function startTimerLoop() {
-      clearInterval(state.interval);
-      state.interval = setInterval(syncTimerFromClock, 1000);
-    }
-
-    function setTimerMode(mode, sec) {
-      if (state.running) stopTimer(true);
-      state.mode = mode; state.seconds = sec; state.runElapsed = 0;
-      writeSavedTimer(null);
-      document.querySelectorAll('.seg button').forEach(b => b.classList.remove('active'));
-      document.getElementById(`mode-${mode}`).classList.add('active');
-      document.getElementById('timer-display').textContent = fmtClock(sec);
-      document.getElementById('timer-bg-status').textContent = 'در حالت آماده';
-    }
-    document.getElementById('mode-stopwatch').addEventListener('click', () => setTimerMode('stopwatch', 0));
-    document.getElementById('mode-pomodoro').addEventListener('click', () => setTimerMode('pomodoro', 25 * 60));
-    document.getElementById('mode-deep').addEventListener('click', () => setTimerMode('deep', 60 * 60));
-
-    function saveRun(targetAccId = null) {
-      const acc = state.accounts.find(a => a.id === (targetAccId || state.activeAccountId)) || currentAccount();
-      const noteEl = document.getElementById('session-note-input');
-      const sessionNote = noteEl.value.trim();
-      if (!acc || (state.runElapsed < 1 && !sessionNote)) { state.runElapsed = 0; return; }
-      const duration = Math.max(state.runElapsed, 0), now = new Date(), k = todayKey(), j = getJalaliParts(now);
-      acc.sessionsLog.unshift({
-        id: Date.now(), ts: now.getTime(), subject: document.getElementById('focus-subject-select').value || CORE_SUBJECTS[0],
-        durationSec: duration, weekday: DAYS[now.getDay()], jalaliText: `${j.jd} ${JALALI_MONTHS[j.jm - 1]} ${j.jy}`,
-        timeFa: now.toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
-        note: sessionNote || 'بدون یادداشت'
-      });
-      acc.history[k] = Number(acc.history[k] || 0) + duration;
-      if (duration > 0 && acc.lastStudyDay !== k) {
-        const y = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
-        acc.streak = acc.lastStudyDay === y ? acc.streak + 1 : 1; acc.lastStudyDay = k;
-      }
-      persistAccounts();
-      noteEl.value = ''; state.runElapsed = 0;
-      state.seconds = state.mode === 'pomodoro' ? 1500 : state.mode === 'deep' ? 3600 : 0;
-      renderAll();
-    }
-
-    function stopTimer(save = false) {
-      const saved = readSavedTimer();
-      if (saved && saved.running) {
-        const now = Date.now();
-        if (saved.mode === 'stopwatch') state.runElapsed = Math.max(0, Math.floor((now - saved.startedAtTs) / 1000));
-        else {
-          const totalPlanned = Number(saved.totalPlanned || 1500);
-          const rem = Math.max(0, Math.ceil((saved.targetEndTs - now) / 1000));
-          state.runElapsed = Math.min(totalPlanned, Math.max(0, totalPlanned - rem));
-        }
-      }
-      clearInterval(state.interval); state.interval = null; state.running = false;
-      writeSavedTimer(null);
-      if (save) saveRun(saved?.accountId || null);
-      else {
-        state.runElapsed = 0;
-        state.seconds = state.mode === 'pomodoro' ? 1500 : state.mode === 'deep' ? 3600 : 0;
-        document.getElementById('timer-display').textContent = fmtClock(state.seconds);
-        document.getElementById('timer-bg-status').textContent = 'در حالت آماده';
-      }
-    }
-
-    document.getElementById('timer-start').addEventListener('click', () => {
-      const acc = currentAccount(); if (!acc || state.running) return;
-      const now = Date.now();
-      const subject = document.getElementById('focus-subject-select').value || CORE_SUBJECTS[0];
-      const baseSec = state.mode === 'stopwatch' ? state.seconds : (state.seconds > 0 ? state.seconds : (state.mode === 'pomodoro' ? 1500 : 3600));
-      writeSavedTimer({
-        running: true, accountId: acc.id, mode: state.mode, subject,
-        startedAtTs: now - (state.mode === 'stopwatch' ? baseSec * 1000 : 0),
-        totalPlanned: state.mode === 'stopwatch' ? 0 : (state.mode === 'pomodoro' ? 1500 : 3600),
-        targetEndTs: state.mode === 'stopwatch' ? 0 : now + baseSec * 1000
-      });
-      state.running = true; syncTimerFromClock(); startTimerLoop();
-    });
-    document.getElementById('timer-pause').addEventListener('click', () => stopTimer(true));
-    document.getElementById('timer-reset').addEventListener('click', () => stopTimer(false));
-
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) { checkMissedAlarmsOnOpen(); syncTimerFromClock(); renderAll(); } });
-    window.addEventListener('pageshow', () => { checkMissedAlarmsOnOpen(); syncTimerFromClock(); renderAll(); });
-
-    function checkMissedAlarmsOnOpen() {
-      const acc = currentAccount();
-      const now = new Date(), nowTs = now.getTime(), lastSeen = Number(localStorage.getItem(K.lastSeenTs) || 0);
-      if (acc && lastSeen > 0 && nowTs > lastSeen && acc.alarms.length) {
-        const existing = new Set(acc.missedAlarms.map(m => m.key));
-        const added = [];
-        for (let t = lastSeen + 60000; t <= nowTs; t += 60000) {
-          const dt = new Date(t), j = getJalaliParts(dt), hm = `${String(dt.getHours()).padStart(2, '0')}:${String(dt.getMinutes()).padStart(2, '0')}`;
-          for (const a of acc.alarms) {
-            if (a.enabled && a.jalaliKey === j.key && a.time === hm) {
-              const key = `${a.id}_${j.key}_${hm}`;
-              if (!existing.has(key)) {
-                existing.add(key);
-                added.push({ key, jalaliText: `${j.jd} ${JALALI_MONTHS[j.jm - 1]} ${j.jy}`, time: hm, subject: a.subject || 'مطالعه', label: a.label || 'یادآور مطالعه' });
-              }
-            }
-          }
-        }
-        if (added.length) { acc.missedAlarms = [...added, ...acc.missedAlarms]; persistAccounts(); }
-      }
-      localStorage.setItem(K.lastSeenTs, String(nowTs));
-    }
-
-    function renderMissedBanner() {
-      const acc = currentAccount(), banner = document.getElementById('missed-banner');
-      if (!acc || !acc.missedAlarms.length) { banner.classList.add('hidden'); return; }
-      const count = acc.missedAlarms.length, first = acc.missedAlarms[0];
-      document.getElementById('missed-title').textContent = count === 1 ? `${acc.name}، یک آلارم از دست رفته دارید` : `${acc.name}، ${count} آلارم از دست رفته دارید`;
-      document.getElementById('missed-details').textContent = `${first.subject} • ${first.label} (${first.jalaliText} - ${first.time})`;
-      banner.classList.remove('hidden');
-    }
-
-    function dismissMissed() { const acc = currentAccount(); if (!acc) return; acc.missedAlarms = []; persistAccounts(); renderMissedBanner(); renderMissedList(); }
-    document.getElementById('dismiss-missed-btn').addEventListener('click', dismissMissed);
-    document.getElementById('clear-missed-list-btn').addEventListener('click', dismissMissed);
-
-    function renderMissedList() {
-      const acc = currentAccount(), el = document.getElementById('missed-alarms-list');
-      if (!acc || !acc.missedAlarms.length) { el.innerHTML = '<small style="color:var(--muted)">آلارم از دست‌رفته‌ای وجود ندارد.</small>'; return; }
-      el.innerHTML = acc.missedAlarms.map(m => `<div class="item"><div><strong>⚠️ ${m.subject} — ${m.label}</strong><br><small>${m.jalaliText} • ساعت ${m.time}</small></div><button class="btn-ghost" onclick="jumpToSubjectFocus('${m.subject}')">شروع تمرکز</button></div>`).join('');
-    }
-    window.jumpToSubjectFocus = subject => { switchTab('view-focus', 2); const sel = document.getElementById('focus-subject-select'); if ([...sel.options].some(o => o.value === subject)) sel.value = subject; };
-
-    function renderAccountsSection() {
-      const acc = currentAccount();
-      document.getElementById('accounts-count-pill').textContent = `${state.accounts.length} حساب`;
-      document.getElementById('accounts-list').innerHTML = state.accounts.map(a => {
-        const isCurrent = acc && a.id === acc.id;
-        return `
-        <div class="item">
-          <div>
-            <strong>${a.name}</strong> ${isCurrent ? '<span class="pill active-acc">فعال</span>' : ''}<br>
-            <small>هدف ${a.goalHours}h • ${a.sessionsLog.length} جلسه • ${a.alarms.length} آلارم</small>
-          </div>
-          <div style="display:flex;gap:6px;">
-            ${!isCurrent ? `<button class="btn" style="padding:7px 12px;font-size:12px;" onclick="switchAccount('${a.id}')">ورود / سوئیچ</button>` : ''}
-            ${state.accounts.length > 1 ? `<button class="btn-ghost btn-danger" onclick="deleteAccount('${a.id}')">حذف</button>` : ''}
-          </div>
-        </div>`;
-      }).join('');
-    }
-    window.switchAccount = id => { if (state.running) stopTimer(true); state.activeAccountId = id; persistAccounts(); renderAll(); };
-    window.deleteAccount = id => {
-      if (state.accounts.length <= 1) return;
-      state.accounts = state.accounts.filter(a => a.id !== id);
-      if (state.activeAccountId === id) state.activeAccountId = state.accounts[0].id;
-      persistAccounts(); renderAll();
-    };
-    document.getElementById('add-account-btn').addEventListener('click', () => {
-      const nameInp = document.getElementById('new-account-name'), goalInp = document.getElementById('new-account-goal');
-      const name = nameInp.value.trim(); if (!name) return;
-      if (state.running) stopTimer(true);
-      const newAcc = createEmptyAccount(`acc_${Date.now()}`, name, goalInp.value);
-      state.accounts.unshift(newAcc); state.activeAccountId = newAcc.id; persistAccounts(); nameInp.value = ''; renderAll();
-    });
-
-    function buildBackupJson() { return JSON.stringify({ activeAccountId: state.activeAccountId, accounts: state.accounts }, null, 2); }
-    function refreshBackupBox(msg = '') {
-      const ta = document.getElementById('backup-text'); if (ta) ta.value = buildBackupJson();
-      const st = document.getElementById('backup-status'); if (st && msg) st.textContent = msg;
-    }
-    document.getElementById('refresh-backup-btn').addEventListener('click', () => refreshBackupBox('متن بکاپ به‌روزرسانی شد.'));
-    document.getElementById('copy-backup-btn').addEventListener('click', async () => {
-      const text = buildBackupJson(); document.getElementById('backup-text').value = text;
-      try { await navigator.clipboard.writeText(text); } catch (_) { const ta = document.getElementById('backup-text'); ta.select(); document.execCommand('copy'); }
-      document.getElementById('backup-status').textContent = 'متن بکاپ کپی شد. هر جا خواستی بچسبان و بارگذاری کن.';
-    });
-    document.getElementById('restore-backup-btn').addEventListener('click', () => {
-      const raw = document.getElementById('backup-text').value.trim(), st = document.getElementById('backup-status');
-      if (!raw) { st.textContent = 'ابتدا متن بکاپ را در کادر بچسبان.'; return; }
-      try {
-        const parsed = JSON.parse(raw);
-        if (!Array.isArray(parsed.accounts) || !parsed.accounts.length) { st.textContent = 'ساختار بکاپ معتبر نیست.'; return; }
-        if (state.running) stopTimer(false);
-        state.accounts = parsed.accounts;
-        state.activeAccountId = parsed.activeAccountId && parsed.accounts.some(a => a.id === parsed.activeAccountId) ? parsed.activeAccountId : parsed.accounts[0].id;
-        persistAccounts(); renderAll();
-        st.textContent = 'اطلاعات بکاپ با موفقیت بارگذاری شد.';
-      } catch (_) { st.textContent = 'متن JSON نامعتبر است؛ متن را کامل و بدون تغییر بچسبان.'; }
-    });
-
-    function renderAll() {
-      const acc = currentAccount();
-      if (!acc) {
-        document.getElementById('auth-view').classList.remove('hidden');
-        document.getElementById('app-view').classList.add('hidden');
-        document.getElementById('dock-wrap').classList.add('hidden');
-        return;
-      }
-      document.getElementById('auth-view').classList.add('hidden');
-      document.getElementById('app-view').classList.remove('hidden');
-      document.getElementById('dock-wrap').classList.remove('hidden');
-
-      const now = new Date(), dIdx = now.getDay(), j = getJalaliParts(now);
-      document.getElementById('welcome-text').textContent = `سلام ${acc.name}!`;
-      document.getElementById('today-date').textContent = `${DAYS[dIdx]} ${j.jd} ${JALALI_MONTHS[j.jm - 1]} ${j.jy}`;
-      document.getElementById('today-day-badge').textContent = `امروز: ${DAYS[dIdx]} ${j.jd} ${JALALI_MONTHS[j.jm - 1]}`;
-
-      const todaySec = Number(acc.history[todayKey()] || 0);
-      const totalSec = Object.values(acc.history).reduce((a, b) => a + Number(b || 0), 0);
-      const xp = Math.floor(totalSec / 12) + acc.sessionsLog.length * 25 + acc.tasks.filter(t => t.done).length * 15;
-      document.getElementById('streak-pill').textContent = `🔥 ${acc.streak} روز`;
-      document.getElementById('level-pill').textContent = `⚡ سطح ${Math.floor(xp / 250) + 1}`;
-      document.getElementById('kpi-today').textContent = fmtSecSmart(todaySec);
-      document.getElementById('kpi-courses').textContent = String(acc.courses.length);
-      document.getElementById('kpi-tasks').textContent = `${acc.tasks.filter(t => t.done).length}/${acc.tasks.length}`;
-      document.getElementById('kpi-xp').textContent = String(xp);
-
-      const todayCourses = acc.courses.filter(c => Number(c.day) === dIdx).sort((a, b) => b.priority - a.priority);
-      const picked = todayCourses[0] || [...acc.courses].sort((a, b) => b.priority - a.priority)[0];
-      const hrs = picked ? recHours(Number(picked.priority)) : 0;
-      document.getElementById('suggestion-subject').textContent = picked ? picked.subject : 'هنوز درسی ثبت نشده';
-      document.getElementById('suggestion-tip').textContent = picked ? `پیشنهاد هوشمند: ${hrs} ساعت مطالعه روی «${picked.subject}».` : 'از تب «برنامه» درس‌هایت را اضافه کن.';
-      document.getElementById('suggestion-hours').textContent = `${hrs}h`;
-      const pct = Math.min(100, Math.round((todaySec / (acc.goalHours * 3600)) * 100));
-      document.getElementById('goal-ring').style.strokeDashoffset = String(314.16 - (314.16 * pct) / 100);
-      document.getElementById('goal-pct-label').textContent = `${pct}٪ هدف`;
-
-      renderMissedBanner(); renderMissedList(); renderTasks(); renderFilterChips(); renderCourses();
-      renderSubjectSelects(); renderSessionHistory(); renderStats(); renderAlarms(); renderAccountsSection();
-      document.getElementById('quick-note').value = acc.note;
-      updateNotifStatus(); syncTimerFromClock(); syncInstallUi(); applyIconStyle(state.iconStyle);
-    }
-
-    function startSuggestedFocus() {
-      const acc = currentAccount(); if (!acc) return;
-      switchTab('view-focus', 2);
-      const todayCourses = acc.courses.filter(c => Number(c.day) === new Date().getDay()).sort((a, b) => b.priority - a.priority);
-      const picked = todayCourses[0] || [...acc.courses].sort((a, b) => b.priority - a.priority)[0];
-      if (picked) jumpToSubjectFocus(picked.subject);
-    }
-
-    function renderTasks() {
-      const acc = currentAccount(); if (!acc) return;
-      document.getElementById('task-count-pill').textContent = `${acc.tasks.filter(t => t.done).length}/${acc.tasks.length}`;
-      document.getElementById('task-list').innerHTML = acc.tasks.length ? acc.tasks.map(t => `<div class="item ${t.done ? 'done' : ''}"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;flex:1;"><input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask(${t.id})" style="width:auto;" /><strong>${t.text}</strong></label><button class="btn-ghost btn-danger" onclick="delTask(${t.id})">×</button></div>`).join('') : '<small style="color:var(--muted)">تسکی ثبت نشده است.</small>';
-    }
-    window.toggleTask = id => { const acc = currentAccount(); if (!acc) return; acc.tasks = acc.tasks.map(t => t.id === id ? { ...t, done: !t.done } : t); persistAccounts(); renderAll(); };
-    window.delTask = id => { const acc = currentAccount(); if (!acc) return; acc.tasks = acc.tasks.filter(t => t.id !== id); persistAccounts(); renderAll(); };
-    document.getElementById('add-task-btn').addEventListener('click', () => { const acc = currentAccount(), inp = document.getElementById('task-input'); if (!acc || !inp.value.trim()) return; acc.tasks.unshift({ id: Date.now(), text: inp.value.trim(), done: false }); persistAccounts(); inp.value = ''; renderAll(); });
-    document.getElementById('quick-note').addEventListener('input', e => { const acc = currentAccount(); if (!acc) return; acc.note = e.target.value; persistAccounts(); });
-
-    function renderFilterChips() {
-      const chips = [['all', 'همه'], ['6', 'شنبه'], ['0', 'یکشنبه'], ['1', 'دوشنبه'], ['2', 'سه‌شنبه'], ['3', 'چهارشنبه'], ['4', 'پنجشنبه'], ['5', 'جمعه']];
-      document.getElementById('filter-days').innerHTML = chips.map(([val, lbl]) => `<button class="day-chip ${state.filterDay === val ? 'active' : ''}" onclick="setFilter('${val}')">${lbl}</button>`).join('');
-    }
-    window.setFilter = v => { state.filterDay = v; renderFilterChips(); renderCourses(); };
-    function renderCourses() {
-      const acc = currentAccount(); if (!acc) return;
-      document.getElementById('course-count').textContent = `${acc.courses.length} درس`;
-      const rows = acc.courses.filter(c => state.filterDay === 'all' || String(c.day) === state.filterDay).sort((a, b) => b.priority - a.priority);
-      document.getElementById('schedule-list').innerHTML = rows.length ? rows.map(c => `<div class="item"><div><strong>${c.subject}</strong><br><small>${DAYS[c.day]} • ${recHours(Number(c.priority))} ساعت پیشنهادی</small></div><button class="btn-ghost btn-danger" onclick="delCourse(${c.id})">حذف</button></div>`).join('') : '<small style="color:var(--muted)">درسی در این فیلتر نیست.</small>';
-    }
-    window.delCourse = id => { const acc = currentAccount(); if (!acc) return; acc.courses = acc.courses.filter(c => c.id !== id); persistAccounts(); renderAll(); };
-    document.getElementById('add-course-btn').addEventListener('click', () => {
-      const acc = currentAccount(), subject = document.getElementById('subject-input').value.trim(); if (!acc || !subject) return;
-      acc.courses.push({ id: Date.now(), day: Number(document.getElementById('day-select').value), subject, priority: Number(document.getElementById('priority-select').value) });
-      persistAccounts(); document.getElementById('subject-input').value = ''; renderAll();
-    });
-
-    function renderSubjectSelects() {
-      const acc = currentAccount(); if (!acc) return;
-      const custom = acc.courses.map(c => c.subject).filter(s => !CORE_SUBJECTS.includes(s));
-      const all = [...CORE_SUBJECTS, ...new Set(custom)];
-      ['focus-subject-select', 'alarm-subject'].forEach(id => {
-        const sel = document.getElementById(id), prev = sel.value;
-        sel.innerHTML = all.map(n => `<option value="${n}">${n}</option>`).join('');
-        if (prev && all.includes(prev)) sel.value = prev;
-      });
-    }
-
-    function renderSessionHistory() {
-      const acc = currentAccount(); if (!acc) return;
-      document.getElementById('session-history-count').textContent = `${acc.sessionsLog.length} جلسه`;
-      document.getElementById('session-history-list').innerHTML = acc.sessionsLog.length ? acc.sessionsLog.map(item => `
-        <div class="session-card">
-          <div class="session-top"><strong>📚 ${item.subject}</strong><div style="display:flex;align-items:center;gap:6px;"><span class="pill">${fmtSecSmart(item.durationSec)}</span><button class="btn-ghost btn-danger" onclick="delSession(${item.id})">حذف</button></div></div>
-          <div class="session-meta"><span>📅 ${item.weekday}</span><span>🗓️ ${item.jalaliText || ''}</span><span>🕒 ${item.timeFa}</span></div>
-          <div class="session-note">${item.note}</div>
-        </div>`).join('') : '<small style="color:var(--muted)">هنوز جلسه‌ای ثبت نشده است.</small>';
-    }
-    window.delSession = id => { const acc = currentAccount(); if (!acc) return; acc.sessionsLog = acc.sessionsLog.filter(s => s.id !== id); persistAccounts(); renderAll(); };
-
-    document.querySelectorAll('[data-range]').forEach(btn => btn.addEventListener('click', () => { state.statsRange = btn.dataset.range; document.querySelectorAll('[data-range]').forEach(b => b.classList.toggle('active', b === btn)); renderStats(); }));
-    function renderStats() {
-      const acc = currentAccount(); if (!acc) return;
-      const daysCount = RANGE_DAYS[state.statsRange] || 1, cutoff = Date.now() - daysCount * 86400000;
-      document.getElementById('stats-range-badge').textContent = RANGE_LABELS[state.statsRange];
-      const rows = acc.sessionsLog.filter(s => (s.ts || s.id || 0) >= cutoff);
-      const totalSec = rows.reduce((a, s) => a + Number(s.durationSec || 0), 0);
-      document.getElementById('stats-total-pill').textContent = fmtSecSmart(totalSec);
-      document.getElementById('stats-sessions').textContent = String(rows.length);
-      document.getElementById('stats-avg').textContent = rows.length ? fmtSecSmart(Math.round(totalSec / rows.length)) : '0 ثانیه';
-      const top = [...acc.courses].sort((a, b) => b.priority - a.priority)[0];
-      document.getElementById('stats-top').textContent = top ? top.subject : CORE_SUBJECTS[0];
-      const spanMs = daysCount * 86400000, bucketMs = spanMs / 7, cols = [];
-      for (let i = 0; i < 7; i++) {
-        const start = Date.now() - spanMs + i * bucketMs, end = start + bucketMs;
-        const sec = acc.sessionsLog.filter(s => { const t = s.ts || s.id || 0; return t >= start && t <= end; }).reduce((a, s) => a + Number(s.durationSec || 0), 0);
-        cols.push({ lbl: daysCount === 1 ? `${i * 3}h` : new Date(end).toLocaleDateString('fa-IR', { month: 'numeric', day: 'numeric' }), sec });
-      }
-      const maxSec = Math.max(60, ...cols.map(c => c.sec));
-      document.getElementById('weekly-bars').innerHTML = cols.map(c => `<div class="bar-col"><div class="bar-fill" style="height:${Math.max(8, Math.round((c.sec / maxSec) * 100))}%"></div><span>${c.lbl}</span></div>`).join('');
-    }
-
-    function triggerAlarmFeedback(title, body, vibType = 'standard', soundType = 'bell', silent = false) {
-      const patterns = { gentle: [200, 150, 200], standard: [400, 200, 400, 200, 500], pulse: [180, 90, 180, 90, 180, 90, 400] };
-      if (navigator.vibrate) { try { navigator.vibrate(patterns[vibType] || patterns.standard); } catch (_) {} }
-      if (!silent) {
-        try {
-          const ctx = new (window.AudioContext || window.webkitAudioContext)();
-          const osc = ctx.createOscillator(), gain = ctx.createGain();
-          osc.type = soundType === 'digital' ? 'square' : soundType === 'wake' ? 'sawtooth' : 'triangle';
-          osc.frequency.setValueAtTime(soundType === 'wake' ? 880 : 620, ctx.currentTime);
-          gain.gain.setValueAtTime(0.11, ctx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 1.15);
-          osc.connect(gain); gain.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + 1.15);
-        } catch (_) {}
-      }
-      if ('Notification' in window && Notification.permission === 'granted') {
-        new Notification(title, { body, silent: Boolean(silent) });
-      }
-    }
-
-    function renderAlarms() {
-      const acc = currentAccount(); if (!acc) return;
-      document.getElementById('alarm-count-pill').textContent = `${acc.alarms.length} آلارم`;
-      const el = document.getElementById('alarm-list');
-      if (!acc.alarms.length) { el.innerHTML = '<small style="color:var(--muted)">هنوز آلارمی نساخته‌اید.</small>'; return; }
-      el.innerHTML = acc.alarms.map(a => `<div class="alarm-card"><div><div class="alarm-time-big">${a.time}</div><strong>${a.subject} — ${a.label || 'یادآور مطالعه'}</strong><div class="alarm-tags"><span class="pill">${a.jalaliText}</span><span class="pill">اسنوز ${a.snooze} دقیقه</span>${a.silent ? '<span class="pill">بی‌صدا</span>' : '<span class="pill">با صدا</span>'}</div></div><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;"><button class="switch-btn ${a.enabled ? '' : 'off'}" onclick="toggleAlarm(${a.id})">${a.enabled ? 'فعال' : 'خاموش'}</button><button class="btn-ghost btn-danger" onclick="delAlarm(${a.id})">حذف</button></div></div>`).join('');
-    }
-    window.toggleAlarm = id => { const acc = currentAccount(); if (!acc) return; acc.alarms = acc.alarms.map(a => a.id === id ? { ...a, enabled: !a.enabled } : a); persistAccounts(); renderAlarms(); };
-    window.delAlarm = id => { const acc = currentAccount(); if (!acc) return; acc.alarms = acc.alarms.filter(a => a.id !== id); persistAccounts(); renderAlarms(); };
-
-    document.getElementById('add-alarm-btn').addEventListener('click', async () => {
-      const acc = currentAccount(); if (!acc) return;
-      const jy = Number(document.getElementById('jalali-year').value), jm = Number(document.getElementById('jalali-month').value), jd = Number(document.getElementById('jalali-day').value), time = document.getElementById('alarm-time').value;
-      if (!time) return;
-      if ('Notification' in window && Notification.permission === 'default') { await Notification.requestPermission(); updateNotifStatus(); }
-      acc.alarms.unshift({
-        id: Date.now(), jy, jm, jd, jalaliKey: `${jy}-${String(jm).padStart(2, '0')}-${String(jd).padStart(2, '0')}`,
-        jalaliText: `${jd} ${JALALI_MONTHS[jm - 1]} ${jy}`, time, enabled: true,
-        subject: document.getElementById('alarm-subject').value, snooze: Number(document.getElementById('alarm-snooze').value || 10),
-        vibration: document.getElementById('alarm-vibration').value, sound: document.getElementById('alarm-sound').value,
-        silent: document.getElementById('alarm-silent').checked,
-        label: document.getElementById('alarm-label').value.trim()
-      });
-      persistAccounts(); document.getElementById('alarm-label').value = ''; renderAlarms();
-    });
-
-    document.getElementById('test-alarm-btn').addEventListener('click', async () => {
-      const acc = currentAccount();
-      if ('Notification' in window && Notification.permission === 'default') { await Notification.requestPermission(); updateNotifStatus(); }
-      triggerAlarmFeedback(
-        `آلارم ${acc?.name || 'Plan'} 🔔`,
-        'تست ویبره و صدای انتخاب‌شده انجام شد.',
-        document.getElementById('alarm-vibration').value,
-        document.getElementById('alarm-sound').value,
-        document.getElementById('alarm-silent').checked
-      );
-    });
-
-    setInterval(() => {
-      localStorage.setItem(K.lastSeenTs, String(Date.now()));
-      const acc = currentAccount(); if (!acc || !acc.alarms.length) return;
-      const now = new Date(), j = getJalaliParts(now), hm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-      const stamp = `${acc.id}_${j.key}_${hm}`;
-      if (localStorage.getItem(K.lastAlarmFire) === stamp) return;
-      const hit = acc.alarms.find(a => a.enabled && a.jalaliKey === j.key && a.time === hm);
-      if (hit) {
-        localStorage.setItem(K.lastAlarmFire, stamp);
-        triggerAlarmFeedback(`سلام ${acc.name} ⏰`, `${hit.subject} — ${hit.label || 'وقت مطالعه است'} (${hit.jalaliText} • ${hm})`, hit.vibration, hit.sound, Boolean(hit.silent));
-      }
-    }, 15000);
-
-    document.getElementById('login-btn').addEventListener('click', () => {
-      const name = document.getElementById('user-name-input').value.trim(); if (!name) return;
-      const newAcc = createEmptyAccount(`acc_${Date.now()}`, name, document.getElementById('goal-hours-input').value);
-      state.accounts.unshift(newAcc); state.activeAccountId = newAcc.id; persistAccounts(); checkMissedAlarmsOnOpen(); renderAll();
-    });
-    document.getElementById('logout-btn').addEventListener('click', () => {
-      if (state.running) stopTimer(true);
-      state.activeAccountId = ''; localStorage.removeItem(K.activeAccountId); renderAll();
-    });
-    document.getElementById('export-btn').addEventListener('click', () => {
-      const json = buildBackupJson();
-      document.getElementById('backup-text').value = json;
-      const blob = new Blob([json], { type: 'application/json' });
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'Plan-accounts-backup.json'; a.click();
-      document.getElementById('backup-status').textContent = 'فایل بکاپ دانلود شد و متن آن هم در کادر پایین قرار گرفت.';
-    });
-
-    document.getElementById('force-update-btn').addEventListener('click', async () => {
-      try {
-        if ('caches' in window) {
-          const keys = await caches.keys();
-          await Promise.all(keys.map(k => caches.delete(k)));
-        }
-        if ('serviceWorker' in navigator) {
-          const regs = await navigator.serviceWorker.getRegistrations();
-          await Promise.all(regs.map(r => r.unregister()));
-        }
-      } catch (_) {}
-      window.location.href = `${window.location.pathname}?v=${Date.now()}`;
-    });
-
-    function updateNotifStatus() {
-      const el = document.getElementById('notif-status');
-      if (!('Notification' in window)) { el.textContent = 'پشتیبانی نمی‌شود'; return; }
-      el.textContent = Notification.permission === 'granted' ? 'فعال' : Notification.permission === 'denied' ? 'مسدود در مرورگر' : 'غیرفعال';
-    }
-    document.getElementById('notif-btn').addEventListener('click', async () => { if ('Notification' in window) { await Notification.requestPermission(); updateNotifStatus(); } });
-
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./main.js?v=6').catch(() => {});
-
-    const installBanner = document.getElementById('install-banner');
-    const settingsInstallBtn = document.getElementById('settings-install-btn');
-    const settingsInstallStatus = document.getElementById('settings-install-status');
-    const installModalBackdrop = document.getElementById('install-modal-backdrop');
-    const installStepsEl = document.getElementById('install-steps');
-    const modalDirectInstallBtn = document.getElementById('modal-direct-install-btn');
-
-    const INSTALL_GUIDES = {
-      android: [
-        '۱. روی آیکون سه‌نقطه (⋮) در گوشه بالای مرورگر کروم بزن.',
-        '۲. گزینه «Install app» یا «Add to Home screen» را انتخاب کن.',
-        '۳. روی «Install» بزن تا آیکون Plan روی صفحه اصلی قرار بگیرد.'
-      ],
-      ios: [
-        '۱. در سافاری روی دکمه اشتراک‌گذاری (Share / مربع با فلش بالا) بزن.',
-        '۲. صفحه را کمی پایین بکش و «Add to Home Screen» را انتخاب کن.',
-        '۳. در بالا سمت راست روی «Add» بزن.'
-      ],
-      desktop: [
-        '۱. در نوار آدرس کروم یا اج روی آیکون نصب (مانیتور/فلش پایین) کلیک کن.',
-        '۲. یا از منوی مرورگر مسیر Cast, save, and share ← Install page as app را بزن.',
-        '۳. پنجره نصب را تأیید کن.'
-      ]
-    };
-
-    function detectInstallOs() {
-      const ua = navigator.userAgent || '';
-      if (/iphone|ipad|ipod/i.test(ua)) return 'ios';
-      if (/android/i.test(ua)) return 'android';
-      return 'desktop';
-    }
-
-    function isStandaloneMode() {
-      return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-    }
-
-    function renderInstallGuide(os) {
-      document.querySelectorAll('[data-install-os]').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.installOs === os);
-      });
-      const steps = INSTALL_GUIDES[os] || INSTALL_GUIDES.android;
-      installStepsEl.innerHTML = steps.map(s => `<div class="install-step">${s}</div>`).join('');
-    }
-
-    function openInstallModal() {
-      const promptEvt = state.deferredPrompt || window.__planInstallPrompt;
-      renderInstallGuide(detectInstallOs());
-      if (modalDirectInstallBtn) {
-        modalDirectInstallBtn.disabled = isStandaloneMode() || !promptEvt;
-        modalDirectInstallBtn.textContent = isStandaloneMode()
-          ? 'برنامه نصب شده است'
-          : (promptEvt ? 'نصب مستقیم هم‌اکنون' : 'پنجره خودکار در این مرورگر فعال نیست');
-      }
-      installModalBackdrop.classList.add('open');
-    }
-
-    function closeInstallModal() {
-      installModalBackdrop.classList.remove('open');
-    }
-    window.closeInstallModal = closeInstallModal;
-
-    function syncInstallUi() {
-      const promptEvt = state.deferredPrompt || window.__planInstallPrompt;
-      if (!settingsInstallBtn || !settingsInstallStatus) return;
-      if (isStandaloneMode()) {
-        settingsInstallBtn.textContent = 'نصب شده';
-        settingsInstallBtn.disabled = true;
-        settingsInstallStatus.textContent = 'Plan هم‌اکنون به‌صورت اپ نصب است.';
-        if (installBanner) installBanner.style.display = 'none';
-        return;
-      }
-      settingsInstallBtn.disabled = false;
-      settingsInstallBtn.textContent = 'نصب اپ';
-      settingsInstallStatus.textContent = promptEvt
-        ? 'آماده نصب مستقیم؛ اگر باز نشد راهنما باز می‌شود.'
-        : 'اگر به پیام نرسیدی بزن تا راهنمای نصب همان دستگاه باز شود.';
-    }
-
-    async function handleSettingsInstallClick() {
-      const promptEvt = state.deferredPrompt || window.__planInstallPrompt;
-      if (isStandaloneMode()) {
-        syncInstallUi();
-        if (settingsInstallStatus) settingsInstallStatus.textContent = 'برنامه هم‌اکنون نصب شده است.';
-        return;
-      }
-      if (promptEvt) {
-        try {
-          promptEvt.prompt();
-          const result = await promptEvt.userChoice;
-          state.deferredPrompt = null;
-          window.__planInstallPrompt = null;
-          if (installBanner) installBanner.style.display = 'none';
-          syncInstallUi();
-          if (result && result.outcome === 'accepted') {
-            if (settingsInstallStatus) settingsInstallStatus.textContent = 'نصب شروع شد.';
-            return;
-          }
-        } catch (_) {
-          state.deferredPrompt = null;
-          window.__planInstallPrompt = null;
-        }
-      }
-      openInstallModal();
-    }
-
-    window.addEventListener('beforeinstallprompt', e => {
-      e.preventDefault();
-      state.deferredPrompt = e;
-      window.__planInstallPrompt = e;
-      if (installBanner && !isStandaloneMode()) installBanner.style.display = 'flex';
-      syncInstallUi();
-    });
-    window.addEventListener('appinstalled', () => {
-      state.deferredPrompt = null;
-      window.__planInstallPrompt = null;
-      if (installBanner) installBanner.style.display = 'none';
-      closeInstallModal();
-      syncInstallUi();
-    });
-    document.querySelectorAll('[data-install-os]').forEach(btn => {
-      btn.addEventListener('click', () => renderInstallGuide(btn.dataset.installOs));
-    });
-    document.getElementById('install-btn').addEventListener('click', handleSettingsInstallClick);
-    settingsInstallBtn.addEventListener('click', handleSettingsInstallClick);
-    modalDirectInstallBtn.addEventListener('click', handleSettingsInstallClick);
-    document.getElementById('close-install-modal').addEventListener('click', closeInstallModal);
-    installModalBackdrop.addEventListener('click', e => {
-      if (e.target === installModalBackdrop) closeInstallModal();
-    });
-    document.getElementById('close-install').addEventListener('click', () => {
-      installBanner.style.display = 'none';
-      syncInstallUi();
-    });
+    document.getElementById('add-task-btn').addEventListener('click',()=>{const a=currentAccount(),i=document.getElementById('task-input');if(!a||!i.value.trim())return;a.tasks.unshift({id:Date.now(),text:i.value.trim(),done:false});i.value='';persistAccounts();renderAll();});
+    document.getElementById('quick-note').addEventListener('input',e=>{const a=currentAccount();if(!a)return;a.note=e.target.value;persistAccounts();});
+    document.getElementById('add-course-btn').addEventListener('click',()=>{const a=currentAccount(),s=document.getElementById('subject-input');if(!a||!s.value.trim())return;a.courses.push({id:Date.now(),day:Number(document.getElementById('day-select').value),subject:s.value.trim(),priority:Number(document.getElementById('priority-select').value)});s.value='';persistAccounts();renderAll();});
+    document.getElementById('add-alarm-btn').addEventListener('click',()=>{const a=currentAccount();if(!a)return;const jy=Number(document.getElementById('jalali-year').value),jm=Number(document.getElementById('jalali-month').value),jd=Number(document.getElementById('jalali-day').value);a.alarms.unshift({id:Date.now(),jalaliKey:`${jy}-${String(jm).padStart(2,'0')}-${String(jd).padStart(2,'0')}`,time:document.getElementById('alarm-time').value,enabled:true,subject:document.getElementById('alarm-subject').value,silent:document.getElementById('alarm-silent').checked,label:document.getElementById('alarm-label').value.trim()});persistAccounts();renderAll();});
+    document.getElementById('test-alarm-btn').addEventListener('click',()=>{const silent=document.getElementById('alarm-silent').checked;if(navigator.vibrate)try{navigator.vibrate([300,150,300]);}catch(_){}if(!silent)try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.frequency.value=620;g.gain.value=0.1;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+0.6);}catch(_){}if('Notification' in window&&Notification.permission==='granted')new Notification('تست آلارم Plan',{silent});});
+    document.getElementById('add-account-btn').addEventListener('click',()=>{const n=document.getElementById('new-account-name').value.trim();if(!n)return;const acc=createEmptyAccount('acc_'+Date.now(),n,document.getElementById('new-account-goal').value);state.accounts.unshift(acc);state.activeAccountId=acc.id;persistAccounts();renderAll();});
+    document.getElementById('login-btn').addEventListener('click',()=>{const n=document.getElementById('user-name-input').value.trim();if(!n)return;const acc=createEmptyAccount('acc_'+Date.now(),n,document.getElementById('goal-hours-input').value);state.accounts.unshift(acc);state.activeAccountId=acc.id;persistAccounts();renderAll();});
+    document.getElementById('logout-btn').addEventListener('click',()=>{state.activeAccountId='';localStorage.removeItem(K.activeAccountId);renderAll();});
+    document.getElementById('notif-btn').addEventListener('click',async()=>{if('Notification' in window){await Notification.requestPermission();renderAll();}});
+    document.getElementById('force-update-btn').addEventListener('click',async()=>{try{if('caches' in window){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)));}if('serviceWorker' in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));}}catch(_){}location.href=`${location.pathname}?v=${Date.now()}`;});
 
     (() => {
-      const NB_KEY = 'Plan_notebook_v1';
-      const NB_LOCK_KEY = 'Plan_notebook_lock_v1';
-      const nbState = {
-        notes: [], activeId: null, unlocked: true, masterKey: null,
-        recorder: null, chunks: [], drawing: false, eraser: false,
-        tempImages: [], tempAudio: ''
-      };
-      const enc = new TextEncoder();
-      const dec = new TextDecoder();
-
-      function bufToB64(buf) { return btoa(String.fromCharCode(...new Uint8Array(buf))); }
-      function b64ToBuf(b64) {
-        const bin = atob(b64), out = new Uint8Array(bin.length);
-        for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
-        return out.buffer;
-      }
-
-      async function deriveKey(pin, saltB64) {
-        const salt = saltB64 ? new Uint8Array(b64ToBuf(saltB64)) : crypto.getRandomValues(new Uint8Array(16));
-        const baseKey = await crypto.subtle.importKey('raw', enc.encode(pin), 'PBKDF2', false, ['deriveKey']);
-        const key = await crypto.subtle.deriveKey(
-          { name: 'PBKDF2', salt, iterations: 120000, hash: 'SHA-256' },
-          baseKey, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']
-        );
-        return { key, saltB64: bufToB64(salt) };
-      }
-
-      async function encryptText(plain, key) {
-        const iv = crypto.getRandomValues(new Uint8Array(12));
-        const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, enc.encode(plain));
-        return { iv: bufToB64(iv), ct: bufToB64(ct) };
-      }
-
-      async function decryptText(payload, key) {
-        const pt = await crypto.subtle.decrypt(
-          { name: 'AES-GCM', iv: new Uint8Array(b64ToBuf(payload.iv)) }, key, b64ToBuf(payload.ct)
-        );
-        return dec.decode(pt);
-      }
-
-      function loadLockMeta() { try { return JSON.parse(localStorage.getItem(NB_LOCK_KEY) || 'null'); } catch (_) { return null; } }
-      function loadNotesRaw() { try { return JSON.parse(localStorage.getItem(NB_KEY) || '[]'); } catch (_) { return []; } }
-      function saveNotesRaw() { localStorage.setItem(NB_KEY, JSON.stringify(nbState.notes)); }
-      function setStatus(msg) { const el = document.getElementById('nb-status'); if (el) el.textContent = msg; }
-
-      const canvas = document.getElementById('nb-canvas');
-      const ctx = canvas.getContext('2d');
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
-
-      function clearCanvas() { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, canvas.width, canvas.height); }
-      clearCanvas();
-
-      function getCanvasPos(e) {
-        const rect = canvas.getBoundingClientRect();
-        const src = e.touches ? e.touches[0] : e;
-        return {
-          x: ((src.clientX - rect.left) / rect.width) * canvas.width,
-          y: ((src.clientY - rect.top) / rect.height) * canvas.height
-        };
-      }
-
-      canvas.addEventListener('pointerdown', e => {
-        e.preventDefault(); nbState.drawing = true;
-        const p = getCanvasPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y);
-      });
-      canvas.addEventListener('pointermove', e => {
-        if (!nbState.drawing) return;
-        e.preventDefault();
-        const p = getCanvasPos(e);
-        ctx.strokeStyle = nbState.eraser ? '#ffffff' : document.getElementById('nb-brush-color').value;
-        ctx.lineWidth = Number(document.getElementById('nb-brush-size').value || 4);
-        ctx.lineTo(p.x, p.y); ctx.stroke();
-      });
-      window.addEventListener('pointerup', () => { nbState.drawing = false; });
-
-      document.getElementById('nb-eraser-btn').addEventListener('click', e => {
-        nbState.eraser = !nbState.eraser; e.currentTarget.classList.toggle('active', nbState.eraser);
-      });
-      document.getElementById('nb-clear-canvas-btn').addEventListener('click', clearCanvas);
-
-      function renderMediaPreview() {
-        const box = document.getElementById('nb-media-preview');
-        const imgsHtml = nbState.tempImages.map((src, i) => `
-          <div class="item">
-            <img src="${src}" alt="تصویر یادداشت" style="max-height:90px;border-radius:10px;" />
-            <button class="btn-ghost btn-danger" type="button" onclick="nbRemoveImg(${i})">حذف عکس</button>
-          </div>
-        `).join('');
-        const audioHtml = nbState.tempAudio ? `
-          <div class="item">
-            <audio controls src="${nbState.tempAudio}" style="max-width:260px;"></audio>
-            <button class="btn-ghost btn-danger" type="button" onclick="nbRemoveAudio()">حذف صدا</button>
-          </div>
-        ` : '';
-        box.innerHTML = imgsHtml + audioHtml;
-      }
-      window.nbRemoveImg = i => { nbState.tempImages.splice(i, 1); renderMediaPreview(); };
-      window.nbRemoveAudio = () => { nbState.tempAudio = ''; renderMediaPreview(); };
-
-      document.getElementById('nb-img-input').addEventListener('change', e => {
-        const file = e.target.files?.[0]; if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => { nbState.tempImages.push(reader.result); renderMediaPreview(); };
-        reader.readAsDataURL(file); e.target.value = '';
-      });
-
-      document.getElementById('nb-rec-btn').addEventListener('click', async () => {
-        if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
-          setStatus('ضبط صدا در این مرورگر پشتیبانی نمی‌شود.'); return;
-        }
-        try {
-          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-          nbState.chunks = []; nbState.recorder = new MediaRecorder(stream);
-          nbState.recorder.ondataavailable = ev => { if (ev.data.size > 0) nbState.chunks.push(ev.data); };
-          nbState.recorder.onstop = () => {
-            const blob = new Blob(nbState.chunks, { type: 'audio/webm' });
-            const reader = new FileReader();
-            reader.onload = () => { nbState.tempAudio = reader.result; renderMediaPreview(); };
-            reader.readAsDataURL(blob);
-            stream.getTracks().forEach(t => t.stop());
-          };
-          nbState.recorder.start();
-          document.getElementById('nb-rec-btn').disabled = true;
-          document.getElementById('nb-stop-btn').disabled = false;
-          setStatus('در حال ضبط صدا...');
-        } catch (_) { setStatus('دسترسی میکروفون داده نشد.'); }
-      });
-
-      document.getElementById('nb-stop-btn').addEventListener('click', () => {
-        if (nbState.recorder && nbState.recorder.state !== 'inactive') nbState.recorder.stop();
-        document.getElementById('nb-rec-btn').disabled = false;
-        document.getElementById('nb-stop-btn').disabled = true;
-        setStatus('صدا به یادداشت اضافه شد.');
-      });
-
-      function renderList() {
-        const q = (document.getElementById('nb-search').value || '').trim().toLowerCase();
-        const listEl = document.getElementById('nb-list');
-        const filtered = nbState.notes.filter(n => !q || (n.title || '').toLowerCase().includes(q));
-        listEl.innerHTML = filtered.length ? filtered.map(n => `
-          <div class="item" style="cursor:pointer;${n.id === nbState.activeId ? 'border-color:var(--accent);' : ''}" onclick="nbOpenNote('${n.id}')">
-            <div><strong>${n.locked ? '🔐 ' : '📝 '}${n.title || 'بدون عنوان'}</strong><br><small>${n.dateFa || ''}</small></div>
-          </div>
-        `).join('') : '<small style="color:var(--muted)">یادداشتی پیدا نشد.</small>';
-      }
-
-      window.nbOpenNote = async id => {
-        const n = nbState.notes.find(x => x.id === id); if (!n) return;
-        nbState.activeId = n.id;
-        document.getElementById('nb-title').value = n.title || '';
-        document.getElementById('nb-item-lock').checked = Boolean(n.locked);
-        if (n.locked && n.cipher) {
-          if (!nbState.masterKey) { setStatus('این یادداشت قفل است؛ ابتدا رمز دفترچه را باز کن.'); return; }
-          try {
-            const plain = JSON.parse(await decryptText(n.cipher, nbState.masterKey));
-            document.getElementById('nb-body').value = plain.body || '';
-            nbState.tempImages = plain.images || []; nbState.tempAudio = plain.audio || '';
-            clearCanvas();
-            if (plain.drawing) { const img = new Image(); img.onload = () => ctx.drawImage(img, 0, 0); img.src = plain.drawing; }
-          } catch (_) { setStatus('رمز واردشده با این یادداشت همخوانی ندارد.'); return; }
-        } else {
-          document.getElementById('nb-body').value = n.body || '';
-          nbState.tempImages = [...(n.images || [])]; nbState.tempAudio = n.audio || '';
-          clearCanvas();
-          if (n.drawing) { const img = new Image(); img.onload = () => ctx.drawImage(img, 0, 0); img.src = n.drawing; }
-        }
-        renderMediaPreview(); renderList();
-      };
-
-      document.getElementById('nb-new-btn').addEventListener('click', () => {
-        nbState.activeId = null;
-        document.getElementById('nb-title').value = '';
-        document.getElementById('nb-body').value = '';
-        document.getElementById('nb-item-lock').checked = false;
-        nbState.tempImages = []; nbState.tempAudio = '';
-        clearCanvas(); renderMediaPreview(); renderList();
-      });
-
-      document.getElementById('nb-save-btn').addEventListener('click', async () => {
-        const title = document.getElementById('nb-title').value.trim() || 'یادداشت جدید';
-        const body = document.getElementById('nb-body').value;
-        const locked = document.getElementById('nb-item-lock').checked;
-        const drawing = canvas.toDataURL('image/png');
-        const dateFa = new Date().toLocaleDateString('fa-IR');
-        let noteObj = { id: nbState.activeId || String(Date.now()), title, dateFa, locked };
-
-        if (locked) {
-          if (!nbState.masterKey) {
-            const pin = prompt('برای قفل کردن این یادداشت، یک رمز عبور وارد کن:');
-            if (!pin) return;
-            const derived = await deriveKey(pin);
-            nbState.masterKey = derived.key;
-            localStorage.setItem(NB_LOCK_KEY, JSON.stringify({ saltB64: derived.saltB64 }));
-          }
-          const payload = JSON.stringify({ body, images: nbState.tempImages, audio: nbState.tempAudio, drawing });
-          noteObj.cipher = await encryptText(payload, nbState.masterKey);
-        } else {
-          noteObj.body = body; noteObj.images = [...nbState.tempImages];
-          noteObj.audio = nbState.tempAudio; noteObj.drawing = drawing;
-        }
-
-        const idx = nbState.notes.findIndex(x => x.id === noteObj.id);
-        if (idx >= 0) nbState.notes[idx] = noteObj;
-        else nbState.notes.unshift(noteObj);
-        nbState.activeId = noteObj.id; saveNotesRaw(); renderList(); setStatus('یادداشت ذخیره شد.');
-      });
-
-      document.getElementById('nb-delete-btn').addEventListener('click', () => {
-        if (!nbState.activeId) return;
-        nbState.notes = nbState.notes.filter(x => x.id !== nbState.activeId);
-        nbState.activeId = null; saveNotesRaw(); document.getElementById('nb-new-btn').click(); setStatus('یادداشت حذف شد.');
-      });
-
-      document.getElementById('nb-lock-toggle-btn').addEventListener('click', async () => {
-        const meta = loadLockMeta();
-        if (!meta) {
-          const pin = prompt('یک رمز عبور برای قفل دفترچه تعیین کن:');
-          if (!pin) return;
-          const derived = await deriveKey(pin);
-          localStorage.setItem(NB_LOCK_KEY, JSON.stringify({ saltB64: derived.saltB64 }));
-          nbState.masterKey = derived.key; setStatus('رمز دفترچه ثبت شد.'); return;
-        }
-        nbState.unlocked = false; nbState.masterKey = null;
-        document.getElementById('nb-workspace').classList.add('hidden');
-        document.getElementById('nb-unlock-box').classList.remove('hidden');
-      });
-
-      document.getElementById('nb-unlock-btn').addEventListener('click', async () => {
-        const pin = document.getElementById('nb-unlock-pin').value;
-        const meta = loadLockMeta(); if (!pin || !meta) return;
-        const derived = await deriveKey(pin, meta.saltB64);
-        const firstLocked = nbState.notes.find(n => n.locked && n.cipher);
-        if (firstLocked) {
-          try { await decryptText(firstLocked.cipher, derived.key); }
-          catch (_) { setStatus('رمز اشتباه است.'); return; }
-        }
-        nbState.masterKey = derived.key; nbState.unlocked = true;
-        document.getElementById('nb-unlock-pin').value = '';
-        document.getElementById('nb-unlock-box').classList.add('hidden');
-        document.getElementById('nb-workspace').classList.remove('hidden');
-        setStatus('دفترچه باز شد.');
-      });
-
-      document.getElementById('nb-search').addEventListener('input', renderList);
-      nbState.notes = loadNotesRaw();
+      const NB_KEY='Plan_notebook_v1',NB_LOCK='Plan_notebook_lock_v1';
+      let notes=JSON.parse(localStorage.getItem(NB_KEY)||'[]'),activeId=null,masterKey=null,rec=null,chunks=[],drawing=false,eraser=false,imgs=[],audio='';
+      const enc=new TextEncoder(),dec=new TextDecoder();
+      const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
+      const unb64=s=>{const bin=atob(s),o=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)o[i]=bin.charCodeAt(i);return o.buffer;};
+      async function derive(pin,saltB64){const salt=saltB64?new Uint8Array(unb64(saltB64)):crypto.getRandomValues(new Uint8Array(16));const bk=await crypto.subtle.importKey('raw',enc.encode(pin),'PBKDF2',false,['deriveKey']);const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:120000,hash:'SHA-256'},bk,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);return{key,saltB64:b64(salt)};}
+      async function encTxt(p,k){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,enc.encode(p));return{iv:b64(iv),ct:b64(ct)};}
+      async function decTxt(x,k){const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(unb64(x.iv))},k,unb64(x.ct));return dec.decode(pt);}
+      const canvas=document.getElementById('nb-canvas'),ctx=canvas.getContext('2d');
+      function clearC(){ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);}clearC();
+      function pos(e){const r=canvas.getBoundingClientRect(),s=e.touches?e.touches[0]:e;return{x:((s.clientX-r.left)/r.width)*canvas.width,y:((s.clientY-r.top)/r.height)*canvas.height};}
+      canvas.addEventListener('pointerdown',e=>{e.preventDefault();drawing=true;const p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y);});
+      canvas.addEventListener('pointermove',e=>{if(!drawing)return;e.preventDefault();const p=pos(e);ctx.strokeStyle=eraser?'#fff':document.getElementById('nb-brush-color').value;ctx.lineWidth=Number(document.getElementById('nb-brush-size').value||4);ctx.lineTo(p.x,p.y);ctx.stroke();});
+      window.addEventListener('pointerup',()=>drawing=false);
+      document.getElementById('nb-eraser-btn').addEventListener('click',e=>{eraser=!eraser;e.currentTarget.classList.toggle('active',eraser);});
+      document.getElementById('nb-clear-canvas-btn').addEventListener('click',clearC);
+      function renderMedia(){document.getElementById('nb-media-preview').innerHTML=imgs.map((src,i)=>`<div class="item"><img src="${src}" style="max-height:80px;border-radius:8px;"/><button class="btn-ghost btn-danger" onclick="nbDelImg(${i})">حذف</button></div>`).join('')+(audio?`<div class="item"><audio controls src="${audio}"></audio><button class="btn-ghost btn-danger" onclick="nbDelAudio()">حذف</button></div>`:'');}
+      window.nbDelImg=i=>{imgs.splice(i,1);renderMedia();};window.nbDelAudio=()=>{audio='';renderMedia();};
+      document.getElementById('nb-img-input').addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{imgs.push(r.result);renderMedia();};r.readAsDataURL(f);});
+      document.getElementById('nb-rec-btn').addEventListener('click',async()=>{try{const st=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];rec=new MediaRecorder(st);rec.ondataavailable=ev=>{if(ev.data.size)chunks.push(ev.data);};rec.onstop=()=>{const r=new FileReader();r.onload=()=>{audio=r.result;renderMedia();};r.readAsDataURL(new Blob(chunks,{type:'audio/webm'}));st.getTracks().forEach(t=>t.stop());};rec.start();document.getElementById('nb-rec-btn').disabled=true;document.getElementById('nb-stop-btn').disabled=false;}catch(_){}});
+      document.getElementById('nb-stop-btn').addEventListener('click',()=>{rec?.stop();document.getElementById('nb-rec-btn').disabled=false;document.getElementById('nb-stop-btn').disabled=true;});
+      function renderList(){const q=(document.getElementById('nb-search').value||'').toLowerCase();document.getElementById('nb-list').innerHTML=notes.filter(n=>!q||(n.title||'').toLowerCase().includes(q)).map(n=>`<div class="item" style="cursor:pointer;" onclick="nbOpen('${n.id}')"><strong>${n.locked?'🔐 ':'📝 '}${n.title}</strong></div>`).join('');}
+      window.nbOpen=async id=>{const n=notes.find(x=>x.id===id);if(!n)return;activeId=n.id;document.getElementById('nb-title').value=n.title;document.getElementById('nb-item-lock').checked=!!n.locked;if(n.locked&&n.cipher){if(!masterKey){document.getElementById('nb-status').textContent='ابتدا رمز دفترچه را باز کن.';return;}const p=JSON.parse(await decTxt(n.cipher,masterKey));document.getElementById('nb-body').value=p.body||'';imgs=p.images||[];audio=p.audio||'';clearC();if(p.drawing){const im=new Image();im.onload=()=>ctx.drawImage(im,0,0);im.src=p.drawing;}}else{document.getElementById('nb-body').value=n.body||'';imgs=[...(n.images||[])];audio=n.audio||'';clearC();if(n.drawing){const im=new Image();im.onload=()=>ctx.drawImage(im,0,0);im.src=n.drawing;}}renderMedia();};
+      document.getElementById('nb-new-btn').addEventListener('click',()=>{activeId=null;document.getElementById('nb-title').value='';document.getElementById('nb-body').value='';imgs=[];audio='';clearC();renderMedia();});
+      document.getElementById('nb-save-btn').addEventListener('click',async()=>{const title=document.getElementById('nb-title').value.trim()||'یادداشت',body=document.getElementById('nb-body').value,locked=document.getElementById('nb-item-lock').checked,drawingData=canvas.toDataURL('image/png');let obj={id:activeId||String(Date.now()),title,locked};if(locked){if(!masterKey){const pin=prompt('رمز عبور:');if(!pin)return;const d=await derive(pin);masterKey=d.key;localStorage.setItem(NB_LOCK,JSON.stringify({saltB64:d.saltB64}));}obj.cipher=await encTxt(JSON.stringify({body,images:imgs,audio,drawing:drawingData}),masterKey);}else{obj.body=body;obj.images=[...imgs];obj.audio=audio;obj.drawing=drawingData;}const idx=notes.findIndex(x=>x.id===obj.id);if(idx>=0)notes[idx]=obj;else notes.unshift(obj);activeId=obj.id;localStorage.setItem(NB_KEY,JSON.stringify(notes));renderList();document.getElementById('nb-status').textContent='ذخیره شد.';});
+      document.getElementById('nb-delete-btn').addEventListener('click',()=>{if(!activeId)return;notes=notes.filter(x=>x.id!==activeId);activeId=null;localStorage.setItem(NB_KEY,JSON.stringify(notes));renderList();});
+      document.getElementById('nb-lock-toggle-btn').addEventListener('click',async()=>{const m=JSON.parse(localStorage.getItem(NB_LOCK)||'null');if(!m){const pin=prompt('رمز دفترچه:');if(!pin)return;const d=await derive(pin);localStorage.setItem(NB_LOCK,JSON.stringify({saltB64:d.saltB64}));masterKey=d.key;return;}masterKey=null;document.getElementById('nb-workspace').classList.add('hidden');document.getElementById('nb-unlock-box').classList.remove('hidden');});
+      document.getElementById('nb-unlock-btn').addEventListener('click',async()=>{const pin=document.getElementById('nb-unlock-pin').value,m=JSON.parse(localStorage.getItem(NB_LOCK)||'null');if(!pin||!m)return;const d=await derive(pin,m.saltB64);const first=notes.find(n=>n.locked&&n.cipher);if(first){try{await decTxt(first.cipher,d.key);}catch(_){document.getElementById('nb-status').textContent='رمز اشتباه است.';return;}}masterKey=d.key;document.getElementById('nb-unlock-pin').value='';document.getElementById('nb-unlock-box').classList.add('hidden');document.getElementById('nb-workspace').classList.remove('hidden');});
+      document.getElementById('nb-search').addEventListener('input',renderList);
       renderList();
     })();
 
-    checkMissedAlarmsOnOpen();
+    if('serviceWorker' in navigator)navigator.serviceWorker.register('./main.js?v=7').catch(()=>{});
     renderAll();
-    syncInstallUi();
-    if (readSavedTimer()?.running) startTimerLoop();
   </script>
+
+  <footer style="text-align:center;color:var(--muted);font-size:12px;margin:20px 0 12px;">
+    طراحی و کدنویسی: سید علی حسینی
+  </footer>
 </body>
 </html>
