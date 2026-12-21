@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Plan | استودیو هوشمند مطالعه</title>
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/jpeg" href="./darkplan.jpg" />
-  <link rel="apple-touch-icon" href="./darkplan.jpg" />
+  <link rel="manifest" href="./manifest.json?v=6" />
+  <link rel="icon" type="image/jpeg" href="./darkplan.jpg?v=6" />
+  <link rel="apple-touch-icon" href="./darkplan.jpg?v=6" />
   <meta name="theme-color" content="#7dd3b0" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -212,7 +212,7 @@
     .backup-box { margin-top: 12px; padding: 14px; border-radius: 16px; background: var(--tile-bg); border: 1px solid var(--glass-border); }
     .backup-status { font-size: 12px; color: var(--accent); font-weight: 700; margin-top: 8px; min-height: 18px; }
 
-    .dock-wrap { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); width: calc(100% - 16px); max-width: 720px; z-index: 999; }
+    .dock-wrap { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); width: calc(100% - 16px); max-width: 760px; z-index: 999; }
     .glass-dock {
       position: relative; display: grid; grid-template-columns: repeat(7, 1fr); padding: 6px; border-radius: 999px;
       background: var(--dock-bg); backdrop-filter: blur(24px) saturate(160%); -webkit-backdrop-filter: blur(24px) saturate(160%);
@@ -225,7 +225,7 @@
     }
     .dock-item {
       position: relative; z-index: 2; background: transparent; color: var(--muted);
-      display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 2px; border-radius: 999px; font-size: 10px; font-weight: 700;
+      display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 2px; border-radius: 999px; font-size: 9.5px; font-weight: 700;
     }
     .dock-item svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 2; }
     .dock-item.active { color: #fff; transform: translateY(-2px); }
@@ -267,7 +267,7 @@
 
   <div class="container">
     <section id="auth-view" class="glass auth-screen hidden">
-      <div class="logo" style="margin:0 auto;width:62px;height:62px;"><img src="./darkplan.jpg" alt="لوگوی Plan" /></div>
+      <div class="logo" style="margin:0 auto;width:62px;height:62px;"><img src="./darkplan.jpg?v=6" alt="لوگوی Plan" /></div>
       <h2>استودیو Plan</h2>
       <p>اسمت را وارد کن تا حساب مطالعاتی تو ساخته شود و هر زمان بخواهی بتوانی حساب دیگری هم اضافه کنی.</p>
       <input id="user-name-input" type="text" placeholder="نام تو (مثلاً: سید علی حسینی)" maxlength="40" />
@@ -278,7 +278,7 @@
     <main id="app-view" class="hidden">
       <header class="glass">
         <div class="brand">
-          <div class="logo"><img src="./darkplan.jpg" alt="لوگوی Plan" /></div>
+          <div class="logo"><img src="./darkplan.jpg?v=6" alt="لوگوی Plan" /></div>
           <div>
             <h1 id="welcome-text">سلام!</h1>
             <p id="today-date"></p>
@@ -587,6 +587,13 @@
             <button id="settings-install-btn" type="button" class="btn">نصب اپ</button>
           </div>
           <div class="item" style="margin-top:8px;">
+            <div>
+              <strong>به‌روزرسانی و پاک‌سازی کش مرورگر</strong><br>
+              <small>اگر تغییرات جدید در کروم نمایش داده نمی‌شود، این دکمه را بزن (اطلاعاتت پاک نمی‌شود)</small>
+            </div>
+            <button id="force-update-btn" type="button" class="btn-ghost">آپدیت و رفرش</button>
+          </div>
+          <div class="item" style="margin-top:8px;">
             <div><strong>مجوز نوتیفیکیشن مرورگر</strong><br><small id="notif-status">بررسی نشده</small></div>
             <button id="notif-btn" class="btn-ghost">فعال‌سازی</button>
           </div>
@@ -685,8 +692,8 @@
       iconStyle: 'Plan_icon_style'
     };
     const ICON_PATHS = {
-      dark: { src: './darkplan.jpg', label: 'تیره (darkplan.jpg)' },
-      light: { src: './lightplan.jpg', label: 'روشن (lightplan.jpg)' }
+      dark: { src: './darkplan.jpg?v=6', label: 'تیره (darkplan.jpg)' },
+      light: { src: './lightplan.jpg?v=6', label: 'روشن (lightplan.jpg)' }
     };
     const DAYS = { 6: 'شنبه', 0: 'یکشنبه', 1: 'دوشنبه', 2: 'سه‌شنبه', 3: 'چهارشنبه', 4: 'پنجشنبه', 5: 'جمعه' };
     const RANGE_LABELS = { '1d': '۱ روز اخیر', '1m': '۱ ماه اخیر', '3m': '۳ ماه اخیر', '1y': '۱ سال اخیر' };
@@ -828,11 +835,20 @@
     applyIconStyle(state.iconStyle);
 
     function switchTab(id, idx) {
-      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-      document.getElementById(id).classList.add('active');
-      document.querySelectorAll('.dock-item').forEach(b => b.classList.remove('active'));
-      document.querySelector(`.dock-item[data-index="${idx}"]`).classList.add('active');
-      document.getElementById('dock-indicator').style.transform = `translateX(-${idx * 100}%)`;
+      const views = [...document.querySelectorAll('.view')];
+      const items = [...document.querySelectorAll('.dock-item')];
+      views.forEach(v => v.classList.remove('active'));
+      const targetView = document.getElementById(id);
+      if (targetView) targetView.classList.add('active');
+
+      const btn = items.find(b => b.dataset.target === id) || items[idx];
+      const finalIdx = btn ? Number(btn.dataset.index) : 0;
+
+      items.forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const indicator = document.getElementById('dock-indicator');
+      if (indicator) indicator.style.transform = `translateX(-${finalIdx * 100}%)`;
+
       if (id === 'view-settings') { refreshBackupBox(); syncInstallUi(); applyIconStyle(state.iconStyle); }
     }
     window.switchTab = switchTab;
@@ -1291,6 +1307,20 @@
       document.getElementById('backup-status').textContent = 'فایل بکاپ دانلود شد و متن آن هم در کادر پایین قرار گرفت.';
     });
 
+    document.getElementById('force-update-btn').addEventListener('click', async () => {
+      try {
+        if ('caches' in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map(k => caches.delete(k)));
+        }
+        if ('serviceWorker' in navigator) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(regs.map(r => r.unregister()));
+        }
+      } catch (_) {}
+      window.location.href = `${window.location.pathname}?v=${Date.now()}`;
+    });
+
     function updateNotifStatus() {
       const el = document.getElementById('notif-status');
       if (!('Notification' in window)) { el.textContent = 'پشتیبانی نمی‌شود'; return; }
@@ -1298,7 +1328,7 @@
     }
     document.getElementById('notif-btn').addEventListener('click', async () => { if ('Notification' in window) { await Notification.requestPermission(); updateNotifStatus(); } });
 
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./main.js').catch(() => {});
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./main.js?v=6').catch(() => {});
 
     const installBanner = document.getElementById('install-banner');
     const settingsInstallBtn = document.getElementById('settings-install-btn');
