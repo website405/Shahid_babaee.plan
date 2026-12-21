@@ -283,6 +283,7 @@
               <input id="nb-unlock-pin" type="password" placeholder="رمز عبور" style="max-width:220px;" />
               <button id="nb-unlock-btn" class="btn" type="button">باز کردن</button>
             </div>
+            <div id="nb-lock-status" class="backup-status"></div>
           </div>
 
           <div id="nb-workspace">
@@ -526,10 +527,18 @@
         return dec.decode(pt);
       }
 
-      function loadLockMeta() { try { return JSON.parse(localStorage.getItem(NB_LOCK_KEY) || 'null'); } catch (_) { return null; } }
+      function loadLockMeta() {
+        try { return JSON.parse(localStorage.getItem(NB_LOCK_KEY) || 'null'); }
+        catch (err) { setLockStatus(`خطا: اطلاعات قفل در localStorage خراب است (${err?.message || 'JSONError'}).`); return null; }
+      }
       function loadNotesRaw() { try { return JSON.parse(localStorage.getItem(NB_KEY) || '[]'); } catch (_) { return []; } }
       function saveNotesRaw() { localStorage.setItem(NB_KEY, JSON.stringify(nbState.notes)); }
       function setStatus(msg) { const el = document.getElementById('nb-status'); if (el) el.textContent = msg; }
+      function setLockStatus(msg) {
+        const lockEl = document.getElementById('nb-lock-status');
+        if (lockEl) lockEl.textContent = msg;
+        setStatus(msg);
+      }
 
       function setEditorMode(open) {
         document.getElementById('nb-grid-view').classList.toggle('hidden', open);
@@ -576,7 +585,7 @@
       });
 
       document.getElementById('nb-rec-btn').addEventListener('click', async () => {
-        if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') { setStatus('ضبط صدا پشتیبانی نمی‌شود.'); return; }
+        if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') { setStatus('خطا: ضبط صدا در این مرورگر پشتیبانی نمی‌شود.'); return; }
         try {
           const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
           nbState.chunks = []; nbState.recorder = new MediaRecorder(stream);
@@ -590,7 +599,7 @@
           nbState.recorder.start();
           document.getElementById('nb-rec-btn').disabled = true;
           document.getElementById('nb-stop-btn').disabled = false;
-        } catch (_) { setStatus('دسترسی میکروفون داده نشد.'); }
+        } catch (err) { setStatus(`خطا در دسترسی میکروفون: ${err?.name || 'PermissionDenied'}`); }
       });
       document.getElementById('nb-stop-btn').addEventListener('click', () => {
         if (nbState.recorder && nbState.recorder.state !== 'inactive') nbState.recorder.stop();
@@ -666,6 +675,7 @@
           if (!nbState.masterKey) {
             document.getElementById('nb-workspace').classList.add('hidden');
             document.getElementById('nb-unlock-box').classList.remove('hidden');
+            setLockStatus('این یادداشت قفل است؛ رمز عبور دفترچه را وارد کن.');
             return;
           }
           try {
@@ -674,7 +684,7 @@
             nbState.tempImages = plain.images || []; nbState.tempAudio = plain.audio || '';
             clearCanvas();
             if (plain.drawing) { const img = new Image(); img.onload = () => ctx.drawImage(img, 0, 0); img.src = plain.drawing; }
-          } catch (_) { setStatus('رمز اشتباه است.'); return; }
+          } catch (err) { setStatus(`خطا در باز کردن یادداشت رمزدار: ${err?.name || 'DecryptError'}`); return; }
         } else {
           document.getElementById('nb-body').value = n.body || '';
           nbState.tempImages = [...(n.images || [])]; nbState.tempAudio = n.audio || '';
@@ -713,14 +723,28 @@
         };
 
         if (locked) {
+          if (!window.isSecureContext || !crypto?.subtle) {
+            setStatus('خطا: رمزنگاری AES-GCM فقط در HTTPS یا localhost فعال است.');
+            return;
+          }
           if (!nbState.masterKey) {
             const pin = prompt('برای قفل کردن این یادداشت، یک رمز عبور وارد کن:');
-            if (!pin) return;
-            const d = await deriveKey(pin);
-            nbState.masterKey = d.key;
-            localStorage.setItem(NB_LOCK_KEY, JSON.stringify({ saltB64: d.saltB64 }));
+            if (!pin) { setStatus('خطا: رمز عبور وارد نشد؛ یادداشت قفل ذخیره نشد.'); return; }
+            try {
+              const d = await deriveKey(pin);
+              nbState.masterKey = d.key;
+              localStorage.setItem(NB_LOCK_KEY, JSON.stringify({ saltB64: d.saltB64 }));
+            } catch (err) {
+              setStatus(`خطا در ساخت کلید رمز (PBKDF2): ${err?.message || 'نامشخص'}`);
+              return;
+            }
           }
-          noteObj.cipher = await encryptText(JSON.stringify({ body, images: nbState.tempImages, audio: nbState.tempAudio, drawing }), nbState.masterKey);
+          try {
+            noteObj.cipher = await encryptText(JSON.stringify({ body, images: nbState.tempImages, audio: nbState.tempAudio, drawing }), nbState.masterKey);
+          } catch (err) {
+            setStatus(`خطا در رمزنگاری یادداشت (AES-GCM): ${err?.message || 'نامشخص'}`);
+            return;
+          }
         } else {
           noteObj.body = body; noteObj.images = [...nbState.tempImages]; noteObj.audio = nbState.tempAudio; noteObj.drawing = drawing;
         }
@@ -743,33 +767,76 @@
       });
 
       document.getElementById('nb-lock-toggle-btn').addEventListener('click', async () => {
+        if (!window.isSecureContext || !crypto?.subtle) {
+          setStatus('خطا: Web Crypto در این محیط غیرفعال است؛ صفحه باید HTTPS یا localhost باشد.');
+          return;
+        }
         const meta = loadLockMeta();
         if (!meta) {
           const pin = prompt('یک رمز عبور برای قفل دفترچه تعیین کن:');
-          if (!pin) return;
-          const d = await deriveKey(pin);
-          localStorage.setItem(NB_LOCK_KEY, JSON.stringify({ saltB64: d.saltB64 }));
-          nbState.masterKey = d.key; return;
+          if (!pin) { setStatus('خطا: رمز عبور وارد نشد.'); return; }
+          try {
+            const d = await deriveKey(pin);
+            localStorage.setItem(NB_LOCK_KEY, JSON.stringify({ saltB64: d.saltB64 }));
+            nbState.masterKey = d.key;
+            setStatus('رمز دفترچه ثبت شد.');
+          } catch (err) {
+            setStatus(`خطا در ثبت رمز (PBKDF2): ${err?.message || 'نامشخص'}`);
+          }
+          return;
         }
         nbState.masterKey = null;
+        setLockStatus('');
         document.getElementById('nb-workspace').classList.add('hidden');
         document.getElementById('nb-unlock-box').classList.remove('hidden');
       });
 
       document.getElementById('nb-unlock-btn').addEventListener('click', async () => {
         const pin = document.getElementById('nb-unlock-pin').value;
-        const meta = loadLockMeta(); if (!pin || !meta) return;
-        const d = await deriveKey(pin, meta.saltB64);
+        const meta = loadLockMeta();
+
+        if (!pin) {
+          setLockStatus('خطا: رمز عبور خالی است؛ رمزی که موقع قفل کردن زدی را وارد کن.');
+          return;
+        }
+        if (!window.isSecureContext || !crypto?.subtle) {
+          setLockStatus('خطا: Web Crypto (AES-GCM) در این محیط فعال نیست؛ صفحه باید روی HTTPS یا localhost باز باشد.');
+          return;
+        }
+        if (!meta || !meta.saltB64) {
+          setLockStatus('خطا: اطلاعات قفل (salt) در localStorage پیدا نشد؛ احتمالاً کش/دیتای سایت پاک شده است.');
+          return;
+        }
+
+        let derived;
+        try {
+          derived = await deriveKey(pin, meta.saltB64);
+        } catch (err) {
+          setLockStatus(`خطا در ساخت کلید رمزگشایی (PBKDF2): ${err?.message || 'نامشخص'}`);
+          return;
+        }
+
         const firstLocked = nbState.notes.find(n => n.locked && n.cipher);
         if (firstLocked) {
-          try { await decryptText(firstLocked.cipher, d.key); }
-          catch (_) { setStatus('رمز اشتباه است.'); return; }
+          if (!firstLocked.cipher.iv || !firstLocked.cipher.ct) {
+            setLockStatus(`خطا: ساختار داده رمزنگاری‌شده در یادداشت «${firstLocked.title || firstLocked.id}» ناقص است (iv یا ct وجود ندارد).`);
+            return;
+          }
+          try {
+            await decryptText(firstLocked.cipher, derived.key);
+          } catch (err) {
+            setLockStatus(`خطا: رمز اشتباه است یا داده رمزنگاری‌شده تغییر کرده (${err?.name || 'DecryptError'}).`);
+            return;
+          }
         }
-        nbState.masterKey = d.key;
+
+        nbState.masterKey = derived.key;
         document.getElementById('nb-unlock-pin').value = '';
+        setLockStatus('');
         document.getElementById('nb-unlock-box').classList.add('hidden');
         document.getElementById('nb-workspace').classList.remove('hidden');
         renderGrid();
+        if (nbState.activeId) nbOpenNote(nbState.activeId);
       });
 
       document.getElementById('nb-filter-all').addEventListener('click', e => {
