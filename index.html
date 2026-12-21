@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Plan | استودیو هوشمند مطالعه</title>
-  <link rel="manifest" href="./manifest.json?v=6" />
-  <link rel="icon" type="image/jpeg" href="./darkplan.jpg?v=6" />
-  <link rel="apple-touch-icon" href="./darkplan.jpg?v=6" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/jpeg" href="./darkplan.jpg" />
+  <link rel="apple-touch-icon" href="./darkplan.jpg" />
   <meta name="theme-color" content="#7dd3b0" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -78,8 +78,6 @@
     .jalali-box { padding: 12px 14px; border-radius: 16px; background: var(--tile-bg); border: 1px solid var(--glass-border); margin-bottom: 10px; }
     .jalali-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
     .day-picker { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
-    .day-chip { padding: 7px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--tile-bg); color: var(--muted); border: 1px solid var(--glass-border); }
-    .day-chip.active { background: var(--accent-soft); color: var(--text); border-color: var(--accent); }
     .list { display: flex; flex-direction: column; gap: 8px; }
     .item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 15px; background: var(--tile-bg); border: 1px solid var(--glass-border); flex-wrap: wrap; }
     .item.done strong { text-decoration: line-through; opacity: 0.55; }
@@ -111,7 +109,7 @@
   <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
   <div class="container">
     <section id="auth-view" class="glass auth-screen hidden">
-      <div class="logo" style="margin:0 auto;width:62px;height:62px;"><img src="./darkplan.jpg?v=6" alt="لوگوی Plan" /></div>
+      <div class="logo" style="margin:0 auto;width:62px;height:62px;"><img src="./darkplan.jpg" alt="لوگوی Plan" /></div>
       <h2 style="margin:14px 0 8px;">استودیو Plan</h2>
       <input id="user-name-input" type="text" placeholder="نام تو (مثلاً: سید علی حسینی)" maxlength="40" />
       <input id="goal-hours-input" type="number" min="1" max="8" value="4" style="margin-top:8px;" />
@@ -121,7 +119,7 @@
     <main id="app-view" class="hidden">
       <header class="glass">
         <div class="brand">
-          <div class="logo"><img src="./darkplan.jpg?v=6" alt="لوگوی Plan" /></div>
+          <div class="logo"><img src="./darkplan.jpg" alt="لوگوی Plan" /></div>
           <div><h1 id="welcome-text">سلام!</h1><p id="today-date"></p></div>
         </div>
         <div class="header-pills">
@@ -345,10 +343,8 @@
     const CORE_SUBJECTS = ['ریاضی','علوم','فارسی','نگارش و ادبیات','مطالعات اجتماعی','عربی','زبان انگلیسی','تفکر و سواد رسانه‌ای','کار و فناوری'];
     const JALALI_MONTHS = ['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
     const K = { accounts:'Plan_v8_accounts', activeAccountId:'Plan_v8_active_account', timerRun:'Plan_v9_timer_run', lastSeenTs:'Plan_v4_last_seen_ts', theme:'Plan_pastel_theme', lastAlarmFire:'Plan_v4_last_alarm_fire', iconStyle:'Plan_icon_style' };
-    const ICON_PATHS = { dark:{src:'./darkplan.jpg?v=6',label:'تیره (darkplan.jpg)'}, light:{src:'./lightplan.jpg?v=6',label:'روشن (lightplan.jpg)'} };
+    const ICON_PATHS = { dark:{src:'./darkplan.jpg',label:'تیره (darkplan.jpg)'}, light:{src:'./lightplan.jpg',label:'روشن (lightplan.jpg)'} };
     const DAYS = { 6:'شنبه',0:'یکشنبه',1:'دوشنبه',2:'سه‌شنبه',3:'چهارشنبه',4:'پنجشنبه',5:'جمعه' };
-    const RANGE_LABELS = { '1d':'۱ روز اخیر','1m':'۱ ماه اخیر','3m':'۳ ماه اخیر','1y':'۱ سال اخیر' };
-    const RANGE_DAYS = { '1d':1,'1m':30,'3m':90,'1y':365 };
     const QUOTES = ['یک ساعت تمرکز واقعی از سه ساعت ورق زدن بی‌هدف باارزش‌تر است.','استمرار کوچک هر روز، نتیجه بزرگی که در شب امتحان می‌خواهی می‌سازد.'];
     const todayKey = () => new Date().toISOString().slice(0,10);
 
@@ -370,7 +366,6 @@
 
     function switchTab(id,idx){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id)?.classList.add('active');const items=[...document.querySelectorAll('.dock-item')];const btn=items.find(b=>b.dataset.target===id)||items[idx];const i=btn?Number(btn.dataset.index):0;items.forEach(b=>b.classList.remove('active'));btn?.classList.add('active');document.getElementById('dock-indicator').style.transform=`translateX(-${i*100}%)`;if(id==='view-settings')refreshBackupBox();}
     window.switchTab=switchTab;document.querySelectorAll('.dock-item').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.target,Number(b.dataset.index))));
-    function recHours(p){return p===3?4:p===2?2:1;}
     function fmtSecSmart(s){s=Math.max(0,Math.floor(s));if(s<60)return`${s} ثانیه`;const m=Math.floor(s/60);return s<3600?`${m} دقیقه`:`${Math.floor(s/3600)} ساعت و ${m%60} دقیقه`;}
     function nextQuote(){state.quoteIdx=(state.quoteIdx+1)%QUOTES.length;document.getElementById('quote-text').textContent=QUOTES[state.quoteIdx];}
     function readSavedTimer(){try{return JSON.parse(localStorage.getItem(K.timerRun)||'null');}catch(_){return null;}}
@@ -428,7 +423,7 @@
     document.getElementById('login-btn').addEventListener('click',()=>{const n=document.getElementById('user-name-input').value.trim();if(!n)return;const acc=createEmptyAccount('acc_'+Date.now(),n,document.getElementById('goal-hours-input').value);state.accounts.unshift(acc);state.activeAccountId=acc.id;persistAccounts();renderAll();});
     document.getElementById('logout-btn').addEventListener('click',()=>{state.activeAccountId='';localStorage.removeItem(K.activeAccountId);renderAll();});
     document.getElementById('notif-btn').addEventListener('click',async()=>{if('Notification' in window){await Notification.requestPermission();renderAll();}});
-    document.getElementById('force-update-btn').addEventListener('click',async()=>{try{if('caches' in window){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)));}if('serviceWorker' in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));}}catch(_){}location.href=`${location.pathname}?v=${Date.now()}`;});
+    document.getElementById('force-update-btn').addEventListener('click',async()=>{try{if('caches' in window){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)));}if('serviceWorker' in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));}}catch(_){}location.href=location.pathname;});
 
     (() => {
       const NB_KEY='Plan_notebook_v1',NB_LOCK='Plan_notebook_lock_v1';
@@ -463,7 +458,7 @@
       renderList();
     })();
 
-    if('serviceWorker' in navigator)navigator.serviceWorker.register('./main.js?v=7').catch(()=>{});
+    if('serviceWorker' in navigator)navigator.serviceWorker.register('./main.js').catch(()=>{});
     renderAll();
   </script>
 
