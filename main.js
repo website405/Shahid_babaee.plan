@@ -1,12 +1,9 @@
-const CACHE_NAME = 'plan-studio-v6';
+const CACHE_NAME = 'plan-studio-v7';
 const ASSETS = [
   './',
   './index.html',
-  './manifest.json',
   './manifest.json?v=6',
-  './darkplan.jpg',
   './darkplan.jpg?v=6',
-  './lightplan.jpg',
   './lightplan.jpg?v=6'
 ];
 
@@ -27,6 +24,22 @@ self.addEventListener('activate', event => {
 
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
+
+  if (event.request.mode === 'navigate') {
+    event.respondWith(
+      fetch(event.request, { cache: 'no-store' })
+        .then(res => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then(c => c.put('./index.html', copy)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() => caches.match('./index.html'))
+    );
+    return;
+  }
+
   event.respondWith(
     fetch(event.request)
       .then(response => {
@@ -36,6 +49,6 @@ self.addEventListener('fetch', event => {
         }
         return response;
       })
-      .catch(() => caches.match(event.request).then(r => r || caches.match('./index.html')))
+      .catch(() => caches.match(event.request))
   );
 });
