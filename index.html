@@ -212,22 +212,22 @@
     .backup-box { margin-top: 12px; padding: 14px; border-radius: 16px; background: var(--tile-bg); border: 1px solid var(--glass-border); }
     .backup-status { font-size: 12px; color: var(--accent); font-weight: 700; margin-top: 8px; min-height: 18px; }
 
-    .dock-wrap { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); width: calc(100% - 20px); max-width: 660px; z-index: 999; }
+    .dock-wrap { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); width: calc(100% - 16px); max-width: 720px; z-index: 999; }
     .glass-dock {
-      position: relative; display: grid; grid-template-columns: repeat(6, 1fr); padding: 6px; border-radius: 999px;
+      position: relative; display: grid; grid-template-columns: repeat(7, 1fr); padding: 6px; border-radius: 999px;
       background: var(--dock-bg); backdrop-filter: blur(24px) saturate(160%); -webkit-backdrop-filter: blur(24px) saturate(160%);
       border: 1px solid var(--glass-border); box-shadow: var(--card-shadow), inset 0 1px 0 rgba(255,255,255,0.35);
     }
     .dock-indicator {
-      position: absolute; top: 6px; bottom: 6px; right: 6px; width: calc((100% - 12px) / 6); border-radius: 999px;
+      position: absolute; top: 6px; bottom: 6px; right: 6px; width: calc((100% - 12px) / 7); border-radius: 999px;
       background: linear-gradient(135deg, var(--accent), var(--pastel-lav)); box-shadow: 0 8px 22px var(--accent-glow);
       transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1); pointer-events: none;
     }
     .dock-item {
       position: relative; z-index: 2; background: transparent; color: var(--muted);
-      display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 2px; border-radius: 999px; font-size: 10.5px; font-weight: 700;
+      display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 2px; border-radius: 999px; font-size: 10px; font-weight: 700;
     }
-    .dock-item svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; }
+    .dock-item svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 2; }
     .dock-item.active { color: #fff; transform: translateY(-2px); }
 
     .auth-screen { max-width: 430px; margin: 72px auto; padding: 30px; text-align: center; }
@@ -432,6 +432,12 @@
             </select>
             <input id="alarm-label" type="text" placeholder="عنوان دلخواه (مثلاً: آزمون ریاضی)" />
           </div>
+          <div style="margin-bottom:12px;">
+            <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;">
+              <input id="alarm-silent" type="checkbox" style="width:auto;" />
+              <span>اعلان بی‌صدا (فقط ویبره و نمایش نوت)</span>
+            </label>
+          </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button id="add-alarm-btn" class="btn">ساخت آلارم</button>
             <button id="test-alarm-btn" class="btn-ghost">تست ویبره و صدا</button>
@@ -444,6 +450,83 @@
         <div class="glass card">
           <div class="card-head"><h3>آلارم‌های از دست‌رفته</h3><button id="clear-missed-list-btn" class="btn-ghost btn-danger">پاک کردن</button></div>
           <div id="missed-alarms-list" class="list"></div>
+        </div>
+      </section>
+
+      <section id="view-notebook" class="view">
+        <div class="glass card">
+          <div class="card-head">
+            <h3>📓 دفترچه یادداشت حرفه‌ای</h3>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button id="nb-lock-toggle-btn" class="btn-ghost" type="button">🔒 قفل دفترچه</button>
+              <button id="nb-new-btn" class="btn" type="button">+ یادداشت جدید</button>
+            </div>
+          </div>
+
+          <div id="nb-unlock-box" class="jalali-box hidden">
+            <strong>این دفترچه قفل است</strong>
+            <p style="font-size:12px;color:var(--muted);margin:6px 0 10px;">رمز عبور را وارد کن تا یادداشت‌ها باز شوند.</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <input id="nb-unlock-pin" type="password" placeholder="رمز عبور" style="max-width:220px;" />
+              <button id="nb-unlock-btn" class="btn" type="button">باز کردن</button>
+            </div>
+          </div>
+
+          <div id="nb-workspace">
+            <div class="grid-2" style="gap:14px;">
+              <div class="jalali-box" style="margin:0;">
+                <div class="jalali-head">
+                  <span>یادداشت‌های ذخیره شده</span>
+                  <input id="nb-search" type="text" placeholder="جستجو..." style="max-width:160px;padding:7px 10px;" />
+                </div>
+                <div id="nb-list" class="list" style="max-height:420px;overflow:auto;"></div>
+              </div>
+
+              <div class="jalali-box" style="margin:0;">
+                <div class="jalali-head">
+                  <input id="nb-title" type="text" placeholder="عنوان یادداشت..." style="flex:1;" />
+                  <label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;white-space:nowrap;">
+                    <input id="nb-item-lock" type="checkbox" style="width:auto;" />
+                    <span>قفل این یادداشت</span>
+                  </label>
+                </div>
+
+                <textarea id="nb-body" placeholder="اینجا بنویس..." style="min-height:130px;margin-bottom:10px;"></textarea>
+
+                <div class="grid-2" style="gap:8px;margin-bottom:10px;">
+                  <label class="btn-ghost" style="text-align:center;cursor:pointer;">
+                    🖼️ افزودن تصویر
+                    <input id="nb-img-input" type="file" accept="image/*" capture="environment" class="hidden" />
+                  </label>
+                  <div style="display:flex;gap:6px;">
+                    <button id="nb-rec-btn" class="btn-ghost" type="button" style="flex:1;">🎙️ ضبط صدا</button>
+                    <button id="nb-stop-btn" class="btn-ghost btn-danger" type="button" disabled>توقف</button>
+                  </div>
+                </div>
+
+                <div id="nb-media-preview" class="list" style="margin-bottom:10px;"></div>
+
+                <div class="jalali-box" style="margin-bottom:10px;">
+                  <div class="jalali-head">
+                    <span>🎨 بوم نقاشی</span>
+                    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                      <input id="nb-brush-color" type="color" value="#5ec4a0" style="width:42px;height:34px;padding:2px;" />
+                      <input id="nb-brush-size" type="range" min="2" max="18" value="4" style="width:80px;padding:0;" />
+                      <button id="nb-eraser-btn" class="btn-ghost" type="button">پاک‌کن</button>
+                      <button id="nb-clear-canvas-btn" class="btn-ghost btn-danger" type="button">پاک کردن</button>
+                    </div>
+                  </div>
+                  <canvas id="nb-canvas" width="460" height="210" style="width:100%;height:210px;border-radius:12px;background:#ffffff;touch-action:none;border:1px solid var(--glass-border);"></canvas>
+                </div>
+
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button id="nb-save-btn" class="btn" type="button">ذخیره یادداشت</button>
+                  <button id="nb-delete-btn" class="btn-ghost btn-danger" type="button">حذف</button>
+                </div>
+                <div id="nb-status" class="backup-status"></div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -571,11 +654,15 @@
         <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
         <span>آلارم</span>
       </button>
-      <button class="dock-item" data-target="view-stats" data-index="4">
+      <button class="dock-item" data-target="view-notebook" data-index="4">
+        <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>دفترچه</span>
+      </button>
+      <button class="dock-item" data-target="view-stats" data-index="5">
         <svg viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V8M17 16v-3"/></svg>
         <span>آمار</span>
       </button>
-      <button class="dock-item" data-target="view-settings" data-index="5">
+      <button class="dock-item" data-target="view-settings" data-index="6">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.2.6.75 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         <span>تنظیمات</span>
       </button>
@@ -688,8 +775,7 @@
       theme: localStorage.getItem(K.theme) || 'light',
       iconStyle: localStorage.getItem(K.iconStyle) || 'dark',
       statsRange: '1d', filterDay: 'all', quoteIdx: 0, mode: 'stopwatch',
-      running: false, seconds: 0, runElapsed: 0, interval: null, deferredPrompt: null,
-      manifestBlobUrl: ''
+      running: false, seconds: 0, runElapsed: 0, interval: null, deferredPrompt: null
     };
     window.__planInstallPrompt = window.__planInstallPrompt || null;
 
@@ -713,33 +799,6 @@
 
       const appleIcon = document.querySelector('link[rel="apple-touch-icon"]');
       if (appleIcon) appleIcon.href = src;
-
-      const baseUrl = new URL('./', window.location.href).href;
-      const iconFullUrl = new URL(src, window.location.href).href;
-      const dynamicManifest = {
-        name: 'Plan | استودیو هوشمند مطالعه',
-        short_name: 'Plan',
-        start_url: baseUrl,
-        scope: baseUrl,
-        display: 'standalone',
-        background_color: key === 'dark' ? '#161822' : '#f6f8ff',
-        theme_color: key === 'dark' ? '#161822' : '#7dd3b0',
-        icons: [
-          { src: iconFullUrl, sizes: '512x512', type: 'image/jpeg' },
-          { src: iconFullUrl, sizes: '192x192', type: 'image/jpeg' }
-        ]
-      };
-
-      let manifestLink = document.querySelector('link[rel="manifest"]');
-      if (!manifestLink) {
-        manifestLink = document.createElement('link');
-        manifestLink.rel = 'manifest';
-        document.head.appendChild(manifestLink);
-      }
-      if (state.manifestBlobUrl) URL.revokeObjectURL(state.manifestBlobUrl);
-      const blob = new Blob([JSON.stringify(dynamicManifest)], { type: 'application/json' });
-      state.manifestBlobUrl = URL.createObjectURL(blob);
-      manifestLink.href = state.manifestBlobUrl;
 
       document.querySelectorAll('[data-icon-style]').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.iconStyle === key);
@@ -826,7 +885,7 @@
         state.runElapsed = elapsed;
         state.seconds = elapsed;
         document.getElementById('timer-display').textContent = fmtClock(elapsed);
-        if (statusEl) statusEl.textContent = 'در حال شمارش در پس‌زمینه (حتی پس از بسته شدن سایت)';
+        if (statusEl) statusEl.textContent = 'در حال شمارش در پس‌زمینه';
       } else {
         const totalPlanned = Number(saved.totalPlanned || 1500);
         const rem = Math.max(0, Math.ceil((saved.targetEndTs - now) / 1000));
@@ -1145,19 +1204,23 @@
       document.getElementById('weekly-bars').innerHTML = cols.map(c => `<div class="bar-col"><div class="bar-fill" style="height:${Math.max(8, Math.round((c.sec / maxSec) * 100))}%"></div><span>${c.lbl}</span></div>`).join('');
     }
 
-    function triggerAlarmFeedback(title, body, vibType = 'standard', soundType = 'bell') {
+    function triggerAlarmFeedback(title, body, vibType = 'standard', soundType = 'bell', silent = false) {
       const patterns = { gentle: [200, 150, 200], standard: [400, 200, 400, 200, 500], pulse: [180, 90, 180, 90, 180, 90, 400] };
       if (navigator.vibrate) { try { navigator.vibrate(patterns[vibType] || patterns.standard); } catch (_) {} }
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator(), gain = ctx.createGain();
-        osc.type = soundType === 'digital' ? 'square' : soundType === 'wake' ? 'sawtooth' : 'triangle';
-        osc.frequency.setValueAtTime(soundType === 'wake' ? 880 : 620, ctx.currentTime);
-        gain.gain.setValueAtTime(0.11, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 1.15);
-        osc.connect(gain); gain.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + 1.15);
-      } catch (_) {}
-      if ('Notification' in window && Notification.permission === 'granted') new Notification(title, { body });
+      if (!silent) {
+        try {
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = ctx.createOscillator(), gain = ctx.createGain();
+          osc.type = soundType === 'digital' ? 'square' : soundType === 'wake' ? 'sawtooth' : 'triangle';
+          osc.frequency.setValueAtTime(soundType === 'wake' ? 880 : 620, ctx.currentTime);
+          gain.gain.setValueAtTime(0.11, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 1.15);
+          osc.connect(gain); gain.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + 1.15);
+        } catch (_) {}
+      }
+      if ('Notification' in window && Notification.permission === 'granted') {
+        new Notification(title, { body, silent: Boolean(silent) });
+      }
     }
 
     function renderAlarms() {
@@ -1165,7 +1228,7 @@
       document.getElementById('alarm-count-pill').textContent = `${acc.alarms.length} آلارم`;
       const el = document.getElementById('alarm-list');
       if (!acc.alarms.length) { el.innerHTML = '<small style="color:var(--muted)">هنوز آلارمی نساخته‌اید.</small>'; return; }
-      el.innerHTML = acc.alarms.map(a => `<div class="alarm-card"><div><div class="alarm-time-big">${a.time}</div><strong>${a.subject} — ${a.label || 'یادآور مطالعه'}</strong><div class="alarm-tags"><span class="pill">${a.jalaliText}</span><span class="pill">اسنوز ${a.snooze} دقیقه</span></div></div><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;"><button class="switch-btn ${a.enabled ? '' : 'off'}" onclick="toggleAlarm(${a.id})">${a.enabled ? 'فعال' : 'خاموش'}</button><button class="btn-ghost btn-danger" onclick="delAlarm(${a.id})">حذف</button></div></div>`).join('');
+      el.innerHTML = acc.alarms.map(a => `<div class="alarm-card"><div><div class="alarm-time-big">${a.time}</div><strong>${a.subject} — ${a.label || 'یادآور مطالعه'}</strong><div class="alarm-tags"><span class="pill">${a.jalaliText}</span><span class="pill">اسنوز ${a.snooze} دقیقه</span>${a.silent ? '<span class="pill">بی‌صدا</span>' : '<span class="pill">با صدا</span>'}</div></div><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;"><button class="switch-btn ${a.enabled ? '' : 'off'}" onclick="toggleAlarm(${a.id})">${a.enabled ? 'فعال' : 'خاموش'}</button><button class="btn-ghost btn-danger" onclick="delAlarm(${a.id})">حذف</button></div></div>`).join('');
     }
     window.toggleAlarm = id => { const acc = currentAccount(); if (!acc) return; acc.alarms = acc.alarms.map(a => a.id === id ? { ...a, enabled: !a.enabled } : a); persistAccounts(); renderAlarms(); };
     window.delAlarm = id => { const acc = currentAccount(); if (!acc) return; acc.alarms = acc.alarms.filter(a => a.id !== id); persistAccounts(); renderAlarms(); };
@@ -1180,6 +1243,7 @@
         jalaliText: `${jd} ${JALALI_MONTHS[jm - 1]} ${jy}`, time, enabled: true,
         subject: document.getElementById('alarm-subject').value, snooze: Number(document.getElementById('alarm-snooze').value || 10),
         vibration: document.getElementById('alarm-vibration').value, sound: document.getElementById('alarm-sound').value,
+        silent: document.getElementById('alarm-silent').checked,
         label: document.getElementById('alarm-label').value.trim()
       });
       persistAccounts(); document.getElementById('alarm-label').value = ''; renderAlarms();
@@ -1188,7 +1252,13 @@
     document.getElementById('test-alarm-btn').addEventListener('click', async () => {
       const acc = currentAccount();
       if ('Notification' in window && Notification.permission === 'default') { await Notification.requestPermission(); updateNotifStatus(); }
-      triggerAlarmFeedback(`آلارم ${acc?.name || 'Plan'} 🔔`, 'تست ویبره و صدای انتخاب‌شده انجام شد.', document.getElementById('alarm-vibration').value, document.getElementById('alarm-sound').value);
+      triggerAlarmFeedback(
+        `آلارم ${acc?.name || 'Plan'} 🔔`,
+        'تست ویبره و صدای انتخاب‌شده انجام شد.',
+        document.getElementById('alarm-vibration').value,
+        document.getElementById('alarm-sound').value,
+        document.getElementById('alarm-silent').checked
+      );
     });
 
     setInterval(() => {
@@ -1198,7 +1268,10 @@
       const stamp = `${acc.id}_${j.key}_${hm}`;
       if (localStorage.getItem(K.lastAlarmFire) === stamp) return;
       const hit = acc.alarms.find(a => a.enabled && a.jalaliKey === j.key && a.time === hm);
-      if (hit) { localStorage.setItem(K.lastAlarmFire, stamp); triggerAlarmFeedback(`سلام ${acc.name} ⏰`, `${hit.subject} — ${hit.label || 'وقت مطالعه است'} (${hit.jalaliText} • ${hm})`, hit.vibration, hit.sound); }
+      if (hit) {
+        localStorage.setItem(K.lastAlarmFire, stamp);
+        triggerAlarmFeedback(`سلام ${acc.name} ⏰`, `${hit.subject} — ${hit.label || 'وقت مطالعه است'} (${hit.jalaliText} • ${hm})`, hit.vibration, hit.sound, Boolean(hit.silent));
+      }
     }, 15000);
 
     document.getElementById('login-btn').addEventListener('click', () => {
@@ -1299,13 +1372,10 @@
         return;
       }
       settingsInstallBtn.disabled = false;
-      if (promptEvt) {
-        settingsInstallBtn.textContent = 'نصب اپ';
-        settingsInstallStatus.textContent = 'آماده نصب مستقیم؛ اگر باز نشد راهنما باز می‌شود.';
-      } else {
-        settingsInstallBtn.textContent = 'نصب اپ';
-        settingsInstallStatus.textContent = 'اگر به پیام نرسیدی بزن تا راهنمای نصب همان دستگاه باز شود.';
-      }
+      settingsInstallBtn.textContent = 'نصب اپ';
+      settingsInstallStatus.textContent = promptEvt
+        ? 'آماده نصب مستقیم؛ اگر باز نشد راهنما باز می‌شود.'
+        : 'اگر به پیام نرسیدی بزن تا راهنمای نصب همان دستگاه باز شود.';
     }
 
     async function handleSettingsInstallClick() {
@@ -1363,6 +1433,256 @@
       installBanner.style.display = 'none';
       syncInstallUi();
     });
+
+    (() => {
+      const NB_KEY = 'Plan_notebook_v1';
+      const NB_LOCK_KEY = 'Plan_notebook_lock_v1';
+      const nbState = {
+        notes: [], activeId: null, unlocked: true, masterKey: null,
+        recorder: null, chunks: [], drawing: false, eraser: false,
+        tempImages: [], tempAudio: ''
+      };
+      const enc = new TextEncoder();
+      const dec = new TextDecoder();
+
+      function bufToB64(buf) { return btoa(String.fromCharCode(...new Uint8Array(buf))); }
+      function b64ToBuf(b64) {
+        const bin = atob(b64), out = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+        return out.buffer;
+      }
+
+      async function deriveKey(pin, saltB64) {
+        const salt = saltB64 ? new Uint8Array(b64ToBuf(saltB64)) : crypto.getRandomValues(new Uint8Array(16));
+        const baseKey = await crypto.subtle.importKey('raw', enc.encode(pin), 'PBKDF2', false, ['deriveKey']);
+        const key = await crypto.subtle.deriveKey(
+          { name: 'PBKDF2', salt, iterations: 120000, hash: 'SHA-256' },
+          baseKey, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']
+        );
+        return { key, saltB64: bufToB64(salt) };
+      }
+
+      async function encryptText(plain, key) {
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, enc.encode(plain));
+        return { iv: bufToB64(iv), ct: bufToB64(ct) };
+      }
+
+      async function decryptText(payload, key) {
+        const pt = await crypto.subtle.decrypt(
+          { name: 'AES-GCM', iv: new Uint8Array(b64ToBuf(payload.iv)) }, key, b64ToBuf(payload.ct)
+        );
+        return dec.decode(pt);
+      }
+
+      function loadLockMeta() { try { return JSON.parse(localStorage.getItem(NB_LOCK_KEY) || 'null'); } catch (_) { return null; } }
+      function loadNotesRaw() { try { return JSON.parse(localStorage.getItem(NB_KEY) || '[]'); } catch (_) { return []; } }
+      function saveNotesRaw() { localStorage.setItem(NB_KEY, JSON.stringify(nbState.notes)); }
+      function setStatus(msg) { const el = document.getElementById('nb-status'); if (el) el.textContent = msg; }
+
+      const canvas = document.getElementById('nb-canvas');
+      const ctx = canvas.getContext('2d');
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      function clearCanvas() { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, canvas.width, canvas.height); }
+      clearCanvas();
+
+      function getCanvasPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const src = e.touches ? e.touches[0] : e;
+        return {
+          x: ((src.clientX - rect.left) / rect.width) * canvas.width,
+          y: ((src.clientY - rect.top) / rect.height) * canvas.height
+        };
+      }
+
+      canvas.addEventListener('pointerdown', e => {
+        e.preventDefault(); nbState.drawing = true;
+        const p = getCanvasPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y);
+      });
+      canvas.addEventListener('pointermove', e => {
+        if (!nbState.drawing) return;
+        e.preventDefault();
+        const p = getCanvasPos(e);
+        ctx.strokeStyle = nbState.eraser ? '#ffffff' : document.getElementById('nb-brush-color').value;
+        ctx.lineWidth = Number(document.getElementById('nb-brush-size').value || 4);
+        ctx.lineTo(p.x, p.y); ctx.stroke();
+      });
+      window.addEventListener('pointerup', () => { nbState.drawing = false; });
+
+      document.getElementById('nb-eraser-btn').addEventListener('click', e => {
+        nbState.eraser = !nbState.eraser; e.currentTarget.classList.toggle('active', nbState.eraser);
+      });
+      document.getElementById('nb-clear-canvas-btn').addEventListener('click', clearCanvas);
+
+      function renderMediaPreview() {
+        const box = document.getElementById('nb-media-preview');
+        const imgsHtml = nbState.tempImages.map((src, i) => `
+          <div class="item">
+            <img src="${src}" alt="تصویر یادداشت" style="max-height:90px;border-radius:10px;" />
+            <button class="btn-ghost btn-danger" type="button" onclick="nbRemoveImg(${i})">حذف عکس</button>
+          </div>
+        `).join('');
+        const audioHtml = nbState.tempAudio ? `
+          <div class="item">
+            <audio controls src="${nbState.tempAudio}" style="max-width:260px;"></audio>
+            <button class="btn-ghost btn-danger" type="button" onclick="nbRemoveAudio()">حذف صدا</button>
+          </div>
+        ` : '';
+        box.innerHTML = imgsHtml + audioHtml;
+      }
+      window.nbRemoveImg = i => { nbState.tempImages.splice(i, 1); renderMediaPreview(); };
+      window.nbRemoveAudio = () => { nbState.tempAudio = ''; renderMediaPreview(); };
+
+      document.getElementById('nb-img-input').addEventListener('change', e => {
+        const file = e.target.files?.[0]; if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => { nbState.tempImages.push(reader.result); renderMediaPreview(); };
+        reader.readAsDataURL(file); e.target.value = '';
+      });
+
+      document.getElementById('nb-rec-btn').addEventListener('click', async () => {
+        if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
+          setStatus('ضبط صدا در این مرورگر پشتیبانی نمی‌شود.'); return;
+        }
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          nbState.chunks = []; nbState.recorder = new MediaRecorder(stream);
+          nbState.recorder.ondataavailable = ev => { if (ev.data.size > 0) nbState.chunks.push(ev.data); };
+          nbState.recorder.onstop = () => {
+            const blob = new Blob(nbState.chunks, { type: 'audio/webm' });
+            const reader = new FileReader();
+            reader.onload = () => { nbState.tempAudio = reader.result; renderMediaPreview(); };
+            reader.readAsDataURL(blob);
+            stream.getTracks().forEach(t => t.stop());
+          };
+          nbState.recorder.start();
+          document.getElementById('nb-rec-btn').disabled = true;
+          document.getElementById('nb-stop-btn').disabled = false;
+          setStatus('در حال ضبط صدا...');
+        } catch (_) { setStatus('دسترسی میکروفون داده نشد.'); }
+      });
+
+      document.getElementById('nb-stop-btn').addEventListener('click', () => {
+        if (nbState.recorder && nbState.recorder.state !== 'inactive') nbState.recorder.stop();
+        document.getElementById('nb-rec-btn').disabled = false;
+        document.getElementById('nb-stop-btn').disabled = true;
+        setStatus('صدا به یادداشت اضافه شد.');
+      });
+
+      function renderList() {
+        const q = (document.getElementById('nb-search').value || '').trim().toLowerCase();
+        const listEl = document.getElementById('nb-list');
+        const filtered = nbState.notes.filter(n => !q || (n.title || '').toLowerCase().includes(q));
+        listEl.innerHTML = filtered.length ? filtered.map(n => `
+          <div class="item" style="cursor:pointer;${n.id === nbState.activeId ? 'border-color:var(--accent);' : ''}" onclick="nbOpenNote('${n.id}')">
+            <div><strong>${n.locked ? '🔐 ' : '📝 '}${n.title || 'بدون عنوان'}</strong><br><small>${n.dateFa || ''}</small></div>
+          </div>
+        `).join('') : '<small style="color:var(--muted)">یادداشتی پیدا نشد.</small>';
+      }
+
+      window.nbOpenNote = async id => {
+        const n = nbState.notes.find(x => x.id === id); if (!n) return;
+        nbState.activeId = n.id;
+        document.getElementById('nb-title').value = n.title || '';
+        document.getElementById('nb-item-lock').checked = Boolean(n.locked);
+        if (n.locked && n.cipher) {
+          if (!nbState.masterKey) { setStatus('این یادداشت قفل است؛ ابتدا رمز دفترچه را باز کن.'); return; }
+          try {
+            const plain = JSON.parse(await decryptText(n.cipher, nbState.masterKey));
+            document.getElementById('nb-body').value = plain.body || '';
+            nbState.tempImages = plain.images || []; nbState.tempAudio = plain.audio || '';
+            clearCanvas();
+            if (plain.drawing) { const img = new Image(); img.onload = () => ctx.drawImage(img, 0, 0); img.src = plain.drawing; }
+          } catch (_) { setStatus('رمز واردشده با این یادداشت همخوانی ندارد.'); return; }
+        } else {
+          document.getElementById('nb-body').value = n.body || '';
+          nbState.tempImages = [...(n.images || [])]; nbState.tempAudio = n.audio || '';
+          clearCanvas();
+          if (n.drawing) { const img = new Image(); img.onload = () => ctx.drawImage(img, 0, 0); img.src = n.drawing; }
+        }
+        renderMediaPreview(); renderList();
+      };
+
+      document.getElementById('nb-new-btn').addEventListener('click', () => {
+        nbState.activeId = null;
+        document.getElementById('nb-title').value = '';
+        document.getElementById('nb-body').value = '';
+        document.getElementById('nb-item-lock').checked = false;
+        nbState.tempImages = []; nbState.tempAudio = '';
+        clearCanvas(); renderMediaPreview(); renderList();
+      });
+
+      document.getElementById('nb-save-btn').addEventListener('click', async () => {
+        const title = document.getElementById('nb-title').value.trim() || 'یادداشت جدید';
+        const body = document.getElementById('nb-body').value;
+        const locked = document.getElementById('nb-item-lock').checked;
+        const drawing = canvas.toDataURL('image/png');
+        const dateFa = new Date().toLocaleDateString('fa-IR');
+        let noteObj = { id: nbState.activeId || String(Date.now()), title, dateFa, locked };
+
+        if (locked) {
+          if (!nbState.masterKey) {
+            const pin = prompt('برای قفل کردن این یادداشت، یک رمز عبور وارد کن:');
+            if (!pin) return;
+            const derived = await deriveKey(pin);
+            nbState.masterKey = derived.key;
+            localStorage.setItem(NB_LOCK_KEY, JSON.stringify({ saltB64: derived.saltB64 }));
+          }
+          const payload = JSON.stringify({ body, images: nbState.tempImages, audio: nbState.tempAudio, drawing });
+          noteObj.cipher = await encryptText(payload, nbState.masterKey);
+        } else {
+          noteObj.body = body; noteObj.images = [...nbState.tempImages];
+          noteObj.audio = nbState.tempAudio; noteObj.drawing = drawing;
+        }
+
+        const idx = nbState.notes.findIndex(x => x.id === noteObj.id);
+        if (idx >= 0) nbState.notes[idx] = noteObj;
+        else nbState.notes.unshift(noteObj);
+        nbState.activeId = noteObj.id; saveNotesRaw(); renderList(); setStatus('یادداشت ذخیره شد.');
+      });
+
+      document.getElementById('nb-delete-btn').addEventListener('click', () => {
+        if (!nbState.activeId) return;
+        nbState.notes = nbState.notes.filter(x => x.id !== nbState.activeId);
+        nbState.activeId = null; saveNotesRaw(); document.getElementById('nb-new-btn').click(); setStatus('یادداشت حذف شد.');
+      });
+
+      document.getElementById('nb-lock-toggle-btn').addEventListener('click', async () => {
+        const meta = loadLockMeta();
+        if (!meta) {
+          const pin = prompt('یک رمز عبور برای قفل دفترچه تعیین کن:');
+          if (!pin) return;
+          const derived = await deriveKey(pin);
+          localStorage.setItem(NB_LOCK_KEY, JSON.stringify({ saltB64: derived.saltB64 }));
+          nbState.masterKey = derived.key; setStatus('رمز دفترچه ثبت شد.'); return;
+        }
+        nbState.unlocked = false; nbState.masterKey = null;
+        document.getElementById('nb-workspace').classList.add('hidden');
+        document.getElementById('nb-unlock-box').classList.remove('hidden');
+      });
+
+      document.getElementById('nb-unlock-btn').addEventListener('click', async () => {
+        const pin = document.getElementById('nb-unlock-pin').value;
+        const meta = loadLockMeta(); if (!pin || !meta) return;
+        const derived = await deriveKey(pin, meta.saltB64);
+        const firstLocked = nbState.notes.find(n => n.locked && n.cipher);
+        if (firstLocked) {
+          try { await decryptText(firstLocked.cipher, derived.key); }
+          catch (_) { setStatus('رمز اشتباه است.'); return; }
+        }
+        nbState.masterKey = derived.key; nbState.unlocked = true;
+        document.getElementById('nb-unlock-pin').value = '';
+        document.getElementById('nb-unlock-box').classList.add('hidden');
+        document.getElementById('nb-workspace').classList.remove('hidden');
+        setStatus('دفترچه باز شد.');
+      });
+
+      document.getElementById('nb-search').addEventListener('input', renderList);
+      nbState.notes = loadNotesRaw();
+      renderList();
+    })();
 
     checkMissedAlarmsOnOpen();
     renderAll();
