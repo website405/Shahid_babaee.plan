@@ -1,10 +1,10 @@
-const CACHE_NAME = 'plan-studio-v7';
+const CACHE_NAME = 'plan-studio-v8';
 const ASSETS = [
   './',
   './index.html',
-  './manifest.json?v=6',
-  './darkplan.jpg?v=6',
-  './lightplan.jpg?v=6'
+  './manifest.json',
+  './darkplan.jpg',
+  './lightplan.jpg'
 ];
 
 self.addEventListener('install', event => {
@@ -27,7 +27,7 @@ self.addEventListener('fetch', event => {
 
   if (event.request.mode === 'navigate') {
     event.respondWith(
-      fetch(event.request, { cache: 'no-store' })
+      fetch(event.request)
         .then(res => {
           if (res && res.ok) {
             const copy = res.clone();
