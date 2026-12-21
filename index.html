@@ -85,7 +85,6 @@
     .alarm-time-big { font-size: 26px; font-weight: 900; font-variant-numeric: tabular-nums; }
     .switch-btn { padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 800; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); }
     .switch-btn.off { background: var(--tile-bg); color: var(--muted); border-color: var(--glass-border); }
-    .session-card { padding: 14px 16px; border-radius: 16px; background: var(--tile-bg); border: 1px solid var(--glass-border); display: flex; flex-direction: column; gap: 8px; }
     .timer-display { font-size: 54px; font-weight: 900; text-align: center; letter-spacing: 2px; margin: 14px 0; font-variant-numeric: tabular-nums; }
     .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
     .seg button { padding: 9px; border-radius: 12px; font-size: 12px; font-weight: 700; background: var(--tile-bg); color: var(--muted); border: 1px solid var(--glass-border); }
@@ -102,6 +101,46 @@
     .dock-item svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 2; }
     .dock-item.active { color: #fff; }
     .auth-screen { max-width: 430px; margin: 72px auto; padding: 30px; text-align: center; }
+
+    .nb-shell { position: relative; min-height: 520px; }
+    .nb-topbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+    .nb-search-wrap { flex: 1; min-width: 180px; }
+    .nb-month-title { font-size: 13px; font-weight: 800; color: var(--muted); margin: 16px 2px 8px; display: flex; align-items: center; gap: 8px; }
+    .nb-month-title::after { content: ""; flex: 1; height: 1px; background: var(--glass-border); }
+    .nb-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    @media (min-width: 780px) { .nb-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .nb-tile-wrap { display: flex; flex-direction: column; gap: 6px; }
+    .nb-tile {
+      aspect-ratio: 1 / 1; width: 100%; border-radius: 22px; padding: 14px;
+      background: var(--tile-bg); border: 1px solid var(--glass-border);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 12px 28px rgba(110, 125, 160, 0.12);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+      cursor: pointer; text-align: right; position: relative; overflow: hidden;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .nb-tile:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .nb-tile.active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+    .nb-tile-body {
+      font-size: 12px; line-height: 1.65; color: var(--text); opacity: 0.92;
+      overflow: hidden; display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; white-space: pre-wrap;
+    }
+    .nb-tile-thumb { width: 100%; height: 64px; object-fit: cover; border-radius: 12px; border: 1px solid var(--glass-border); margin-bottom: 6px; }
+    .nb-tile-badges { display: flex; gap: 4px; flex-wrap: wrap; }
+    .nb-mini-badge { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--glass-strong); border: 1px solid var(--glass-border); color: var(--muted); }
+    .nb-tile-caption { text-align: center; padding: 0 4px; }
+    .nb-tile-caption strong { display: block; font-size: 12.5px; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nb-tile-caption small { font-size: 11px; color: var(--muted); }
+    .nb-fab {
+      position: fixed; left: 22px; bottom: 92px; z-index: 980;
+      width: 58px; height: 58px; border-radius: 20px;
+      display: grid; place-items: center; font-size: 28px; font-weight: 400; color: #fff;
+      background: linear-gradient(135deg, var(--accent), var(--pastel-lav));
+      box-shadow: 0 14px 32px var(--accent-glow);
+    }
+    @media (min-width: 780px) { .nb-fab { left: calc(50% - 370px); } }
+    .nb-editor-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--glass-border); }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -228,53 +267,79 @@
       </section>
 
       <section id="view-notebook" class="view">
-        <div class="glass card">
+        <div class="glass card nb-shell">
           <div class="card-head">
-            <h3>📓 دفترچه یادداشت حرفه‌ای</h3>
+            <h3>📓 دفترچه یادداشت</h3>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button id="nb-lock-toggle-btn" class="btn-ghost" type="button">🔒 قفل دفترچه</button>
-              <button id="nb-new-btn" class="btn" type="button">+ یادداشت جدید</button>
+              <button id="nb-back-grid-btn" class="btn-ghost hidden" type="button">⊞ همه یادداشت‌ها</button>
             </div>
           </div>
+
           <div id="nb-unlock-box" class="jalali-box hidden">
             <strong>این دفترچه قفل است</strong>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+            <p style="font-size:12px;color:var(--muted);margin:6px 0 10px;">رمز عبور را وارد کن تا یادداشت‌ها باز شوند.</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <input id="nb-unlock-pin" type="password" placeholder="رمز عبور" style="max-width:220px;" />
               <button id="nb-unlock-btn" class="btn" type="button">باز کردن</button>
             </div>
           </div>
+
           <div id="nb-workspace">
-            <div class="grid-2" style="gap:14px;">
-              <div class="jalali-box" style="margin:0;">
-                <div class="jalali-head"><span>یادداشت‌ها</span><input id="nb-search" type="text" placeholder="جستجو..." style="max-width:160px;padding:7px 10px;" /></div>
-                <div id="nb-list" class="list" style="max-height:420px;overflow:auto;"></div>
+            <div id="nb-grid-view">
+              <div class="nb-topbar">
+                <div class="nb-search-wrap">
+                  <input id="nb-search" type="text" placeholder="جستجو در عنوان و متن یادداشت‌ها..." />
+                </div>
+                <button id="nb-filter-all" class="btn-ghost active" type="button">همه</button>
+                <button id="nb-filter-locked" class="btn-ghost" type="button">قفل‌شده</button>
               </div>
-              <div class="jalali-box" style="margin:0;">
+              <div id="nb-grid-container"></div>
+              <button id="nb-fab-add" class="nb-fab" type="button" title="یادداشت جدید">+</button>
+            </div>
+
+            <div id="nb-editor-view" class="hidden">
+              <div class="nb-editor-head">
+                <input id="nb-title" type="text" placeholder="عنوان یادداشت..." style="flex:1;min-width:200px;" />
+                <label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;">
+                  <input id="nb-item-lock" type="checkbox" style="width:auto;" />
+                  <span>قفل این یادداشت</span>
+                </label>
+              </div>
+
+              <textarea id="nb-body" placeholder="اینجا بنویس..." style="min-height:140px;margin-bottom:10px;"></textarea>
+
+              <div class="grid-2" style="gap:8px;margin-bottom:10px;">
+                <label class="btn-ghost" style="text-align:center;cursor:pointer;">
+                  🖼️ افزودن تصویر
+                  <input id="nb-img-input" type="file" accept="image/*" capture="environment" class="hidden" />
+                </label>
+                <div style="display:flex;gap:6px;">
+                  <button id="nb-rec-btn" class="btn-ghost" type="button" style="flex:1;">🎙️ ضبط صدا</button>
+                  <button id="nb-stop-btn" class="btn-ghost btn-danger" type="button" disabled>توقف</button>
+                </div>
+              </div>
+
+              <div id="nb-media-preview" class="list" style="margin-bottom:10px;"></div>
+
+              <div class="jalali-box" style="margin-bottom:10px;">
                 <div class="jalali-head">
-                  <input id="nb-title" type="text" placeholder="عنوان یادداشت..." style="flex:1;" />
-                  <label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;"><input id="nb-item-lock" type="checkbox" style="width:auto;" /><span>قفل</span></label>
-                </div>
-                <textarea id="nb-body" placeholder="اینجا بنویس..." style="min-height:130px;margin-bottom:10px;"></textarea>
-                <div class="grid-2" style="gap:8px;margin-bottom:10px;">
-                  <label class="btn-ghost" style="text-align:center;cursor:pointer;">🖼️ تصویر<input id="nb-img-input" type="file" accept="image/*" capture="environment" class="hidden" /></label>
-                  <div style="display:flex;gap:6px;"><button id="nb-rec-btn" class="btn-ghost" type="button" style="flex:1;">🎙️ ضبط صدا</button><button id="nb-stop-btn" class="btn-ghost btn-danger" type="button" disabled>توقف</button></div>
-                </div>
-                <div id="nb-media-preview" class="list" style="margin-bottom:10px;"></div>
-                <div class="jalali-box" style="margin-bottom:10px;">
-                  <div class="jalali-head">
-                    <span>🎨 نقاشی</span>
-                    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-                      <input id="nb-brush-color" type="color" value="#5ec4a0" style="width:42px;height:34px;padding:2px;" />
-                      <input id="nb-brush-size" type="range" min="2" max="18" value="4" style="width:80px;padding:0;" />
-                      <button id="nb-eraser-btn" class="btn-ghost" type="button">پاک‌کن</button>
-                      <button id="nb-clear-canvas-btn" class="btn-ghost btn-danger" type="button">پاک کردن</button>
-                    </div>
+                  <span>🎨 بوم نقاشی</span>
+                  <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                    <input id="nb-brush-color" type="color" value="#5ec4a0" style="width:42px;height:34px;padding:2px;" />
+                    <input id="nb-brush-size" type="range" min="2" max="18" value="4" style="width:80px;padding:0;" />
+                    <button id="nb-eraser-btn" class="btn-ghost" type="button">پاک‌کن</button>
+                    <button id="nb-clear-canvas-btn" class="btn-ghost btn-danger" type="button">پاک کردن</button>
                   </div>
-                  <canvas id="nb-canvas" width="460" height="210" style="width:100%;height:210px;border-radius:12px;background:#fff;touch-action:none;"></canvas>
                 </div>
-                <div style="display:flex;gap:8px;flex-wrap:wrap;"><button id="nb-save-btn" class="btn" type="button">ذخیره یادداشت</button><button id="nb-delete-btn" class="btn-ghost btn-danger" type="button">حذف</button></div>
-                <div id="nb-status" class="backup-status"></div>
+                <canvas id="nb-canvas" width="460" height="210" style="width:100%;height:210px;border-radius:12px;background:#ffffff;touch-action:none;border:1px solid var(--glass-border);"></canvas>
               </div>
+
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button id="nb-save-btn" class="btn" type="button">ذخیره و بازگشت</button>
+                <button id="nb-delete-btn" class="btn-ghost btn-danger" type="button">حذف یادداشت</button>
+              </div>
+              <div id="nb-status" class="backup-status"></div>
             </div>
           </div>
         </div>
@@ -426,36 +491,304 @@
     document.getElementById('force-update-btn').addEventListener('click',async()=>{try{if('caches' in window){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)));}if('serviceWorker' in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));}}catch(_){}location.href=location.pathname;});
 
     (() => {
-      const NB_KEY='Plan_notebook_v1',NB_LOCK='Plan_notebook_lock_v1';
-      let notes=JSON.parse(localStorage.getItem(NB_KEY)||'[]'),activeId=null,masterKey=null,rec=null,chunks=[],drawing=false,eraser=false,imgs=[],audio='';
-      const enc=new TextEncoder(),dec=new TextDecoder();
-      const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
-      const unb64=s=>{const bin=atob(s),o=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)o[i]=bin.charCodeAt(i);return o.buffer;};
-      async function derive(pin,saltB64){const salt=saltB64?new Uint8Array(unb64(saltB64)):crypto.getRandomValues(new Uint8Array(16));const bk=await crypto.subtle.importKey('raw',enc.encode(pin),'PBKDF2',false,['deriveKey']);const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:120000,hash:'SHA-256'},bk,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);return{key,saltB64:b64(salt)};}
-      async function encTxt(p,k){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,enc.encode(p));return{iv:b64(iv),ct:b64(ct)};}
-      async function decTxt(x,k){const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(unb64(x.iv))},k,unb64(x.ct));return dec.decode(pt);}
-      const canvas=document.getElementById('nb-canvas'),ctx=canvas.getContext('2d');
-      function clearC(){ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);}clearC();
-      function pos(e){const r=canvas.getBoundingClientRect(),s=e.touches?e.touches[0]:e;return{x:((s.clientX-r.left)/r.width)*canvas.width,y:((s.clientY-r.top)/r.height)*canvas.height};}
-      canvas.addEventListener('pointerdown',e=>{e.preventDefault();drawing=true;const p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y);});
-      canvas.addEventListener('pointermove',e=>{if(!drawing)return;e.preventDefault();const p=pos(e);ctx.strokeStyle=eraser?'#fff':document.getElementById('nb-brush-color').value;ctx.lineWidth=Number(document.getElementById('nb-brush-size').value||4);ctx.lineTo(p.x,p.y);ctx.stroke();});
-      window.addEventListener('pointerup',()=>drawing=false);
-      document.getElementById('nb-eraser-btn').addEventListener('click',e=>{eraser=!eraser;e.currentTarget.classList.toggle('active',eraser);});
-      document.getElementById('nb-clear-canvas-btn').addEventListener('click',clearC);
-      function renderMedia(){document.getElementById('nb-media-preview').innerHTML=imgs.map((src,i)=>`<div class="item"><img src="${src}" style="max-height:80px;border-radius:8px;"/><button class="btn-ghost btn-danger" onclick="nbDelImg(${i})">حذف</button></div>`).join('')+(audio?`<div class="item"><audio controls src="${audio}"></audio><button class="btn-ghost btn-danger" onclick="nbDelAudio()">حذف</button></div>`:'');}
-      window.nbDelImg=i=>{imgs.splice(i,1);renderMedia();};window.nbDelAudio=()=>{audio='';renderMedia();};
-      document.getElementById('nb-img-input').addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{imgs.push(r.result);renderMedia();};r.readAsDataURL(f);});
-      document.getElementById('nb-rec-btn').addEventListener('click',async()=>{try{const st=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];rec=new MediaRecorder(st);rec.ondataavailable=ev=>{if(ev.data.size)chunks.push(ev.data);};rec.onstop=()=>{const r=new FileReader();r.onload=()=>{audio=r.result;renderMedia();};r.readAsDataURL(new Blob(chunks,{type:'audio/webm'}));st.getTracks().forEach(t=>t.stop());};rec.start();document.getElementById('nb-rec-btn').disabled=true;document.getElementById('nb-stop-btn').disabled=false;}catch(_){}});
-      document.getElementById('nb-stop-btn').addEventListener('click',()=>{rec?.stop();document.getElementById('nb-rec-btn').disabled=false;document.getElementById('nb-stop-btn').disabled=true;});
-      function renderList(){const q=(document.getElementById('nb-search').value||'').toLowerCase();document.getElementById('nb-list').innerHTML=notes.filter(n=>!q||(n.title||'').toLowerCase().includes(q)).map(n=>`<div class="item" style="cursor:pointer;" onclick="nbOpen('${n.id}')"><strong>${n.locked?'🔐 ':'📝 '}${n.title}</strong></div>`).join('');}
-      window.nbOpen=async id=>{const n=notes.find(x=>x.id===id);if(!n)return;activeId=n.id;document.getElementById('nb-title').value=n.title;document.getElementById('nb-item-lock').checked=!!n.locked;if(n.locked&&n.cipher){if(!masterKey){document.getElementById('nb-status').textContent='ابتدا رمز دفترچه را باز کن.';return;}const p=JSON.parse(await decTxt(n.cipher,masterKey));document.getElementById('nb-body').value=p.body||'';imgs=p.images||[];audio=p.audio||'';clearC();if(p.drawing){const im=new Image();im.onload=()=>ctx.drawImage(im,0,0);im.src=p.drawing;}}else{document.getElementById('nb-body').value=n.body||'';imgs=[...(n.images||[])];audio=n.audio||'';clearC();if(n.drawing){const im=new Image();im.onload=()=>ctx.drawImage(im,0,0);im.src=n.drawing;}}renderMedia();};
-      document.getElementById('nb-new-btn').addEventListener('click',()=>{activeId=null;document.getElementById('nb-title').value='';document.getElementById('nb-body').value='';imgs=[];audio='';clearC();renderMedia();});
-      document.getElementById('nb-save-btn').addEventListener('click',async()=>{const title=document.getElementById('nb-title').value.trim()||'یادداشت',body=document.getElementById('nb-body').value,locked=document.getElementById('nb-item-lock').checked,drawingData=canvas.toDataURL('image/png');let obj={id:activeId||String(Date.now()),title,locked};if(locked){if(!masterKey){const pin=prompt('رمز عبور:');if(!pin)return;const d=await derive(pin);masterKey=d.key;localStorage.setItem(NB_LOCK,JSON.stringify({saltB64:d.saltB64}));}obj.cipher=await encTxt(JSON.stringify({body,images:imgs,audio,drawing:drawingData}),masterKey);}else{obj.body=body;obj.images=[...imgs];obj.audio=audio;obj.drawing=drawingData;}const idx=notes.findIndex(x=>x.id===obj.id);if(idx>=0)notes[idx]=obj;else notes.unshift(obj);activeId=obj.id;localStorage.setItem(NB_KEY,JSON.stringify(notes));renderList();document.getElementById('nb-status').textContent='ذخیره شد.';});
-      document.getElementById('nb-delete-btn').addEventListener('click',()=>{if(!activeId)return;notes=notes.filter(x=>x.id!==activeId);activeId=null;localStorage.setItem(NB_KEY,JSON.stringify(notes));renderList();});
-      document.getElementById('nb-lock-toggle-btn').addEventListener('click',async()=>{const m=JSON.parse(localStorage.getItem(NB_LOCK)||'null');if(!m){const pin=prompt('رمز دفترچه:');if(!pin)return;const d=await derive(pin);localStorage.setItem(NB_LOCK,JSON.stringify({saltB64:d.saltB64}));masterKey=d.key;return;}masterKey=null;document.getElementById('nb-workspace').classList.add('hidden');document.getElementById('nb-unlock-box').classList.remove('hidden');});
-      document.getElementById('nb-unlock-btn').addEventListener('click',async()=>{const pin=document.getElementById('nb-unlock-pin').value,m=JSON.parse(localStorage.getItem(NB_LOCK)||'null');if(!pin||!m)return;const d=await derive(pin,m.saltB64);const first=notes.find(n=>n.locked&&n.cipher);if(first){try{await decTxt(first.cipher,d.key);}catch(_){document.getElementById('nb-status').textContent='رمز اشتباه است.';return;}}masterKey=d.key;document.getElementById('nb-unlock-pin').value='';document.getElementById('nb-unlock-box').classList.add('hidden');document.getElementById('nb-workspace').classList.remove('hidden');});
-      document.getElementById('nb-search').addEventListener('input',renderList);
-      renderList();
+      const NB_KEY = 'Plan_notebook_v1';
+      const NB_LOCK_KEY = 'Plan_notebook_lock_v1';
+      const MONTHS_FA = ['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+      const nbState = {
+        notes: [], activeId: null, masterKey: null, filter: 'all',
+        recorder: null, chunks: [], drawing: false, eraser: false,
+        tempImages: [], tempAudio: ''
+      };
+      const enc = new TextEncoder(), dec = new TextDecoder();
+      const bufToB64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
+      const b64ToBuf = b64 => {
+        const bin = atob(b64), out = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+        return out.buffer;
+      };
+
+      async function deriveKey(pin, saltB64) {
+        const salt = saltB64 ? new Uint8Array(b64ToBuf(saltB64)) : crypto.getRandomValues(new Uint8Array(16));
+        const baseKey = await crypto.subtle.importKey('raw', enc.encode(pin), 'PBKDF2', false, ['deriveKey']);
+        const key = await crypto.subtle.deriveKey(
+          { name: 'PBKDF2', salt, iterations: 120000, hash: 'SHA-256' },
+          baseKey, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']
+        );
+        return { key, saltB64: bufToB64(salt) };
+      }
+      async function encryptText(plain, key) {
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, enc.encode(plain));
+        return { iv: bufToB64(iv), ct: bufToB64(ct) };
+      }
+      async function decryptText(payload, key) {
+        const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: new Uint8Array(b64ToBuf(payload.iv)) }, key, b64ToBuf(payload.ct));
+        return dec.decode(pt);
+      }
+
+      function loadLockMeta() { try { return JSON.parse(localStorage.getItem(NB_LOCK_KEY) || 'null'); } catch (_) { return null; } }
+      function loadNotesRaw() { try { return JSON.parse(localStorage.getItem(NB_KEY) || '[]'); } catch (_) { return []; } }
+      function saveNotesRaw() { localStorage.setItem(NB_KEY, JSON.stringify(nbState.notes)); }
+      function setStatus(msg) { const el = document.getElementById('nb-status'); if (el) el.textContent = msg; }
+
+      function setEditorMode(open) {
+        document.getElementById('nb-grid-view').classList.toggle('hidden', open);
+        document.getElementById('nb-editor-view').classList.toggle('hidden', !open);
+        document.getElementById('nb-back-grid-btn').classList.toggle('hidden', !open);
+      }
+
+      const canvas = document.getElementById('nb-canvas');
+      const ctx = canvas.getContext('2d');
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      function clearCanvas() { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, canvas.width, canvas.height); }
+      clearCanvas();
+
+      function getCanvasPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const src = e.touches ? e.touches[0] : e;
+        return { x: ((src.clientX - rect.left) / rect.width) * canvas.width, y: ((src.clientY - rect.top) / rect.height) * canvas.height };
+      }
+      canvas.addEventListener('pointerdown', e => { e.preventDefault(); nbState.drawing = true; const p = getCanvasPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
+      canvas.addEventListener('pointermove', e => {
+        if (!nbState.drawing) return; e.preventDefault();
+        const p = getCanvasPos(e);
+        ctx.strokeStyle = nbState.eraser ? '#ffffff' : document.getElementById('nb-brush-color').value;
+        ctx.lineWidth = Number(document.getElementById('nb-brush-size').value || 4);
+        ctx.lineTo(p.x, p.y); ctx.stroke();
+      });
+      window.addEventListener('pointerup', () => { nbState.drawing = false; });
+      document.getElementById('nb-eraser-btn').addEventListener('click', e => { nbState.eraser = !nbState.eraser; e.currentTarget.classList.toggle('active', nbState.eraser); });
+      document.getElementById('nb-clear-canvas-btn').addEventListener('click', clearCanvas);
+
+      function renderMediaPreview() {
+        const box = document.getElementById('nb-media-preview');
+        const imgs = nbState.tempImages.map((src, i) => `<div class="item"><img src="${src}" alt="تصویر" style="max-height:90px;border-radius:10px;" /><button class="btn-ghost btn-danger" type="button" onclick="nbRemoveImg(${i})">حذف عکس</button></div>`).join('');
+        const aud = nbState.tempAudio ? `<div class="item"><audio controls src="${nbState.tempAudio}" style="max-width:260px;"></audio><button class="btn-ghost btn-danger" type="button" onclick="nbRemoveAudio()">حذف صدا</button></div>` : '';
+        box.innerHTML = imgs + aud;
+      }
+      window.nbRemoveImg = i => { nbState.tempImages.splice(i, 1); renderMediaPreview(); };
+      window.nbRemoveAudio = () => { nbState.tempAudio = ''; renderMediaPreview(); };
+
+      document.getElementById('nb-img-input').addEventListener('change', e => {
+        const f = e.target.files?.[0]; if (!f) return;
+        const r = new FileReader(); r.onload = () => { nbState.tempImages.push(r.result); renderMediaPreview(); };
+        r.readAsDataURL(f); e.target.value = '';
+      });
+
+      document.getElementById('nb-rec-btn').addEventListener('click', async () => {
+        if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') { setStatus('ضبط صدا پشتیبانی نمی‌شود.'); return; }
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          nbState.chunks = []; nbState.recorder = new MediaRecorder(stream);
+          nbState.recorder.ondataavailable = ev => { if (ev.data.size > 0) nbState.chunks.push(ev.data); };
+          nbState.recorder.onstop = () => {
+            const r = new FileReader();
+            r.onload = () => { nbState.tempAudio = r.result; renderMediaPreview(); };
+            r.readAsDataURL(new Blob(nbState.chunks, { type: 'audio/webm' }));
+            stream.getTracks().forEach(t => t.stop());
+          };
+          nbState.recorder.start();
+          document.getElementById('nb-rec-btn').disabled = true;
+          document.getElementById('nb-stop-btn').disabled = false;
+        } catch (_) { setStatus('دسترسی میکروفون داده نشد.'); }
+      });
+      document.getElementById('nb-stop-btn').addEventListener('click', () => {
+        if (nbState.recorder && nbState.recorder.state !== 'inactive') nbState.recorder.stop();
+        document.getElementById('nb-rec-btn').disabled = false;
+        document.getElementById('nb-stop-btn').disabled = true;
+      });
+
+      function monthLabelOf(note) {
+        const d = new Date(note.createdAt || Number(note.id) || Date.now());
+        try {
+          const parts = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { year: 'numeric', month: 'numeric' }).formatToParts(d);
+          const m = Number(toAsciiDigits(parts.find(p => p.type === 'month')?.value || '1'));
+          const y = toAsciiDigits(parts.find(p => p.type === 'year')?.value || '');
+          return `${MONTHS_FA[(m - 1 + 12) % 12]} ${y}`;
+        } catch (_) { return note.dateFa || 'یادداشت‌ها'; }
+      }
+
+      function renderGrid() {
+        const q = (document.getElementById('nb-search').value || '').trim().toLowerCase();
+        const container = document.getElementById('nb-grid-container');
+        const list = nbState.notes.filter(n => {
+          if (nbState.filter === 'locked' && !n.locked) return false;
+          if (!q) return true;
+          return (n.title || '').toLowerCase().includes(q) || (n.body || '').toLowerCase().includes(q);
+        });
+        if (!list.length) {
+          container.innerHTML = '<div class="jalali-box" style="text-align:center;color:var(--muted);">هنوز یادداشتی نیست؛ با دکمه «+» پایین اولین یادداشت را بساز.</div>';
+          return;
+        }
+        const groups = new Map();
+        for (const n of list) {
+          const g = monthLabelOf(n);
+          if (!groups.has(g)) groups.set(g, []);
+          groups.get(g).push(n);
+        }
+        container.innerHTML = [...groups.entries()].map(([month, items]) => `
+          <div class="nb-month-title">${month}</div>
+          <div class="nb-grid">
+            ${items.map(n => {
+              const hasImg = Array.isArray(n.images) && n.images.length > 0;
+              const thumb = hasImg ? `<img class="nb-tile-thumb" src="${n.images[0]}" alt="" />` : '';
+              const preview = n.locked ? '🔒 محتوای این یادداشت رمزنگاری شده است.' : (n.body || 'بدون متن');
+              const badges = [
+                n.locked ? '<span class="nb-mini-badge">رمزدار</span>' : '',
+                hasImg ? `<span class="nb-mini-badge">${n.images.length} عکس</span>` : '',
+                n.audio ? '<span class="nb-mini-badge">صدا</span>' : ''
+              ].filter(Boolean).join('');
+              return `
+                <div class="nb-tile-wrap">
+                  <button type="button" class="nb-tile ${n.id === nbState.activeId ? 'active' : ''}" onclick="nbOpenNote('${n.id}')">
+                    <div>
+                      ${thumb}
+                      <div class="nb-tile-body">${preview}</div>
+                    </div>
+                    <div class="nb-tile-badges">${badges}</div>
+                  </button>
+                  <div class="nb-tile-caption">
+                    <strong>${n.title || 'بدون عنوان'}</strong>
+                    <small>${n.dateFa || ''}</small>
+                  </div>
+                </div>`;
+            }).join('')}
+          </div>
+        `).join('');
+      }
+
+      window.nbOpenNote = async id => {
+        const n = nbState.notes.find(x => x.id === id); if (!n) return;
+        nbState.activeId = n.id;
+        document.getElementById('nb-title').value = n.title || '';
+        document.getElementById('nb-item-lock').checked = Boolean(n.locked);
+        if (n.locked && n.cipher) {
+          if (!nbState.masterKey) {
+            document.getElementById('nb-workspace').classList.add('hidden');
+            document.getElementById('nb-unlock-box').classList.remove('hidden');
+            return;
+          }
+          try {
+            const plain = JSON.parse(await decryptText(n.cipher, nbState.masterKey));
+            document.getElementById('nb-body').value = plain.body || '';
+            nbState.tempImages = plain.images || []; nbState.tempAudio = plain.audio || '';
+            clearCanvas();
+            if (plain.drawing) { const img = new Image(); img.onload = () => ctx.drawImage(img, 0, 0); img.src = plain.drawing; }
+          } catch (_) { setStatus('رمز اشتباه است.'); return; }
+        } else {
+          document.getElementById('nb-body').value = n.body || '';
+          nbState.tempImages = [...(n.images || [])]; nbState.tempAudio = n.audio || '';
+          clearCanvas();
+          if (n.drawing) { const img = new Image(); img.onload = () => ctx.drawImage(img, 0, 0); img.src = n.drawing; }
+        }
+        renderMediaPreview();
+        setEditorMode(true);
+      };
+
+      document.getElementById('nb-fab-add').addEventListener('click', () => {
+        nbState.activeId = null;
+        document.getElementById('nb-title').value = '';
+        document.getElementById('nb-body').value = '';
+        document.getElementById('nb-item-lock').checked = false;
+        nbState.tempImages = []; nbState.tempAudio = '';
+        clearCanvas(); renderMediaPreview(); setStatus('');
+        setEditorMode(true);
+      });
+
+      document.getElementById('nb-back-grid-btn').addEventListener('click', () => {
+        setEditorMode(false); renderGrid();
+      });
+
+      document.getElementById('nb-save-btn').addEventListener('click', async () => {
+        const title = document.getElementById('nb-title').value.trim() || 'یادداشت جدید';
+        const body = document.getElementById('nb-body').value;
+        const locked = document.getElementById('nb-item-lock').checked;
+        const drawing = canvas.toDataURL('image/png');
+        const now = new Date();
+        const existing = nbState.notes.find(x => x.id === nbState.activeId);
+        const noteObj = {
+          id: nbState.activeId || String(now.getTime()),
+          createdAt: existing?.createdAt || now.getTime(),
+          title, dateFa: existing?.dateFa || now.toLocaleDateString('fa-IR'), locked
+        };
+
+        if (locked) {
+          if (!nbState.masterKey) {
+            const pin = prompt('برای قفل کردن این یادداشت، یک رمز عبور وارد کن:');
+            if (!pin) return;
+            const d = await deriveKey(pin);
+            nbState.masterKey = d.key;
+            localStorage.setItem(NB_LOCK_KEY, JSON.stringify({ saltB64: d.saltB64 }));
+          }
+          noteObj.cipher = await encryptText(JSON.stringify({ body, images: nbState.tempImages, audio: nbState.tempAudio, drawing }), nbState.masterKey);
+        } else {
+          noteObj.body = body; noteObj.images = [...nbState.tempImages]; noteObj.audio = nbState.tempAudio; noteObj.drawing = drawing;
+        }
+
+        const idx = nbState.notes.findIndex(x => x.id === noteObj.id);
+        if (idx >= 0) nbState.notes[idx] = noteObj; else nbState.notes.unshift(noteObj);
+        nbState.activeId = noteObj.id;
+        saveNotesRaw();
+        setEditorMode(false);
+        renderGrid();
+      });
+
+      document.getElementById('nb-delete-btn').addEventListener('click', () => {
+        if (!nbState.activeId) { setEditorMode(false); return; }
+        nbState.notes = nbState.notes.filter(x => x.id !== nbState.activeId);
+        nbState.activeId = null;
+        saveNotesRaw();
+        setEditorMode(false);
+        renderGrid();
+      });
+
+      document.getElementById('nb-lock-toggle-btn').addEventListener('click', async () => {
+        const meta = loadLockMeta();
+        if (!meta) {
+          const pin = prompt('یک رمز عبور برای قفل دفترچه تعیین کن:');
+          if (!pin) return;
+          const d = await deriveKey(pin);
+          localStorage.setItem(NB_LOCK_KEY, JSON.stringify({ saltB64: d.saltB64 }));
+          nbState.masterKey = d.key; return;
+        }
+        nbState.masterKey = null;
+        document.getElementById('nb-workspace').classList.add('hidden');
+        document.getElementById('nb-unlock-box').classList.remove('hidden');
+      });
+
+      document.getElementById('nb-unlock-btn').addEventListener('click', async () => {
+        const pin = document.getElementById('nb-unlock-pin').value;
+        const meta = loadLockMeta(); if (!pin || !meta) return;
+        const d = await deriveKey(pin, meta.saltB64);
+        const firstLocked = nbState.notes.find(n => n.locked && n.cipher);
+        if (firstLocked) {
+          try { await decryptText(firstLocked.cipher, d.key); }
+          catch (_) { setStatus('رمز اشتباه است.'); return; }
+        }
+        nbState.masterKey = d.key;
+        document.getElementById('nb-unlock-pin').value = '';
+        document.getElementById('nb-unlock-box').classList.add('hidden');
+        document.getElementById('nb-workspace').classList.remove('hidden');
+        renderGrid();
+      });
+
+      document.getElementById('nb-filter-all').addEventListener('click', e => {
+        nbState.filter = 'all';
+        document.getElementById('nb-filter-all').classList.add('active');
+        document.getElementById('nb-filter-locked').classList.remove('active');
+        renderGrid();
+      });
+      document.getElementById('nb-filter-locked').addEventListener('click', e => {
+        nbState.filter = 'locked';
+        document.getElementById('nb-filter-locked').classList.add('active');
+        document.getElementById('nb-filter-all').classList.remove('active');
+        renderGrid();
+      });
+      document.getElementById('nb-search').addEventListener('input', renderGrid);
+
+      nbState.notes = loadNotesRaw();
+      setEditorMode(false);
+      renderGrid();
     })();
 
     if('serviceWorker' in navigator)navigator.serviceWorker.register('./main.js').catch(()=>{});
