@@ -40,7 +40,6 @@ function nextQuote(){state.quoteIdx=(state.quoteIdx+1)%QUOTES.length;document.ge
 window.nextQuote=nextQuote;
 function fmtClock(s){s=Math.max(0,Math.floor(s));return`${String(Math.floor(s/3600)).padStart(2,'0')}:${String(Math.floor((s%3600)/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;}
 
-// Timer (external-app sync + notification on exit + separate Pause/Save)
 function readTimerData(){try{return JSON.parse(localStorage.getItem(K.timerRun)||'null');}catch(_){return null;}}
 function writeTimerData(o){if(!o)localStorage.removeItem(K.timerRun);else localStorage.setItem(K.timerRun,JSON.stringify(o));}
 function setTimerStatus(msg){const el=document.getElementById('timer-status');if(el)el.textContent=msg;}
@@ -91,7 +90,6 @@ async function showStopwatchExitNotification(){
 document.addEventListener('visibilitychange',()=>{if(document.hidden){const s=readTimerData();if(s?.running){s.accumulatedSec=computeCurrentElapsedSec();s.startedAtTs=Date.now();writeTimerData(s);showStopwatchExitNotification();}}else syncTimerFromClock();});
 window.addEventListener('pageshow',syncTimerFromClock);
 
-// Schedule filter
 const filterWrap=document.getElementById('filter-days');
 const dayFilters=[['all','همه'],[6,'شنبه'],[0,'یکشنبه'],[1,'دوشنبه'],[2,'سه‌شنبه'],[3,'چهارشنبه'],[4,'پنجشنبه'],[5,'جمعه']];
 filterWrap.innerHTML=dayFilters.map(([k,l])=>`<button type="button" class="btn-ghost ${String(state.filterDay)===String(k)?'active':''}" data-fday="${k}">${l}</button>`).join('');
@@ -104,7 +102,6 @@ function renderSchedule(){
 }
 window.delCourse=id=>{const a=currentAccount();if(!a)return;a.courses=a.courses.filter(c=>c.id!==id);persistAccounts();renderSchedule();renderAll();};
 
-// Stats
 document.querySelectorAll('[data-range]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-range]').forEach(x=>x.classList.remove('active'));b.classList.add('active');state.statsRange=b.dataset.range;renderStats();}));
 function renderStats(){
   const acc=currentAccount();if(!acc)return;
@@ -124,7 +121,6 @@ function renderStats(){
   document.getElementById('weekly-bars').innerHTML=bars.map(b=>`<div class="bar-col"><div class="bar-fill" style="height:${Math.max(8,(b.val/maxVal)*100)}%"></div><small style="font-size:10px;color:var(--muted);">${b.label}</small></div>`).join('');
 }
 
-// Backup
 function buildBackupJson(){return JSON.stringify({activeAccountId:state.activeAccountId,accounts:state.accounts},null,2);}
 function refreshBackupBox(msg=''){const ta=document.getElementById('backup-text');if(ta)ta.value=buildBackupJson();if(msg)document.getElementById('backup-status').textContent=msg;}
 document.getElementById('copy-backup-btn').addEventListener('click',async()=>{const t=buildBackupJson();document.getElementById('backup-text').value=t;try{await navigator.clipboard.writeText(t);}catch(_){}document.getElementById('backup-status').textContent='کپی شد.';});
@@ -182,66 +178,3 @@ document.getElementById('notif-btn').addEventListener('click',async()=>{if('Noti
 document.getElementById('force-update-btn').addEventListener('click',async()=>{try{if('caches' in window){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)));}if('serviceWorker' in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));}}catch(_){}location.href=location.pathname;});
 document.getElementById('clear-missed-list-btn').addEventListener('click',()=>{const a=currentAccount();if(!a)return;a.missedAlarms=[];persistAccounts();renderAll();});
 document.getElementById('dismiss-missed-btn').addEventListener('click',()=>document.getElementById('missed-banner').classList.add('hidden'));
-
-// Notebook
-(() => {
-  const NB_KEY='Plan_notebook_v1',NB_LOCK_KEY='Plan_notebook_lock_v1',MONTHS_FA=JALALI_MONTHS;
-  const nbState={notes:[],activeId:null,masterKey:null,filter:'all',recorder:null,stream:null,chunks:[],drawing:false,eraser:false,tempImages:[],tempAudio:''};
-  const enc=new TextEncoder(),dec=new TextDecoder();
-  const bufToB64=buf=>btoa(String.fromCharCode(...new Uint8Array(buf)));
-  const b64ToBuf=b64=>{const bin=atob(b64),out=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i);return out.buffer;};
-  async function deriveKey(pin,saltB64){const salt=saltB64?new Uint8Array(b64ToBuf(saltB64)):crypto.getRandomValues(new Uint8Array(16));const bk=await crypto.subtle.importKey('raw',enc.encode(pin),'PBKDF2',false,['deriveKey']);const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:120000,hash:'SHA-256'},bk,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);return{key,saltB64:bufToB64(salt)};}
-  async function encryptText(plain,key){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(plain));return{iv:bufToB64(iv),ct:bufToB64(ct)};}
-  async function decryptText(payload,key){const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(b64ToBuf(payload.iv))},key,b64ToBuf(payload.ct));return dec.decode(pt);}
-  function loadLockMeta(){try{return JSON.parse(localStorage.getItem(NB_LOCK_KEY)||'null');}catch(err){setLockStatus(`خطا: اطلاعات قفل خراب است (${err?.message||'JSONError'}).`);return null;}}
-  function loadNotesRaw(){try{return JSON.parse(localStorage.getItem(NB_KEY)||'[]');}catch(_){return[];}}
-  function saveNotesRaw(){localStorage.setItem(NB_KEY,JSON.stringify(nbState.notes));}
-  function setStatus(msg){const el=document.getElementById('nb-status');if(el)el.textContent=msg;}
-  function setLockStatus(msg){const el=document.getElementById('nb-lock-status');if(el)el.textContent=msg;setStatus(msg);}
-  function setEditorMode(open){document.getElementById('nb-grid-view').classList.toggle('hidden',open);document.getElementById('nb-editor-view').classList.toggle('hidden',!open);document.getElementById('nb-back-grid-btn').classList.toggle('hidden',!open);}
-  const canvas=document.getElementById('nb-canvas'),ctx=canvas.getContext('2d');ctx.lineCap='round';ctx.lineJoin='round';
-  function clearCanvas(){ctx.fillStyle='#ffffff';ctx.fillRect(0,0,canvas.width,canvas.height);}clearCanvas();
-  function getCanvasPos(e){const r=canvas.getBoundingClientRect(),src=e.touches?e.touches[0]:e;return{x:((src.clientX-r.left)/r.width)*canvas.width,y:((src.clientY-r.top)/r.height)*canvas.height};}
-  canvas.addEventListener('pointerdown',e=>{e.preventDefault();nbState.drawing=true;const p=getCanvasPos(e);ctx.beginPath();ctx.moveTo(p.x,p.y);});
-  canvas.addEventListener('pointermove',e=>{if(!nbState.drawing)return;e.preventDefault();const p=getCanvasPos(e);ctx.strokeStyle=nbState.eraser?'#ffffff':document.getElementById('nb-brush-color').value;ctx.lineWidth=Number(document.getElementById('nb-brush-size').value||4);ctx.lineTo(p.x,p.y);ctx.stroke();});
-  window.addEventListener('pointerup',()=>{nbState.drawing=false;});
-  document.getElementById('nb-eraser-btn').addEventListener('click',e=>{nbState.eraser=!nbState.eraser;e.currentTarget.classList.toggle('active',nbState.eraser);});
-  document.getElementById('nb-clear-canvas-btn').addEventListener('click',clearCanvas);
-  function renderMediaPreview(){const box=document.getElementById('nb-media-preview');const imgs=nbState.tempImages.map((src,i)=>`<div class="item"><img src="${src}" alt="تصویر" style="max-height:90px;border-radius:10px;" /><button class="btn-ghost btn-danger" type="button" onclick="nbRemoveImg(${i})">حذف عکس</button></div>`).join('');const aud=nbState.tempAudio?`<div class="item"><audio controls src="${nbState.tempAudio}" style="max-width:260px;"></audio><button class="btn-ghost btn-danger" type="button" onclick="nbRemoveAudio()">حذف صدا</button></div>`:'';box.innerHTML=imgs+aud;}
-  window.nbRemoveImg=i=>{nbState.tempImages.splice(i,1);renderMediaPreview();};window.nbRemoveAudio=()=>{nbState.tempAudio='';renderMediaPreview();};
-  function attachImageFile(inputEl){inputEl.addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{nbState.tempImages.push(r.result);renderMediaPreview();setStatus('تصویر اضافه شد.');};r.readAsDataURL(f);e.target.value='';});}
-  attachImageFile(document.getElementById('nb-img-gallery'));attachImageFile(document.getElementById('nb-img-camera'));
-  document.getElementById('nb-rec-btn').addEventListener('click',async()=>{if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia||typeof MediaRecorder==='undefined'){setStatus('خطا: ضبط صدا نیازمند HTTPS/localhost است.');return;}try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});nbState.stream=stream;nbState.chunks=[];nbState.recorder=new MediaRecorder(stream);nbState.recorder.ondataavailable=ev=>{if(ev.data?.size>0)nbState.chunks.push(ev.data);};nbState.recorder.onstop=()=>{const b=new Blob(nbState.chunks,{type:nbState.recorder?.mimeType||'audio/webm'});const r=new FileReader();r.onload=()=>{nbState.tempAudio=r.result;renderMediaPreview();setStatus('ضبط صدا آماده شد.');};r.readAsDataURL(b);nbState.stream?.getTracks().forEach(t=>t.stop());};nbState.recorder.start();document.getElementById('nb-rec-btn').disabled=true;document.getElementById('nb-stop-btn').disabled=false;setStatus('در حال ضبط صدا...');}catch(err){setStatus(`خطا در میکروفون (${err?.name||'Error'}).`);}});
-  document.getElementById('nb-stop-btn').addEventListener('click',()=>{if(nbState.recorder&&nbState.recorder.state!=='inactive')nbState.recorder.stop();document.getElementById('nb-rec-btn').disabled=false;document.getElementById('nb-stop-btn').disabled=true;});
-  function monthLabelOf(n){const d=new Date(n.createdAt||Number(n.id)||Date.now());const p=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{year:'numeric',month:'numeric'}).formatToParts(d);const m=Number(toAsciiDigits(p.find(x=>x.type==='month')?.value||'1'));const y=toAsciiDigits(p.find(x=>x.type==='year')?.value||'');return`${MONTHS_FA[(m-1+12)%12]} ${y}`;}
-  function renderGrid(){const q=(document.getElementById('nb-search').value||'').trim().toLowerCase();const list=nbState.notes.filter(n=>{if(nbState.filter==='locked'&&!n.locked)return false;if(!q)return true;return(n.title||'').toLowerCase().includes(q)||(n.body||'').toLowerCase().includes(q);});const c=document.getElementById('nb-grid-container');if(!list.length){c.innerHTML='<div class="jalali-box" style="text-align:center;color:var(--muted);">هنوز یادداشتی نیست.</div>';return;}const groups=new Map();for(const n of list){const g=monthLabelOf(n);if(!groups.has(g))groups.set(g,[]);groups.get(g).push(n);}c.innerHTML=[...groups.entries()].map(([month,items])=>`<div class="nb-month-title">${month}</div><div class="nb-grid">${items.map(n=>{const hasImg=Array.isArray(n.images)&&n.images.length>0;const thumb=hasImg?`<img class="nb-tile-thumb" src="${n.images[0]}" alt="" />`:'';const preview=n.locked?'🔒 رمزنگاری‌شده':(n.body||'بدون متن');const badges=[n.locked?'<span class="nb-mini-badge">رمزدار</span>':'',hasImg?`<span class="nb-mini-badge">${n.images.length} عکس</span>`:'',n.audio?'<span class="nb-mini-badge">صدا</span>':''].filter(Boolean).join('');return`<div class="nb-tile-wrap"><button type="button" class="nb-tile ${n.id===nbState.activeId?'active':''}" onclick="nbOpenNote('${n.id}')"><div>${thumb}<div class="nb-tile-body">${preview}</div></div><div class="nb-tile-badges">${badges}</div></button><div class="nb-tile-caption"><strong>${n.title||'بدون عنوان'}</strong><small>${n.dateFa||''}</small></div></div>`;}).join('')}</div>`).join('');}
-  window.nbOpenNote=async id=>{const n=nbState.notes.find(x=>x.id===id);if(!n)return;nbState.activeId=n.id;document.getElementById('nb-title').value=n.title||'';document.getElementById('nb-item-lock').checked=Boolean(n.locked);if(n.locked&&n.cipher){if(!nbState.masterKey){document.getElementById('nb-workspace').classList.add('hidden');document.getElementById('nb-unlock-box').classList.remove('hidden');setLockStatus('رمز عبور را وارد کن.');return;}try{const p=JSON.parse(await decryptText(n.cipher,nbState.masterKey));document.getElementById('nb-body').value=p.body||'';nbState.tempImages=p.images||[];nbState.tempAudio=p.audio||'';clearCanvas();if(p.drawing){const img=new Image();img.onload=()=>ctx.drawImage(img,0,0);img.src=p.drawing;}}catch(err){setStatus(`خطا در باز کردن یادداشت: ${err?.name||'Error'}`);return;}}else{document.getElementById('nb-body').value=n.body||'';nbState.tempImages=[...(n.images||[])];nbState.tempAudio=n.audio||'';clearCanvas();if(n.drawing){const img=new Image();img.onload=()=>ctx.drawImage(img,0,0);img.src=n.drawing;}}renderMediaPreview();setEditorMode(true);};
-  document.getElementById('nb-fab-add').addEventListener('click',()=>{nbState.activeId=null;document.getElementById('nb-title').value='';document.getElementById('nb-body').value='';document.getElementById('nb-item-lock').checked=false;nbState.tempImages=[];nbState.tempAudio='';clearCanvas();renderMediaPreview();setStatus('');setEditorMode(true);});
-  document.getElementById('nb-back-grid-btn').addEventListener('click',()=>{setEditorMode(false);renderGrid();});
-  document.getElementById('nb-save-btn').addEventListener('click',async()=>{const title=document.getElementById('nb-title').value.trim()||'یادداشت جدید',body=document.getElementById('nb-body').value,locked=document.getElementById('nb-item-lock').checked,drawing=canvas.toDataURL('image/png'),now=new Date(),ex=nbState.notes.find(x=>x.id===nbState.activeId);const item={id:nbState.activeId||String(now.getTime()),createdAt:ex?.createdAt||now.getTime(),title,dateFa:ex?.dateFa||now.toLocaleDateString('fa-IR'),locked};if(locked){if(!window.isSecureContext||!crypto?.subtle){setStatus('خطا: Web Crypto فقط در HTTPS/localhost فعال است.');return;}if(!nbState.masterKey){const pin=prompt('رمز جدید قفل:');if(!pin)return;const d=await deriveKey(pin);nbState.masterKey=d.key;localStorage.setItem(NB_LOCK_KEY,JSON.stringify({saltB64:d.saltB64}));}item.cipher=await encryptText(JSON.stringify({body,images:nbState.tempImages,audio:nbState.tempAudio,drawing}),nbState.masterKey);}else{item.body=body;item.images=[...nbState.tempImages];item.audio=nbState.tempAudio;item.drawing=drawing;}const i=nbState.notes.findIndex(x=>x.id===item.id);if(i>=0)nbState.notes[i]=item;else nbState.notes.unshift(item);nbState.activeId=item.id;saveNotesRaw();setEditorMode(false);renderGrid();});
-  document.getElementById('nb-delete-btn').addEventListener('click',()=>{if(!nbState.activeId){setEditorMode(false);return;}nbState.notes=nbState.notes.filter(x=>x.id!==nbState.activeId);nbState.activeId=null;saveNotesRaw();setEditorMode(false);renderGrid();});
-  document.getElementById('nb-lock-toggle-btn').addEventListener('click',async()=>{const meta=loadLockMeta();if(!meta){const pin=prompt('رمز دفترچه را تعیین کن:');if(!pin)return;const d=await deriveKey(pin);localStorage.setItem(NB_LOCK_KEY,JSON.stringify({saltB64:d.saltB64}));nbState.masterKey=d.key;setStatus('رمز ثبت شد.');return;}nbState.masterKey=null;setLockStatus('');document.getElementById('nb-workspace').classList.add('hidden');document.getElementById('nb-unlock-box').classList.remove('hidden');});
-  async function resetPin(){const c=prompt('رمز تایید:');if(c===null)return;if(String(c).trim()!=='1234'){setLockStatus('خطا: رمز تایید باید 1234 باشد.');return;}const p=prompt('رمز جدید:');if(!p?.trim())return;const d=await deriveKey(p.trim());localStorage.setItem(NB_LOCK_KEY,JSON.stringify({saltB64:d.saltB64}));nbState.masterKey=d.key;document.getElementById('nb-unlock-box').classList.add('hidden');document.getElementById('nb-workspace').classList.remove('hidden');renderGrid();setStatus('رمز جدید ثبت شد.');}
-  document.getElementById('nb-reset-pin-btn').addEventListener('click',resetPin);document.getElementById('nb-reset-pin-top-btn').addEventListener('click',resetPin);
-  document.getElementById('nb-unlock-btn').addEventListener('click',async()=>{const pin=document.getElementById('nb-unlock-pin').value,meta=loadLockMeta();if(!pin||!meta?.saltB64){setLockStatus('خطا: رمز یا salt موجود نیست.');return;}try{const d=await deriveKey(pin,meta.saltB64);const first=nbState.notes.find(n=>n.locked&&n.cipher);if(first)await decryptText(first.cipher,d.key);nbState.masterKey=d.key;document.getElementById('nb-unlock-pin').value='';setLockStatus('');document.getElementById('nb-unlock-box').classList.add('hidden');document.getElementById('nb-workspace').classList.remove('hidden');renderGrid();if(nbState.activeId)nbOpenNote(nbState.activeId);}catch(e){setLockStatus(`خطا: رمز اشتباه است (${e?.name||'Error'}).`);}});
-  document.getElementById('nb-filter-all').addEventListener('click',e=>{nbState.filter='all';e.currentTarget.classList.add('active');document.getElementById('nb-filter-locked').classList.remove('active');renderGrid();});
-  document.getElementById('nb-filter-locked').addEventListener('click',e=>{nbState.filter='locked';e.currentTarget.classList.add('active');document.getElementById('nb-filter-all').classList.remove('active');renderGrid();});
-  document.getElementById('nb-search').addEventListener('input',renderGrid);
-  nbState.notes=loadNotesRaw();setEditorMode(false);renderGrid();
-})();
-
-// Controlled PWA Update (Yes / No)
-let waitingSW=null,reloading=false;
-document.getElementById('update-decline-btn')?.addEventListener('click',()=>document.getElementById('update-banner')?.classList.add('hidden'));
-document.getElementById('update-accept-btn')?.addEventListener('click',()=>{document.getElementById('update-banner')?.classList.add('hidden');waitingSW?waitingSW.postMessage({type:'SKIP_WAITING'}):location.reload();});
-if('serviceWorker' in navigator){
-  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!reloading){reloading=true;location.reload();}});
-  navigator.serviceWorker.register('./sw.js').then(reg=>{
-    if(reg.waiting){waitingSW=reg.waiting;document.getElementById('update-banner')?.classList.remove('hidden');}
-    reg.addEventListener('updatefound',()=>{const nw=reg.installing;nw?.addEventListener('statechange',()=>{if(nw.state==='installed'&&navigator.serviceWorker.controller){waitingSW=reg.waiting||nw;document.getElementById('update-banner')?.classList.remove('hidden');}});});
-  }).catch(()=>{});
-}
-
-renderAll();
-if(readTimerData()?.running)startTimerLoop();
-syncTimerFromClock();
