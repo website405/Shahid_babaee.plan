@@ -14,7 +14,7 @@
   <style>
     :root {
       --bg-1: #f6f8ff; --bg-2: #fdf6fb; --orb-1: #b8f2dc; --orb-2: #ffd6e0; --orb-3: #d8ccff;
-      --accent: #5ec4a0; --accent-2: #8ce0c2; --accent-glow: rgba(94, 196, 160, 0.32); --accent-soft: rgba(94, 196, 160, 0.16);
+      --accent: #5ec4a0; --accent-2: #8ce0c2; --accent-soft: rgba(94, 196, 160, 0.16);
       --pastel-lav: #a78bfa; --pastel-peach: #f9a875; --glass: rgba(255, 255, 255, 0.62); --glass-strong: rgba(255, 255, 255, 0.82);
       --glass-border: rgba(255, 255, 255, 0.78); --card-shadow: 0 18px 44px rgba(110, 125, 160, 0.16); --text: #222938; --muted: #647087;
       --input-bg: rgba(255, 255, 255, 0.78); --tile-bg: rgba(255, 255, 255, 0.52); --danger: #e15b64; --danger-soft: rgba(225, 91, 100, 0.12);
@@ -22,7 +22,7 @@
     }
     body[data-theme="dark"] {
       --bg-1: #161822; --bg-2: #1f2230; --orb-1: rgba(110, 212, 178, 0.34); --orb-2: rgba(244, 166, 190, 0.28); --orb-3: rgba(167, 139, 250, 0.28);
-      --accent: #7fd8b8; --accent-2: #a8e8d1; --accent-glow: rgba(127, 216, 184, 0.3); --accent-soft: rgba(127, 216, 184, 0.16);
+      --accent: #7fd8b8; --accent-soft: rgba(127, 216, 184, 0.16);
       --pastel-lav: #c4b5fd; --pastel-peach: #fbc49d; --glass: rgba(34, 38, 54, 0.62); --glass-strong: rgba(42, 47, 66, 0.82);
       --glass-border: rgba(255, 255, 255, 0.12); --card-shadow: 0 22px 50px rgba(0, 0, 0, 0.35); --text: #eef1f8; --muted: #a4adc4;
       --input-bg: rgba(22, 25, 36, 0.68); --tile-bg: rgba(255, 255, 255, 0.05); --danger: #ff8c94; --danger-soft: rgba(255, 140, 148, 0.14);
@@ -62,11 +62,11 @@
     .ring-wrap { position: relative; width: 122px; height: 122px; margin: 0 auto; display: grid; place-items: center; }
     .ring-wrap svg { transform: rotate(-90deg); width: 122px; height: 122px; }
     .ring-bg { fill: none; stroke: rgba(120, 130, 155, 0.2); stroke-width: 10; }
-    .ring-fg { fill: none; stroke: var(--accent); stroke-width: 10; stroke-linecap: round; }
+    .ring-fg { fill: none; stroke: var(--accent); stroke-width: 10; stroke-linecap: round; transition: stroke-dashoffset 0.35s ease; }
     .ring-label { position: absolute; text-align: center; }
     .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
     @media (max-width: 720px) { .kpi-row { grid-template-columns: repeat(2, 1fr); } }
-    .kpi { padding: 14px; border-radius: 16px; background: var(--tile-bg); border: 1px solid var(--glass-border); }
+    .kpi { padding: 14px; border-radius: 16px; background: var(--tile-bg); border: 1px solid var(--glass-border); display: flex; flex-direction: column; gap: 4px; }
     .quote-banner { margin-top: 14px; padding: 14px 16px; border-radius: 16px; background: var(--tile-bg); border-right: 4px solid var(--pastel-lav); display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; }
     button { border: none; cursor: pointer; font-family: inherit; }
     .btn { padding: 10px 16px; border-radius: 13px; font-weight: 700; font-size: 13px; color: #fff; background: linear-gradient(135deg, var(--accent), var(--pastel-lav)); }
@@ -85,7 +85,6 @@
     .alarm-time-big { font-size: 26px; font-weight: 900; font-variant-numeric: tabular-nums; }
     .switch-btn { padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 800; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); }
     .switch-btn.off { background: var(--tile-bg); color: var(--muted); border-color: var(--glass-border); }
-    .session-card { padding: 14px 16px; border-radius: 16px; background: var(--tile-bg); border: 1px solid var(--glass-border); display: flex; flex-direction: column; gap: 8px; }
     .timer-display { font-size: 54px; font-weight: 900; text-align: center; letter-spacing: 2px; margin: 14px 0; font-variant-numeric: tabular-nums; }
     .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
     .seg button { padding: 9px; border-radius: 12px; font-size: 12px; font-weight: 700; background: var(--tile-bg); color: var(--muted); border: 1px solid var(--glass-border); }
@@ -123,7 +122,7 @@
           <div><h1 id="welcome-text">سلام!</h1><p id="today-date"></p></div>
         </div>
         <div class="header-pills">
-          <button id="quick-theme-btn" class="theme-toggle">🌙 دارک</button>
+          <button id="quick-theme-btn" class="theme-toggle" type="button">🌙 دارک</button>
           <span class="pill peach" id="streak-pill">🔥 ۰ روز</span>
           <span class="pill" id="level-pill">⚡ سطح ۱</span>
         </div>
@@ -132,8 +131,8 @@
       <div id="missed-banner" class="glass missed-banner hidden">
         <div><strong id="missed-title"></strong><small id="missed-details"></small></div>
         <div style="display:flex;gap:6px;">
-          <button class="btn" onclick="switchTab('view-alarms', 3)">مشاهده آلارم‌ها</button>
-          <button id="dismiss-missed-btn" class="btn-ghost btn-danger">متوجه شدم</button>
+          <button class="btn" type="button" onclick="switchTab('view-alarms', 3)">مشاهده آلارم‌ها</button>
+          <button id="dismiss-missed-btn" class="btn-ghost btn-danger" type="button">متوجه شدم</button>
         </div>
       </div>
 
@@ -145,8 +144,8 @@
               <h2 id="suggestion-subject" style="margin:6px 0;">هنوز درسی ثبت نشده</h2>
               <p id="suggestion-tip" style="font-size:13px;color:var(--muted);"></p>
               <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
-                <button class="btn" onclick="startSuggestedFocus()">شروع فوری این درس</button>
-                <button class="btn-ghost" onclick="switchTab('view-schedule', 1)">مدیریت برنامه</button>
+                <button class="btn" type="button" onclick="startSuggestedFocus()">شروع فوری این درس</button>
+                <button class="btn-ghost" type="button" onclick="switchTab('view-schedule', 1)">مدیریت برنامه</button>
               </div>
             </div>
             <div class="ring-wrap">
@@ -160,12 +159,12 @@
             <div class="kpi"><span>تسک‌های انجام‌شده</span><strong id="kpi-tasks">0/0</strong></div>
             <div class="kpi"><span>امتیاز XP</span><strong id="kpi-xp">0</strong></div>
           </div>
-          <div class="quote-banner"><span id="quote-text"></span><button class="btn-ghost" onclick="nextQuote()">جمله جدید</button></div>
+          <div class="quote-banner"><span id="quote-text"></span><button class="btn-ghost" type="button" onclick="nextQuote()">جمله جدید</button></div>
         </div>
         <div class="grid-2">
           <div class="glass card">
             <div class="card-head"><h3>چک‌لیست تثبیت امروز</h3><span class="pill" id="task-count-pill">0</span></div>
-            <div style="display:flex;gap:8px;margin-bottom:10px;"><input id="task-input" type="text" placeholder="مثلاً: حل ۵ تست" /><button id="add-task-btn" class="btn">+</button></div>
+            <div style="display:flex;gap:8px;margin-bottom:10px;"><input id="task-input" type="text" placeholder="مثلاً: حل ۵ تست" /><button id="add-task-btn" class="btn" type="button">+</button></div>
             <div id="task-list" class="list"></div>
           </div>
           <div class="glass card">
@@ -183,7 +182,7 @@
             <select id="day-select"><option value="6">شنبه</option><option value="0">یکشنبه</option><option value="1">دوشنبه</option><option value="2">سه‌شنبه</option><option value="3">چهارشنبه</option><option value="4">پنجشنبه</option><option value="5">جمعه</option></select>
             <select id="priority-select"><option value="3">اهمیت بالا (۴ ساعت)</option><option value="2">اهمیت متوسط (۲ ساعت)</option><option value="1">اهمیت کم (۱ ساعت)</option></select>
           </div>
-          <div style="display:flex;gap:8px;margin-bottom:12px;"><input id="subject-input" type="text" placeholder="نام درس" /><button id="add-course-btn" class="btn">افزودن درس</button></div>
+          <div style="display:flex;gap:8px;margin-bottom:12px;"><input id="subject-input" type="text" placeholder="نام درس" /><button id="add-course-btn" class="btn" type="button">افزودن درس</button></div>
           <div id="schedule-list" class="list"></div>
         </div>
       </section>
@@ -191,11 +190,17 @@
       <section id="view-focus" class="view">
         <div class="glass card">
           <div class="card-head"><h3>اتاق تمرکز عمیق</h3><select id="focus-subject-select" style="max-width:230px;"></select></div>
-          <div class="seg"><button id="mode-stopwatch" class="active">کرنومتر</button><button id="mode-pomodoro">پومودورو (۲۵م)</button><button id="mode-deep">بلوک (۶۰م)</button></div>
+          <div class="seg">
+            <button id="mode-stopwatch" class="active" type="button">کرنومتر</button>
+            <button id="mode-pomodoro" type="button">پومودورو (۲۵م)</button>
+            <button id="mode-deep" type="button">بلوک (۶۰م)</button>
+          </div>
           <div class="timer-display" id="timer-display">00:00:00</div>
           <div class="timer-sub" id="timer-bg-status" style="text-align:center;font-size:12px;color:var(--muted);margin-bottom:10px;">در حالت آماده</div>
           <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:14px;">
-            <button id="timer-start" class="btn">شروع جلسه</button><button id="timer-pause" class="btn-ghost">توقف و ثبت جلسه</button><button id="timer-reset" class="btn-ghost btn-danger">ریست</button>
+            <button id="timer-start" class="btn" type="button">شروع جلسه</button>
+            <button id="timer-pause" class="btn-ghost" type="button">توقف و ثبت جلسه</button>
+            <button id="timer-reset" class="btn-ghost btn-danger" type="button">ریست</button>
           </div>
           <textarea id="session-note-input" placeholder="یادداشت مخصوص همین جلسه..."></textarea>
         </div>
@@ -221,10 +226,10 @@
           <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;margin-bottom:12px;">
             <input id="alarm-silent" type="checkbox" style="width:auto;" /><span>اعلان بی‌صدا (فقط ویبره و نمایش نوت)</span>
           </label>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;"><button id="add-alarm-btn" class="btn">ساخت آلارم</button><button id="test-alarm-btn" class="btn-ghost">تست ویبره و صدا</button></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;"><button id="add-alarm-btn" class="btn" type="button">ساخت آلارم</button><button id="test-alarm-btn" class="btn-ghost" type="button">تست ویبره و صدا</button></div>
         </div>
         <div class="glass card"><div class="card-head"><h3>آلارم‌های ثبت‌شده</h3><span class="pill" id="alarm-count-pill">0</span></div><div id="alarm-list" class="list"></div></div>
-        <div class="glass card"><div class="card-head"><h3>آلارم‌های از دست‌رفته</h3><button id="clear-missed-list-btn" class="btn-ghost btn-danger">پاک کردن</button></div><div id="missed-alarms-list" class="list"></div></div>
+        <div class="glass card"><div class="card-head"><h3>آلارم‌های از دست‌رفته</h3><button id="clear-missed-list-btn" class="btn-ghost btn-danger" type="button">پاک کردن</button></div><div id="missed-alarms-list" class="list"></div></div>
       </section>
 
       <section id="view-notebook" class="view">
@@ -284,8 +289,10 @@
         <div class="glass card">
           <div class="card-head"><h3>آمار دقیق مطالعه</h3><span class="pill" id="stats-range-badge">۱ روز اخیر</span></div>
           <div class="grid-4" style="margin-bottom:14px;">
-            <button class="btn-ghost active" data-range="1d">۱ روز</button><button class="btn-ghost" data-range="1m">۱ ماه</button>
-            <button class="btn-ghost" data-range="3m">۳ ماه</button><button class="btn-ghost" data-range="1y">۱ سال اخیر</button>
+            <button class="btn-ghost active" type="button" data-range="1d">۱ روز</button>
+            <button class="btn-ghost" type="button" data-range="1m">۱ ماه</button>
+            <button class="btn-ghost" type="button" data-range="3m">۳ ماه</button>
+            <button class="btn-ghost" type="button" data-range="1y">۱ سال اخیر</button>
           </div>
           <div class="bars" id="weekly-bars"></div>
           <div class="kpi-row">
@@ -303,21 +310,23 @@
           <div class="grid-3" style="margin-bottom:12px;">
             <input id="new-account-name" type="text" placeholder="نام حساب جدید" maxlength="40" />
             <input id="new-account-goal" type="number" min="1" max="8" value="4" />
-            <button id="add-account-btn" class="btn">+ افزودن حساب</button>
+            <button id="add-account-btn" class="btn" type="button">+ افزودن حساب</button>
           </div>
           <div id="accounts-list" class="list"></div>
         </div>
         <div class="glass card">
           <div class="card-head"><h3>تنظیمات و تم</h3><span class="pill">Plan</span></div>
-          <div class="item"><div><strong>تم ظاهری</strong></div><div style="display:flex;gap:6px;"><button class="btn-ghost" onclick="setTheme('light')">☀️ لایت</button><button class="btn-ghost" onclick="setTheme('dark')">🌙 دارک</button></div></div>
+          <div class="item"><div><strong>تم ظاهری</strong></div><div style="display:flex;gap:6px;"><button class="btn-ghost" type="button" onclick="setTheme('light')">☀️ لایت</button><button class="btn-ghost" type="button" onclick="setTheme('dark')">🌙 دارک</button></div></div>
           <div class="item" style="margin-top:8px;"><div><strong>استایل آیکون</strong><br><small id="icon-style-status"></small></div><div style="display:flex;gap:6px;"><button type="button" class="btn-ghost" data-icon-style="dark">تیره</button><button type="button" class="btn-ghost" data-icon-style="light">روشن</button></div></div>
           <div class="item" style="margin-top:8px;"><div><strong>به‌روزرسانی و پاک‌سازی کش</strong><br><small>اطلاعاتت پاک نمی‌شود</small></div><button id="force-update-btn" type="button" class="btn-ghost">آپدیت و رفرش</button></div>
-          <div class="item" style="margin-top:8px;"><div><strong>نوتیفیکیشن</strong><br><small id="notif-status"></small></div><button id="notif-btn" class="btn-ghost">فعال‌سازی</button></div>
+          <div class="item" style="margin-top:8px;"><div><strong>نوتیفیکیشن</strong><br><small id="notif-status"></small></div><button id="notif-btn" type="button" class="btn-ghost">فعال‌سازی</button></div>
           <div class="item" style="margin-top:8px;flex-wrap:wrap;">
             <div><strong>بکاپ</strong></div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button id="export-btn" class="btn-ghost">دانلود بکاپ</button><button id="copy-backup-btn" class="btn-ghost">کپی متن</button>
-              <button id="restore-backup-btn" class="btn">بارگذاری</button><button id="logout-btn" class="btn-ghost btn-danger">خروج</button>
+              <button id="export-btn" class="btn-ghost" type="button">دانلود بکاپ</button>
+              <button id="copy-backup-btn" class="btn-ghost" type="button">کپی متن</button>
+              <button id="restore-backup-btn" class="btn" type="button">بارگذاری</button>
+              <button id="logout-btn" class="btn-ghost btn-danger" type="button">خروج</button>
             </div>
           </div>
           <div class="backup-box"><textarea id="backup-text"></textarea><div id="backup-status" class="backup-status"></div></div>
@@ -329,27 +338,28 @@
   <nav id="dock-wrap" class="dock-wrap hidden">
     <div class="glass-dock">
       <div class="dock-indicator" id="dock-indicator"></div>
-      <button class="dock-item active" data-target="view-home" data-index="0"><svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg><span>خانه</span></button>
-      <button class="dock-item" data-target="view-schedule" data-index="1"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg><span>برنامه</span></button>
-      <button class="dock-item" data-target="view-focus" data-index="2"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><span>تمرکز</span></button>
-      <button class="dock-item" data-target="view-alarms" data-index="3"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/></svg><span>آلارم</span></button>
-      <button class="dock-item" data-target="view-notebook" data-index="4"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>دفترچه</span></button>
-      <button class="dock-item" data-target="view-stats" data-index="5"><svg viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V8M17 16v-3"/></svg><span>آمار</span></button>
-      <button class="dock-item" data-target="view-settings" data-index="6"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/></svg><span>تنظیمات</span></button>
+      <button class="dock-item active" type="button" data-target="view-home" data-index="0"><svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg><span>خانه</span></button>
+      <button class="dock-item" type="button" data-target="view-schedule" data-index="1"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg><span>برنامه</span></button>
+      <button class="dock-item" type="button" data-target="view-focus" data-index="2"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><span>تمرکز</span></button>
+      <button class="dock-item" type="button" data-target="view-alarms" data-index="3"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/></svg><span>آلارم</span></button>
+      <button class="dock-item" type="button" data-target="view-notebook" data-index="4"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>دفترچه</span></button>
+      <button class="dock-item" type="button" data-target="view-stats" data-index="5"><svg viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V8M17 16v-3"/></svg><span>آمار</span></button>
+      <button class="dock-item" type="button" data-target="view-settings" data-index="6"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/></svg><span>تنظیمات</span></button>
     </div>
   </nav>
 
   <script>
     const CORE_SUBJECTS = ['ریاضی','علوم','فارسی','نگارش و ادبیات','مطالعات اجتماعی','عربی','زبان انگلیسی','تفکر و سواد رسانه‌ای','کار و فناوری'];
     const JALALI_MONTHS = ['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
-    const K = { accounts:'Plan_v8_accounts', activeAccountId:'Plan_v8_active_account', timerRun:'Plan_v9_timer_run', lastSeenTs:'Plan_v4_last_seen_ts', theme:'Plan_pastel_theme', lastAlarmFire:'Plan_v4_last_alarm_fire', iconStyle:'Plan_icon_style' };
+    const K = { accounts:'Plan_v8_accounts', activeAccountId:'Plan_v8_active_account', timerRun:'Plan_v9_timer_run', theme:'Plan_pastel_theme', iconStyle:'Plan_icon_style' };
     const ICON_PATHS = { dark:{src:'./darkplan.jpg',label:'تیره (darkplan.jpg)'}, light:{src:'./lightplan.jpg',label:'روشن (lightplan.jpg)'} };
     const DAYS = { 6:'شنبه',0:'یکشنبه',1:'دوشنبه',2:'سه‌شنبه',3:'چهارشنبه',4:'پنجشنبه',5:'جمعه' };
     const QUOTES = ['یک ساعت تمرکز واقعی از سه ساعت ورق زدن بی‌هدف باارزش‌تر است.','استمرار کوچک هر روز، نتیجه بزرگی که در شب امتحان می‌خواهی می‌سازد.'];
     const todayKey = () => new Date().toISOString().slice(0,10);
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 
     function createEmptyAccount(id,name,goalHours=4){return{id,name,goalHours:Math.max(1,Math.min(8,Number(goalHours)||4)),courses:[],tasks:[],note:'',history:{},sessionsLog:[],alarms:[],missedAlarms:[],streak:0,lastStudyDay:''};}
-    function loadAccounts(){let list=JSON.parse(localStorage.getItem(K.accounts)||'null');if(!Array.isArray(list))list=[];return list;}
+    function loadAccounts(){try{const list=JSON.parse(localStorage.getItem(K.accounts)||'null');return Array.isArray(list)?list:[];}catch(_){return [];}}
     function toAsciiDigits(str){const m={'۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9'};return String(str).replace(/[۰-۹]/g,c=>m[c]??c);}
     function getJalaliParts(d){const p=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{year:'numeric',month:'numeric',day:'numeric'}).formatToParts(d);const jy=Number(toAsciiDigits(p.find(x=>x.type==='year')?.value||'1405'));const jm=Number(toAsciiDigits(p.find(x=>x.type==='month')?.value||'1'));const jd=Number(toAsciiDigits(p.find(x=>x.type==='day')?.value||'1'));return{jy,jm,jd,key:`${jy}-${String(jm).padStart(2,'0')}-${String(jd).padStart(2,'0')}`};}
     function initJalaliPicker(){const nowJ=getJalaliParts(new Date()),ySel=document.getElementById('jalali-year'),mSel=document.getElementById('jalali-month'),dSel=document.getElementById('jalali-day');ySel.innerHTML=[nowJ.jy,nowJ.jy+1,nowJ.jy+2].map(y=>`<option value="${y}">${y}</option>`).join('');mSel.innerHTML=JALALI_MONTHS.map((n,i)=>`<option value="${i+1}">${n}</option>`).join('');function fill(){const m=Number(mSel.value),y=Number(ySel.value),leap=((y+38)*31)%128<31,maxD=m<=6?31:(m<=11?30:(leap?30:29));dSel.innerHTML=Array.from({length:maxD},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('');dSel.value=String(Math.min(Number(dSel.value||nowJ.jd),maxD));}ySel.value=String(nowJ.jy);mSel.value=String(nowJ.jm);fill();dSel.value=String(nowJ.jd);ySel.addEventListener('change',fill);mSel.addEventListener('change',fill);document.getElementById('set-today-jalali').addEventListener('click',()=>{const t=getJalaliParts(new Date());ySel.value=String(t.jy);mSel.value=String(t.jm);fill();dSel.value=String(t.jd);});}
@@ -358,28 +368,90 @@
     const accounts=loadAccounts(),savedActive=localStorage.getItem(K.activeAccountId),activeAcc=accounts.find(a=>a.id===savedActive)||accounts[0]||null;
     const state={accounts,activeAccountId:activeAcc?activeAcc.id:'',theme:localStorage.getItem(K.theme)||'light',iconStyle:localStorage.getItem(K.iconStyle)||'dark',statsRange:'1d',filterDay:'all',quoteIdx:0,mode:'stopwatch',running:false,seconds:0,runElapsed:0,interval:null};
     function currentAccount(){return state.accounts.find(a=>a.id===state.activeAccountId)||null;}
-    function persistAccounts(){localStorage.setItem(K.accounts,JSON.stringify(state.accounts));if(state.activeAccountId)localStorage.setItem(K.activeAccountId,state.activeAccountId);else localStorage.removeItem(K.activeAccountId);}
+    function persistAccounts(){try{localStorage.setItem(K.accounts,JSON.stringify(state.accounts));if(state.activeAccountId)localStorage.setItem(K.activeAccountId,state.activeAccountId);else localStorage.removeItem(K.activeAccountId);}catch(_){}}
     function applyIconStyle(k){const key=ICON_PATHS[k]?k:'dark';state.iconStyle=key;localStorage.setItem(K.iconStyle,key);document.querySelectorAll('.logo img').forEach(img=>img.src=ICON_PATHS[key].src);const el=document.getElementById('icon-style-status');if(el)el.textContent=ICON_PATHS[key].label;}
     document.querySelectorAll('[data-icon-style]').forEach(b=>b.addEventListener('click',()=>applyIconStyle(b.dataset.iconStyle)));
     function applyTheme(t){state.theme=t==='dark'?'dark':'light';document.body.setAttribute('data-theme',state.theme);localStorage.setItem(K.theme,state.theme);document.getElementById('quick-theme-btn').textContent=state.theme==='light'?'🌙 دارک':'☀️ لایت';}
     window.setTheme=applyTheme;document.getElementById('quick-theme-btn').addEventListener('click',()=>applyTheme(state.theme==='light'?'dark':'light'));applyTheme(state.theme);applyIconStyle(state.iconStyle);
 
-    function switchTab(id,idx){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id)?.classList.add('active');const items=[...document.querySelectorAll('.dock-item')];const btn=items.find(b=>b.dataset.target===id)||items[idx];const i=btn?Number(btn.dataset.index):0;items.forEach(b=>b.classList.remove('active'));btn?.classList.add('active');document.getElementById('dock-indicator').style.transform=`translateX(-${i*100}%)`;if(id==='view-settings')refreshBackupBox();}
+    function switchTab(id,idx){
+      document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+      document.getElementById(id)?.classList.add('active');
+      const items=[...document.querySelectorAll('.dock-item')];
+      const btn=items.find(b=>b.dataset.target===id)||items[idx];
+      const i=btn?Number(btn.dataset.index):0;
+      items.forEach(b=>b.classList.remove('active'));
+      btn?.classList.add('active');
+      const ind=document.getElementById('dock-indicator');
+      if(ind)ind.style.transform=`translateX(-${i*100}%)`;
+      if(id==='view-settings')refreshBackupBox();
+      if(id==='view-stats')renderStats();
+    }
     window.switchTab=switchTab;document.querySelectorAll('.dock-item').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.target,Number(b.dataset.index))));
     function fmtSecSmart(s){s=Math.max(0,Math.floor(s));if(s<60)return`${s} ثانیه`;const m=Math.floor(s/60);return s<3600?`${m} دقیقه`:`${Math.floor(s/3600)} ساعت و ${m%60} دقیقه`;}
     function nextQuote(){state.quoteIdx=(state.quoteIdx+1)%QUOTES.length;document.getElementById('quote-text').textContent=QUOTES[state.quoteIdx];}
+
+    function setTimerMode(mode){
+      state.mode=mode;
+      ['stopwatch','pomodoro','deep'].forEach(m=>document.getElementById('mode-'+m)?.classList.toggle('active',m===mode));
+      if(!state.running){
+        state.seconds=mode==='pomodoro'?1500:mode==='deep'?3600:0;
+        document.getElementById('timer-display').textContent=fmtClock(state.seconds);
+        document.getElementById('timer-bg-status').textContent=mode==='stopwatch'?'کرنومتر آماده':mode==='pomodoro'?'پومودورو ۲۵ دقیقه':'بلوک ۶۰ دقیقه';
+      }
+    }
+    document.getElementById('mode-stopwatch').addEventListener('click',()=>setTimerMode('stopwatch'));
+    document.getElementById('mode-pomodoro').addEventListener('click',()=>setTimerMode('pomodoro'));
+    document.getElementById('mode-deep').addEventListener('click',()=>setTimerMode('deep'));
+
     function readSavedTimer(){try{return JSON.parse(localStorage.getItem(K.timerRun)||'null');}catch(_){return null;}}
     function writeSavedTimer(o){if(!o)localStorage.removeItem(K.timerRun);else localStorage.setItem(K.timerRun,JSON.stringify(o));}
     function fmtClock(s){s=Math.max(0,Math.floor(s));return`${String(Math.floor(s/3600)).padStart(2,'0')}:${String(Math.floor((s%3600)/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;}
-    function syncTimerFromClock(){const saved=readSavedTimer();if(!saved||!saved.running){state.running=false;document.getElementById('timer-display').textContent=fmtClock(state.seconds);return;}const now=Date.now();state.running=true;state.mode=saved.mode||'stopwatch';if(state.mode==='stopwatch'){state.runElapsed=Math.floor((now-saved.startedAtTs)/1000);document.getElementById('timer-display').textContent=fmtClock(state.runElapsed);}else{const rem=Math.max(0,Math.ceil((saved.targetEndTs-now)/1000));state.runElapsed=Math.max(0,(saved.totalPlanned||1500)-rem);document.getElementById('timer-display').textContent=fmtClock(rem);if(rem<=0)stopTimer(true);}}
+    function syncTimerFromClock(){
+      const saved=readSavedTimer();
+      if(!saved||!saved.running){state.running=false;document.getElementById('timer-display').textContent=fmtClock(state.seconds);return;}
+      const now=Date.now();state.running=true;state.mode=saved.mode||'stopwatch';
+      if(state.mode==='stopwatch'){
+        state.runElapsed=Math.floor((now-saved.startedAtTs)/1000);
+        document.getElementById('timer-display').textContent=fmtClock(state.runElapsed);
+        document.getElementById('timer-bg-status').textContent='در حال ثبت زمان...';
+      }else{
+        const total=saved.totalPlanned||(state.mode==='pomodoro'?1500:3600);
+        const rem=Math.max(0,Math.ceil((saved.targetEndTs-now)/1000));
+        state.runElapsed=Math.max(0,total-rem);
+        document.getElementById('timer-display').textContent=fmtClock(rem);
+        document.getElementById('timer-bg-status').textContent='در حال شمارش معکوس...';
+        if(rem<=0)stopTimer(true);
+      }
+    }
     function startTimerLoop(){clearInterval(state.interval);state.interval=setInterval(syncTimerFromClock,1000);}
-    function stopTimer(save=false){const saved=readSavedTimer();if(saved&&saved.running){const now=Date.now();state.runElapsed=saved.mode==='stopwatch'?Math.floor((now-saved.startedAtTs)/1000):Math.max(0,(saved.totalPlanned||1500)-Math.max(0,Math.ceil((saved.targetEndTs-now)/1000)));}clearInterval(state.interval);state.interval=null;state.running=false;writeSavedTimer(null);if(save){const acc=currentAccount();if(acc&&state.runElapsed>0){const k=todayKey();acc.sessionsLog.unshift({id:Date.now(),ts:Date.now(),subject:document.getElementById('focus-subject-select').value||CORE_SUBJECTS[0],durationSec:state.runElapsed,weekday:DAYS[new Date().getDay()],timeFa:new Date().toLocaleTimeString('fa-IR'),note:document.getElementById('session-note-input').value.trim()||'بدون یادداشت'});acc.history[k]=Number(acc.history[k]||0)+state.runElapsed;persistAccounts();document.getElementById('session-note-input').value='';renderAll();}}state.runElapsed=0;state.seconds=0;document.getElementById('timer-display').textContent='00:00:00';}
-    document.getElementById('timer-start').addEventListener('click',()=>{const acc=currentAccount();if(!acc||state.running)return;const now=Date.now();writeSavedTimer({running:true,mode:state.mode,startedAtTs:now,totalPlanned:state.mode==='pomodoro'?1500:3600,targetEndTs:now+(state.mode==='pomodoro'?1500:3600)*1000});state.running=true;startTimerLoop();});
+    function stopTimer(save=false){
+      const saved=readSavedTimer();
+      if(saved&&saved.running){
+        const now=Date.now();
+        const total=saved.totalPlanned||(saved.mode==='pomodoro'?1500:3600);
+        state.runElapsed=saved.mode==='stopwatch'?Math.floor((now-saved.startedAtTs)/1000):Math.max(0,total-Math.max(0,Math.ceil((saved.targetEndTs-now)/1000)));
+      }
+      clearInterval(state.interval);state.interval=null;state.running=false;writeSavedTimer(null);
+      if(save){
+        const acc=currentAccount();
+        if(acc&&state.runElapsed>0){
+          const k=todayKey();
+          acc.sessionsLog.unshift({id:Date.now(),ts:Date.now(),subject:document.getElementById('focus-subject-select').value||CORE_SUBJECTS[0],durationSec:state.runElapsed,weekday:DAYS[new Date().getDay()],timeFa:new Date().toLocaleTimeString('fa-IR'),note:document.getElementById('session-note-input').value.trim()||'بدون یادداشت'});
+          acc.history[k]=Number(acc.history[k]||0)+state.runElapsed;
+          persistAccounts();document.getElementById('session-note-input').value='';renderAll();
+        }
+      }
+      state.runElapsed=0;setTimerMode(state.mode);
+    }
+    document.getElementById('timer-start').addEventListener('click',()=>{
+      const acc=currentAccount();if(!acc||state.running)return;
+      const now=Date.now(),planned=state.mode==='pomodoro'?1500:state.mode==='deep'?3600:0;
+      writeSavedTimer({running:true,mode:state.mode,startedAtTs:now,totalPlanned:planned,targetEndTs:now+planned*1000});
+      state.running=true;syncTimerFromClock();startTimerLoop();
+    });
     document.getElementById('timer-pause').addEventListener('click',()=>stopTimer(true));
     document.getElementById('timer-reset').addEventListener('click',()=>stopTimer(false));
-    document.getElementById('mode-stopwatch').addEventListener('click',()=>{state.mode='stopwatch';});
-    document.getElementById('mode-pomodoro').addEventListener('click',()=>{state.mode='pomodoro';});
-    document.getElementById('mode-deep').addEventListener('click',()=>{state.mode='deep';});
 
     function buildBackupJson(){return JSON.stringify({activeAccountId:state.activeAccountId,accounts:state.accounts},null,2);}
     function refreshBackupBox(msg=''){const ta=document.getElementById('backup-text');if(ta)ta.value=buildBackupJson();if(msg)document.getElementById('backup-status').textContent=msg;}
@@ -387,26 +459,81 @@
     document.getElementById('restore-backup-btn').addEventListener('click',()=>{try{const p=JSON.parse(document.getElementById('backup-text').value);if(Array.isArray(p.accounts)){state.accounts=p.accounts;state.activeAccountId=p.activeAccountId||p.accounts[0]?.id||'';persistAccounts();renderAll();document.getElementById('backup-status').textContent='بارگذاری شد.';}}catch(_){document.getElementById('backup-status').textContent='نامعتبر است.';}});
     document.getElementById('export-btn').addEventListener('click',()=>{const b=new Blob([buildBackupJson()],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Plan-backup.json';a.click();});
 
+    function renderSchedule(acc){
+      const filterEl=document.getElementById('filter-days');
+      const entries=[['all','همه'],...Object.entries(DAYS)];
+      filterEl.innerHTML=entries.map(([k,v])=>`<button type="button" class="btn-ghost ${state.filterDay===String(k)?'active':''}" onclick="setFilterDay('${k}')">${v}</button>`).join('');
+      const list=acc.courses.filter(c=>state.filterDay==='all'||String(c.day)===state.filterDay);
+      document.getElementById('course-count').textContent=`${acc.courses.length} درس`;
+      document.getElementById('schedule-list').innerHTML=list.length?list.map(c=>`<div class="item"><div><strong>${esc(c.subject)}</strong> <small style="color:var(--muted);">(${DAYS[c.day]??''} • اولویت ${c.priority})</small></div><button class="btn-ghost btn-danger" type="button" onclick="delCourse(${c.id})">حذف</button></div>`).join(''):'<div class="item"><small style="color:var(--muted);">درسی ثبت نشده است.</small></div>';
+    }
+    window.setFilterDay=d=>{state.filterDay=String(d);const a=currentAccount();if(a)renderSchedule(a);};
+    window.delCourse=id=>{const a=currentAccount();if(!a)return;a.courses=a.courses.filter(c=>c.id!==id);persistAccounts();renderAll();};
+
+    function renderStats(){
+      const acc=currentAccount();if(!acc)return;
+      const daysMap={'1d':1,'1m':30,'3m':90,'1y':365};
+      const days=daysMap[state.statsRange]||1;
+      const cutoff=Date.now()-days*86400000;
+      const logs=acc.sessionsLog.filter(s=>Number(s.ts||0)>=cutoff);
+      const totalSec=logs.reduce((sum,s)=>sum+Number(s.durationSec||0),0);
+      document.getElementById('stats-total-pill').textContent=fmtSecSmart(totalSec);
+      document.getElementById('stats-sessions').textContent=String(logs.length);
+      document.getElementById('stats-avg').textContent=fmtSecSmart(logs.length?totalSec/logs.length:0);
+      const bySub={};logs.forEach(s=>{bySub[s.subject]=(bySub[s.subject]||0)+Number(s.durationSec||0);});
+      const top=Object.entries(bySub).sort((a,b)=>b[1]-a[1])[0]?.[0]||'—';
+      document.getElementById('stats-top').textContent=top;
+      const bars=Array.from({length:7},(_,i)=>{
+        const d=new Date(Date.now()-(6-i)*86400000);
+        const k=d.toISOString().slice(0,10);
+        return{label:DAYS[d.getDay()],val:Number(acc.history[k]||0)};
+      });
+      const maxVal=Math.max(1,...bars.map(b=>b.val));
+      document.getElementById('weekly-bars').innerHTML=bars.map(b=>`<div class="bar-col"><div class="bar-fill" style="height:${Math.max(8,Math.round((b.val/maxVal)*100))}%"></div><small>${b.label}</small></div>`).join('');
+    }
+    document.querySelectorAll('[data-range]').forEach(btn=>btn.addEventListener('click',()=>{
+      state.statsRange=btn.dataset.range;
+      document.querySelectorAll('[data-range]').forEach(b=>b.classList.toggle('active',b===btn));
+      document.getElementById('stats-range-badge').textContent=btn.textContent.trim();
+      renderStats();
+    }));
+
     function renderAll(){
       const acc=currentAccount();
       if(!acc){document.getElementById('auth-view').classList.remove('hidden');document.getElementById('app-view').classList.add('hidden');document.getElementById('dock-wrap').classList.add('hidden');return;}
       document.getElementById('auth-view').classList.add('hidden');document.getElementById('app-view').classList.remove('hidden');document.getElementById('dock-wrap').classList.remove('hidden');
       const now=new Date(),j=getJalaliParts(now);
-      document.getElementById('welcome-text').textContent=`سلام ${acc.name}!`;
+      document.getElementById('welcome-text').textContent=`سلام ${esc(acc.name)}!`;
       document.getElementById('today-date').textContent=`${DAYS[now.getDay()]} ${j.jd} ${JALALI_MONTHS[j.jm-1]} ${j.jy}`;
       const todaySec=Number(acc.history[todayKey()]||0);
+      const goalSec=Math.max(1,Number(acc.goalHours||4)*3600);
+      const pct=Math.min(100,Math.round((todaySec/goalSec)*100));
+      const ring=document.getElementById('goal-ring');
+      if(ring)ring.style.strokeDashoffset=String(314.16-(314.16*pct)/100);
+      document.getElementById('suggestion-hours').textContent=`${(todaySec/3600).toFixed(1)}h`;
+      document.getElementById('goal-pct-label').textContent=`${pct}٪ هدف`;
+      const xp=Math.floor(todaySec/12)+acc.sessionsLog.length*25;
       document.getElementById('kpi-today').textContent=fmtSecSmart(todaySec);
       document.getElementById('kpi-courses').textContent=String(acc.courses.length);
       document.getElementById('kpi-tasks').textContent=`${acc.tasks.filter(t=>t.done).length}/${acc.tasks.length}`;
-      document.getElementById('kpi-xp').textContent=String(Math.floor(todaySec/12)+acc.sessionsLog.length*25);
+      document.getElementById('kpi-xp').textContent=String(xp);
+      document.getElementById('task-count-pill').textContent=String(acc.tasks.length);
+      document.getElementById('level-pill').textContent=`⚡ سطح ${Math.max(1,Math.floor(xp/200)+1)}`;
+      document.getElementById('streak-pill').textContent=`🔥 ${acc.streak||0} روز`;
+      document.getElementById('accounts-count-pill').textContent=`${state.accounts.length} حساب`;
       document.getElementById('quote-text').textContent=QUOTES[state.quoteIdx];
-      document.getElementById('task-list').innerHTML=acc.tasks.map(t=>`<div class="item ${t.done?'done':''}"><label style="display:flex;gap:8px;flex:1;"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${t.id})" style="width:auto;" /><strong>${t.text}</strong></label><button class="btn-ghost btn-danger" onclick="delTask(${t.id})">×</button></div>`).join('');
+      document.getElementById('task-list').innerHTML=acc.tasks.map(t=>`<div class="item ${t.done?'done':''}"><label style="display:flex;gap:8px;flex:1;"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${t.id})" style="width:auto;" /><strong>${esc(t.text)}</strong></label><button class="btn-ghost btn-danger" type="button" onclick="delTask(${t.id})">×</button></div>`).join('');
       document.getElementById('quick-note').value=acc.note||'';
       const allSubjects=[...CORE_SUBJECTS,...new Set(acc.courses.map(c=>c.subject))];
-      ['focus-subject-select','alarm-subject'].forEach(id=>{const s=document.getElementById(id);if(s)s.innerHTML=allSubjects.map(n=>`<option value="${n}">${n}</option>`).join('');});
-      document.getElementById('alarm-list').innerHTML=acc.alarms.map(a=>`<div class="alarm-card"><div><div class="alarm-time-big">${a.time}</div><strong>${a.subject} — ${a.label||'یادآور'}</strong></div><button class="switch-btn ${a.enabled?'':'off'}" onclick="toggleAlarm(${a.id})">${a.enabled?'فعال':'خاموش'}</button></div>`).join('');
-      document.getElementById('accounts-list').innerHTML=state.accounts.map(a=>`<div class="item"><strong>${a.name}</strong>${a.id!==acc.id?`<button class="btn" onclick="switchAccount('${a.id}')">ورود</button>`:'<span class="pill active-acc">فعال</span>'}</div>`).join('');
+      ['focus-subject-select','alarm-subject'].forEach(id=>{const s=document.getElementById(id);if(!s)return;const prev=s.value;s.innerHTML=allSubjects.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');if(prev&&allSubjects.includes(prev))s.value=prev;});
+      document.getElementById('alarm-count-pill').textContent=String(acc.alarms.length);
+      document.getElementById('alarm-list').innerHTML=acc.alarms.map(a=>`<div class="alarm-card"><div><div class="alarm-time-big">${esc(a.time)}</div><strong>${esc(a.subject)} — ${esc(a.label||'یادآور')}</strong></div><button class="switch-btn ${a.enabled?'':'off'}" type="button" onclick="toggleAlarm(${a.id})">${a.enabled?'فعال':'خاموش'}</button></div>`).join('');
+      document.getElementById('session-history-count').textContent=`${acc.sessionsLog.length} جلسه`;
+      document.getElementById('session-history-list').innerHTML=acc.sessionsLog.slice(0,20).map(s=>`<div class="item"><div><strong>${esc(s.subject)}</strong> <small style="color:var(--muted);">(${fmtSecSmart(s.durationSec)} • ${esc(s.timeFa||'')})</small><br><small>${esc(s.note||'')}</small></div></div>`).join('');
+      document.getElementById('accounts-list').innerHTML=state.accounts.map(a=>`<div class="item"><strong>${esc(a.name)}</strong>${a.id!==acc.id?`<button class="btn" type="button" onclick="switchAccount('${a.id}')">ورود</button>`:'<span class="pill active-acc">فعال</span>'}</div>`).join('');
       document.getElementById('notif-status').textContent=('Notification' in window)?Notification.permission:'پشتیبانی نمی‌شود';
+      renderSchedule(acc);
+      renderStats();
     }
     window.toggleTask=id=>{const a=currentAccount();if(!a)return;a.tasks=a.tasks.map(t=>t.id===id?{...t,done:!t.done}:t);persistAccounts();renderAll();};
     window.delTask=id=>{const a=currentAccount();if(!a)return;a.tasks=a.tasks.filter(t=>t.id!==id);persistAccounts();renderAll();};
@@ -418,6 +545,7 @@
     document.getElementById('quick-note').addEventListener('input',e=>{const a=currentAccount();if(!a)return;a.note=e.target.value;persistAccounts();});
     document.getElementById('add-course-btn').addEventListener('click',()=>{const a=currentAccount(),s=document.getElementById('subject-input');if(!a||!s.value.trim())return;a.courses.push({id:Date.now(),day:Number(document.getElementById('day-select').value),subject:s.value.trim(),priority:Number(document.getElementById('priority-select').value)});s.value='';persistAccounts();renderAll();});
     document.getElementById('add-alarm-btn').addEventListener('click',()=>{const a=currentAccount();if(!a)return;const jy=Number(document.getElementById('jalali-year').value),jm=Number(document.getElementById('jalali-month').value),jd=Number(document.getElementById('jalali-day').value);a.alarms.unshift({id:Date.now(),jalaliKey:`${jy}-${String(jm).padStart(2,'0')}-${String(jd).padStart(2,'0')}`,time:document.getElementById('alarm-time').value,enabled:true,subject:document.getElementById('alarm-subject').value,silent:document.getElementById('alarm-silent').checked,label:document.getElementById('alarm-label').value.trim()});persistAccounts();renderAll();});
+    document.getElementById('clear-missed-list-btn').addEventListener('click',()=>{const a=currentAccount();if(!a)return;a.missedAlarms=[];persistAccounts();document.getElementById('missed-alarms-list').innerHTML='';document.getElementById('missed-banner').classList.add('hidden');});
     document.getElementById('test-alarm-btn').addEventListener('click',()=>{const silent=document.getElementById('alarm-silent').checked;if(navigator.vibrate)try{navigator.vibrate([300,150,300]);}catch(_){}if(!silent)try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.frequency.value=620;g.gain.value=0.1;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+0.6);}catch(_){}if('Notification' in window&&Notification.permission==='granted')new Notification('تست آلارم Plan',{silent});});
     document.getElementById('add-account-btn').addEventListener('click',()=>{const n=document.getElementById('new-account-name').value.trim();if(!n)return;const acc=createEmptyAccount('acc_'+Date.now(),n,document.getElementById('new-account-goal').value);state.accounts.unshift(acc);state.activeAccountId=acc.id;persistAccounts();renderAll();});
     document.getElementById('login-btn').addEventListener('click',()=>{const n=document.getElementById('user-name-input').value.trim();if(!n)return;const acc=createEmptyAccount('acc_'+Date.now(),n,document.getElementById('goal-hours-input').value);state.accounts.unshift(acc);state.activeAccountId=acc.id;persistAccounts();renderAll();});
@@ -436,29 +564,55 @@
       async function decTxt(x,k){const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(unb64(x.iv))},k,unb64(x.ct));return dec.decode(pt);}
       const canvas=document.getElementById('nb-canvas'),ctx=canvas.getContext('2d');
       function clearC(){ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);}clearC();
-      function pos(e){const r=canvas.getBoundingClientRect(),s=e.touches?e.touches[0]:e;return{x:((s.clientX-r.left)/r.width)*canvas.width,y:((s.clientY-r.top)/r.height)*canvas.height};}
+      function pos(e){const r=canvas.getBoundingClientRect();return{x:((e.clientX-r.left)/r.width)*canvas.width,y:((e.clientY-r.top)/r.height)*canvas.height};}
       canvas.addEventListener('pointerdown',e=>{e.preventDefault();drawing=true;const p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y);});
       canvas.addEventListener('pointermove',e=>{if(!drawing)return;e.preventDefault();const p=pos(e);ctx.strokeStyle=eraser?'#fff':document.getElementById('nb-brush-color').value;ctx.lineWidth=Number(document.getElementById('nb-brush-size').value||4);ctx.lineTo(p.x,p.y);ctx.stroke();});
       window.addEventListener('pointerup',()=>drawing=false);
       document.getElementById('nb-eraser-btn').addEventListener('click',e=>{eraser=!eraser;e.currentTarget.classList.toggle('active',eraser);});
       document.getElementById('nb-clear-canvas-btn').addEventListener('click',clearC);
-      function renderMedia(){document.getElementById('nb-media-preview').innerHTML=imgs.map((src,i)=>`<div class="item"><img src="${src}" style="max-height:80px;border-radius:8px;"/><button class="btn-ghost btn-danger" onclick="nbDelImg(${i})">حذف</button></div>`).join('')+(audio?`<div class="item"><audio controls src="${audio}"></audio><button class="btn-ghost btn-danger" onclick="nbDelAudio()">حذف</button></div>`:'');}
+      function renderMedia(){document.getElementById('nb-media-preview').innerHTML=imgs.map((src,i)=>`<div class="item"><img src="${src}" style="max-height:80px;border-radius:8px;"/><button class="btn-ghost btn-danger" type="button" onclick="nbDelImg(${i})">حذف</button></div>`).join('')+(audio?`<div class="item"><audio controls src="${audio}"></audio><button class="btn-ghost btn-danger" type="button" onclick="nbDelAudio()">حذف</button></div>`:'');}
       window.nbDelImg=i=>{imgs.splice(i,1);renderMedia();};window.nbDelAudio=()=>{audio='';renderMedia();};
       document.getElementById('nb-img-input').addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{imgs.push(r.result);renderMedia();};r.readAsDataURL(f);});
       document.getElementById('nb-rec-btn').addEventListener('click',async()=>{try{const st=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];rec=new MediaRecorder(st);rec.ondataavailable=ev=>{if(ev.data.size)chunks.push(ev.data);};rec.onstop=()=>{const r=new FileReader();r.onload=()=>{audio=r.result;renderMedia();};r.readAsDataURL(new Blob(chunks,{type:'audio/webm'}));st.getTracks().forEach(t=>t.stop());};rec.start();document.getElementById('nb-rec-btn').disabled=true;document.getElementById('nb-stop-btn').disabled=false;}catch(_){}});
       document.getElementById('nb-stop-btn').addEventListener('click',()=>{rec?.stop();document.getElementById('nb-rec-btn').disabled=false;document.getElementById('nb-stop-btn').disabled=true;});
-      function renderList(){const q=(document.getElementById('nb-search').value||'').toLowerCase();document.getElementById('nb-list').innerHTML=notes.filter(n=>!q||(n.title||'').toLowerCase().includes(q)).map(n=>`<div class="item" style="cursor:pointer;" onclick="nbOpen('${n.id}')"><strong>${n.locked?'🔐 ':'📝 '}${n.title}</strong></div>`).join('');}
+      function renderList(){const q=(document.getElementById('nb-search').value||'').toLowerCase();document.getElementById('nb-list').innerHTML=notes.filter(n=>!q||(n.title||'').toLowerCase().includes(q)).map(n=>`<div class="item" style="cursor:pointer;" onclick="nbOpen('${esc(n.id)}')"><strong>${n.locked?'🔐 ':'📝 '}${esc(n.title)}</strong></div>`).join('');}
       window.nbOpen=async id=>{const n=notes.find(x=>x.id===id);if(!n)return;activeId=n.id;document.getElementById('nb-title').value=n.title;document.getElementById('nb-item-lock').checked=!!n.locked;if(n.locked&&n.cipher){if(!masterKey){document.getElementById('nb-status').textContent='ابتدا رمز دفترچه را باز کن.';return;}const p=JSON.parse(await decTxt(n.cipher,masterKey));document.getElementById('nb-body').value=p.body||'';imgs=p.images||[];audio=p.audio||'';clearC();if(p.drawing){const im=new Image();im.onload=()=>ctx.drawImage(im,0,0);im.src=p.drawing;}}else{document.getElementById('nb-body').value=n.body||'';imgs=[...(n.images||[])];audio=n.audio||'';clearC();if(n.drawing){const im=new Image();im.onload=()=>ctx.drawImage(im,0,0);im.src=n.drawing;}}renderMedia();};
       document.getElementById('nb-new-btn').addEventListener('click',()=>{activeId=null;document.getElementById('nb-title').value='';document.getElementById('nb-body').value='';imgs=[];audio='';clearC();renderMedia();});
-      document.getElementById('nb-save-btn').addEventListener('click',async()=>{const title=document.getElementById('nb-title').value.trim()||'یادداشت',body=document.getElementById('nb-body').value,locked=document.getElementById('nb-item-lock').checked,drawingData=canvas.toDataURL('image/png');let obj={id:activeId||String(Date.now()),title,locked};if(locked){if(!masterKey){const pin=prompt('رمز عبور:');if(!pin)return;const d=await derive(pin);masterKey=d.key;localStorage.setItem(NB_LOCK,JSON.stringify({saltB64:d.saltB64}));}obj.cipher=await encTxt(JSON.stringify({body,images:imgs,audio,drawing:drawingData}),masterKey);}else{obj.body=body;obj.images=[...imgs];obj.audio=audio;obj.drawing=drawingData;}const idx=notes.findIndex(x=>x.id===obj.id);if(idx>=0)notes[idx]=obj;else notes.unshift(obj);activeId=obj.id;localStorage.setItem(NB_KEY,JSON.stringify(notes));renderList();document.getElementById('nb-status').textContent='ذخیره شد.';});
+      document.getElementById('nb-save-btn').addEventListener('click',async()=>{
+        const title=document.getElementById('nb-title').value.trim()||'یادداشت',body=document.getElementById('nb-body').value,locked=document.getElementById('nb-item-lock').checked,drawingData=canvas.toDataURL('image/png');
+        let obj={id:activeId||String(Date.now()),title,locked};
+        if(locked){
+          if(!masterKey){const pin=prompt('رمز عبور:');if(!pin)return;const d=await derive(pin);masterKey=d.key;localStorage.setItem(NB_LOCK,JSON.stringify({saltB64:d.saltB64}));}
+          obj.cipher=await encTxt(JSON.stringify({body,images:imgs,audio,drawing:drawingData}),masterKey);
+        }else{obj.body=body;obj.images=[...imgs];obj.audio=audio;obj.drawing=drawingData;}
+        const idx=notes.findIndex(x=>x.id===obj.id);if(idx>=0)notes[idx]=obj;else notes.unshift(obj);activeId=obj.id;
+        try{localStorage.setItem(NB_KEY,JSON.stringify(notes));document.getElementById('nb-status').textContent='ذخیره شد.';}
+        catch(_){document.getElementById('nb-status').textContent='فضای ذخیره مرورگر پر شد (عکس یا صدای کمتری بگذار).';}
+        renderList();
+      });
       document.getElementById('nb-delete-btn').addEventListener('click',()=>{if(!activeId)return;notes=notes.filter(x=>x.id!==activeId);activeId=null;localStorage.setItem(NB_KEY,JSON.stringify(notes));renderList();});
-      document.getElementById('nb-lock-toggle-btn').addEventListener('click',async()=>{const m=JSON.parse(localStorage.getItem(NB_LOCK)||'null');if(!m){const pin=prompt('رمز دفترچه:');if(!pin)return;const d=await derive(pin);localStorage.setItem(NB_LOCK,JSON.stringify({saltB64:d.saltB64}));masterKey=d.key;return;}masterKey=null;document.getElementById('nb-workspace').classList.add('hidden');document.getElementById('nb-unlock-box').classList.remove('hidden');});
-      document.getElementById('nb-unlock-btn').addEventListener('click',async()=>{const pin=document.getElementById('nb-unlock-pin').value,m=JSON.parse(localStorage.getItem(NB_LOCK)||'null');if(!pin||!m)return;const d=await derive(pin,m.saltB64);const first=notes.find(n=>n.locked&&n.cipher);if(first){try{await decTxt(first.cipher,d.key);}catch(_){document.getElementById('nb-status').textContent='رمز اشتباه است.';return;}}masterKey=d.key;document.getElementById('nb-unlock-pin').value='';document.getElementById('nb-unlock-box').classList.add('hidden');document.getElementById('nb-workspace').classList.remove('hidden');});
+      document.getElementById('nb-lock-toggle-btn').addEventListener('click',async()=>{
+        const m=JSON.parse(localStorage.getItem(NB_LOCK)||'null');
+        if(!m){const pin=prompt('رمز دفترچه:');if(!pin)return;const d=await derive(pin);localStorage.setItem(NB_LOCK,JSON.stringify({saltB64:d.saltB64}));masterKey=d.key;}
+        masterKey=null;
+        document.getElementById('nb-workspace').classList.add('hidden');
+        document.getElementById('nb-unlock-box').classList.remove('hidden');
+      });
+      document.getElementById('nb-unlock-btn').addEventListener('click',async()=>{
+        const pin=document.getElementById('nb-unlock-pin').value,m=JSON.parse(localStorage.getItem(NB_LOCK)||'null');
+        if(!pin||!m)return;const d=await derive(pin,m.saltB64);
+        const lockedNotes=notes.filter(n=>n.locked&&n.cipher);
+        for(const item of lockedNotes){try{await decTxt(item.cipher,d.key);}catch(_){document.getElementById('nb-status').textContent='رمز اشتباه است.';return;}}
+        masterKey=d.key;document.getElementById('nb-unlock-pin').value='';
+        document.getElementById('nb-unlock-box').classList.add('hidden');
+        document.getElementById('nb-workspace').classList.remove('hidden');
+      });
       document.getElementById('nb-search').addEventListener('input',renderList);
       renderList();
     })();
 
     if('serviceWorker' in navigator)navigator.serviceWorker.register('./main.js').catch(()=>{});
+    syncTimerFromClock();
     renderAll();
   </script>
 
