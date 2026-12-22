@@ -3,137 +3,293 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Plan | استودیو مطالعه</title>
+  <title>Plan | استودیو هوشمند مطالعه</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/jpeg" href="./darkplan.jpg" />
+  <link rel="apple-touch-icon" href="./darkplan.jpg" />
+  <meta name="theme-color" content="#5ec4a0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body data-theme="light">
-  <div class="app">
-    <header class="glass topbar">
-      <div class="brand">
-        <img src="./darkplan.jpg" alt="Plan" class="logo" />
-        <div><h1 id="welcome-text">Plan</h1><small id="today-date"></small></div>
-      </div>
-      <div class="row">
-        <button id="theme-btn" class="ghost" type="button">دارک</button>
-        <span class="pill" id="kpi-today">0s</span>
-      </div>
-    </header>
-
-    <div id="update-banner" class="glass banner hidden">
-      <span>نسخه جدید آماده است. دانلود و اعمال شود؟</span>
-      <div class="row">
-        <button id="update-yes" class="btn" type="button">آره</button>
-        <button id="update-no" class="ghost" type="button">نه</button>
-      </div>
-    </div>
-
-    <section id="view-home" class="view active glass card">
-      <div class="row between">
-        <div><h2 id="hero-subject">مطالعه امروز</h2><small id="hero-sub">کرنومتر با خروج از اپ نوت می‌فرستد.</small></div>
-        <button class="btn" type="button" onclick="goTab('view-focus',1)">شروع تمرکز</button>
-      </div>
-      <div class="grid-2 mt">
-        <div class="box">
-          <div class="row between mb"><strong>تسک‌ها</strong><span id="task-count">0/0</span></div>
-          <div class="row mb"><input id="task-input" placeholder="تسک جدید..." /><button id="add-task-btn" class="btn" type="button">+</button></div>
-          <div id="task-list" class="list"></div>
-        </div>
-        <div class="box">
-          <strong class="block mb">یادداشت سریع</strong>
-          <textarea id="quick-note" placeholder="نکته امروز..."></textarea>
-        </div>
-      </div>
+  <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+  <div class="container">
+    <section id="auth-view" class="glass auth-screen hidden">
+      <div class="logo" style="margin:0 auto;width:64px;height:64px;"><img src="./darkplan.jpg" alt="لوگوی Plan" /></div>
+      <h2 style="margin:14px 0 8px;">استودیو Plan</h2>
+      <input id="user-name-input" type="text" placeholder="نام تو (مثلاً: سید علی حسینی)" maxlength="40" />
+      <input id="goal-hours-input" type="number" min="1" max="8" value="4" style="margin-top:8px;" />
+      <button id="login-btn" class="btn" style="width:100%;padding:12px;margin-top:12px;" type="button">ورود به داشبورد</button>
     </section>
 
-    <section id="view-focus" class="view glass card">
-      <div class="row between mb">
-        <h2>کرنومتر و تمرکز</h2>
-        <select id="focus-subject" class="w-auto">
-          <option>ریاضی</option><option>علوم</option><option>فارسی</option><option>انگلیسی</option><option>برنامه‌نویسی</option>
-        </select>
-      </div>
-      <div id="timer-display" class="clock">00:00:00</div>
-      <div id="timer-meta" class="muted center mb">آماده</div>
-      <div class="row center mb">
-        <button id="t-start" class="btn" type="button">شروع</button>
-        <button id="t-pause" class="ghost" type="button">توقف</button>
-        <button id="t-save" class="btn" type="button">ثبت</button>
-        <button id="t-reset" class="ghost danger" type="button">ریست</button>
-      </div>
-      <input id="session-note" placeholder="یادداشت جلسه..." class="mb" />
-      <div id="timer-status" class="status"></div>
-      <div id="session-list" class="list mt"></div>
-    </section>
+    <main id="app-view" class="hidden">
+      <header class="glass">
+        <div class="brand">
+          <div class="logo"><img src="./darkplan.jpg" alt="لوگوی Plan" /></div>
+          <div><h1 id="welcome-text">سلام!</h1><p id="today-date"></p></div>
+        </div>
+        <div class="header-pills">
+          <button id="quick-theme-btn" class="theme-toggle" type="button">🌙 دارک</button>
+          <span class="pill peach" id="streak-pill">🔥 ۰ روز</span>
+          <span class="pill" id="level-pill">⚡ سطح ۱</span>
+        </div>
+      </header>
 
-    <section id="view-notebook" class="view glass card">
-      <div class="row between mb">
-        <h2>دفترچه</h2>
-        <div class="row">
-          <button id="nb-lock-btn" class="ghost" type="button">قفل</button>
-          <button id="nb-reset-pin" class="ghost danger" type="button">ریست رمز (1234)</button>
-          <button id="nb-back-btn" class="ghost hidden" type="button">لیست</button>
+      <div id="update-banner" class="glass missed-banner hidden" style="border-right-color:var(--accent);">
+        <div>
+          <strong>نسخه جدید Plan آماده است</strong>
+          <small style="display:block;color:var(--muted);">نسخه جدید در پس‌زمینه دریافت شد. الان اعمال شود؟</small>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button id="update-accept-btn" class="btn" type="button">آره، به‌روزرسانی کن</button>
+          <button id="update-decline-btn" class="btn-ghost" type="button">نه</button>
         </div>
       </div>
 
-      <div id="nb-unlock-box" class="box hidden mb">
-        <div class="row">
-          <input id="nb-pin-input" type="password" placeholder="رمز دفترچه" />
-          <button id="nb-unlock-btn" class="btn" type="button">باز کردن</button>
+      <div id="missed-banner" class="glass missed-banner hidden">
+        <div><strong id="missed-title"></strong><small id="missed-details"></small></div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn" type="button" onclick="switchTab('view-alarms', 3)">مشاهده آلارم‌ها</button>
+          <button id="dismiss-missed-btn" class="btn-ghost btn-danger" type="button">متوجه شدم</button>
         </div>
-        <div id="nb-lock-status" class="status"></div>
       </div>
 
-      <div id="nb-grid-view">
-        <div class="row mb">
-          <input id="nb-search" placeholder="جستجو..." />
-          <button id="nb-new-btn" class="btn" type="button">+ جدید</button>
+      <section id="view-home" class="view active">
+        <div class="glass card">
+          <div class="hero-box">
+            <div>
+              <span class="pill" id="today-day-badge">امروز</span>
+              <h2 id="suggestion-subject" style="margin:6px 0;">مطالعه هوشمند امروز</h2>
+              <p id="suggestion-tip" style="font-size:13px;color:var(--muted);">هر زمان خارج از اپ بروی، کرنومتر با ساعت سیستم همگام می‌ماند و نوت می‌فرستد.</p>
+              <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
+                <button class="btn" type="button" onclick="startSuggestedFocus()">شروع فوری این درس</button>
+                <button class="btn-ghost" type="button" onclick="switchTab('view-schedule', 1)">مدیریت برنامه</button>
+              </div>
+            </div>
+            <div class="ring-wrap">
+              <svg viewBox="0 0 120 120"><circle class="ring-bg" cx="60" cy="60" r="50"></circle><circle class="ring-fg" id="goal-ring" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16"></circle></svg>
+              <div class="ring-label"><strong id="suggestion-hours">0h</strong><span id="goal-pct-label">۰٪ هدف</span></div>
+            </div>
+          </div>
+          <div class="kpi-row">
+            <div class="kpi"><span>مطالعه امروز</span><strong id="kpi-today">0 ثانیه</strong></div>
+            <div class="kpi"><span>کل درس‌ها</span><strong id="kpi-courses">0</strong></div>
+            <div class="kpi"><span>تسک‌های انجام‌شده</span><strong id="kpi-tasks">0/0</strong></div>
+            <div class="kpi"><span>امتیاز XP</span><strong id="kpi-xp">0</strong></div>
+          </div>
+          <div class="quote-banner"><span id="quote-text"></span><button class="btn-ghost" type="button" onclick="nextQuote()">جمله جدید</button></div>
         </div>
-        <div id="nb-grid" class="nb-grid"></div>
-      </div>
+        <div class="grid-2">
+          <div class="glass card">
+            <div class="card-head"><h3>چک‌لیست تثبیت امروز</h3><span class="pill" id="task-count-pill">0</span></div>
+            <div style="display:flex;gap:8px;margin-bottom:10px;"><input id="task-input" type="text" placeholder="مثلاً: حل ۵ تست" /><button id="add-task-btn" class="btn" type="button">+</button></div>
+            <div id="task-list" class="list"></div>
+          </div>
+          <div class="glass card">
+            <div class="card-head"><h3>یادداشت سریع روز</h3><span class="pill">ذخیره‌شده</span></div>
+            <textarea id="quick-note" placeholder="نکته‌های عمومی امروز..."></textarea>
+          </div>
+        </div>
+      </section>
 
-      <div id="nb-editor-view" class="hidden">
-        <div class="row between mb">
-          <input id="nb-title" placeholder="عنوان..." />
-          <label class="row small"><input id="nb-item-lock" type="checkbox" class="w-auto" /> قفل</label>
+      <section id="view-schedule" class="view">
+        <div class="glass card">
+          <div class="card-head"><h3>برنامه کلاسی هفتگی</h3><span class="pill" id="course-count">0 درس</span></div>
+          <div class="day-picker" id="filter-days"></div>
+          <div class="grid-2" style="margin-bottom:10px;">
+            <select id="day-select"><option value="6">شنبه</option><option value="0">یکشنبه</option><option value="1">دوشنبه</option><option value="2">سه‌شنبه</option><option value="3">چهارشنبه</option><option value="4">پنجشنبه</option><option value="5">جمعه</option></select>
+            <select id="priority-select"><option value="3">اهمیت بالا (۴ ساعت)</option><option value="2">اهمیت متوسط (۲ ساعت)</option><option value="1">اهمیت کم (۱ ساعت)</option></select>
+          </div>
+          <div style="display:flex;gap:8px;margin-bottom:12px;"><input id="subject-input" type="text" placeholder="نام درس" /><button id="add-course-btn" class="btn" type="button">افزودن درس</button></div>
+          <div id="schedule-list" class="list"></div>
         </div>
-        <textarea id="nb-body" placeholder="متن یادداشت..." class="mb"></textarea>
-        <div class="row mb">
-          <label class="ghost flex-1 center">گالری<input id="nb-gallery" type="file" accept="image/*" class="hidden" /></label>
-          <label class="ghost flex-1 center">دوربین<input id="nb-camera" type="file" accept="image/*" capture="environment" class="hidden" /></label>
-          <button id="nb-rec" class="ghost flex-1" type="button">ضبط صدا</button>
-          <button id="nb-stop" class="ghost danger" type="button" disabled>توقف</button>
-        </div>
-        <div id="nb-media" class="list mb"></div>
-        <canvas id="nb-canvas" width="420" height="160" class="canvas mb"></canvas>
-        <div class="row">
-          <button id="nb-save" class="btn" type="button">ذخیره</button>
-          <button id="nb-delete" class="ghost danger" type="button">حذف</button>
-        </div>
-        <div id="nb-status" class="status"></div>
-      </div>
-    </section>
+      </section>
 
-    <section id="view-settings" class="view glass card">
-      <h2>تنظیمات و بکاپ</h2>
-      <div class="row mt mb">
-        <input id="acc-name" placeholder="نام کاربر (مثلاً سید علی حسینی)" />
-        <button id="save-acc-btn" class="btn" type="button">ذخیره</button>
-      </div>
-      <div class="row mb">
-        <button id="notif-perm-btn" class="ghost" type="button">مجوز نوتیفیکیشن</button>
-        <button id="export-btn" class="ghost" type="button">خروجی JSON</button>
-      </div>
-      <textarea id="backup-box" placeholder="بکاپ JSON..."></textarea>
-    </section>
+      <section id="view-focus" class="view">
+        <div class="glass card">
+          <div class="card-head"><h3>اتاق تمرکز عمیق</h3><select id="focus-subject-select" style="max-width:230px;"></select></div>
+          <div class="seg">
+            <button id="mode-stopwatch" class="active" type="button">کرنومتر</button>
+            <button id="mode-pomodoro" type="button">پومودورو (۲۵م)</button>
+            <button id="mode-deep" type="button">بلوک (۶۰م)</button>
+          </div>
+          <div class="timer-display" id="timer-display">00:00:00</div>
+          <div class="timer-sub" id="timer-bg-status" style="text-align:center;font-size:12px;color:var(--muted);margin-bottom:10px;">در حالت آماده — زمان ثبت‌نشده: 0 ثانیه</div>
+          <div class="timer-actions">
+            <button id="timer-start" class="btn" type="button">شروع</button>
+            <button id="timer-pause" class="btn-ghost" type="button">توقف موقت</button>
+            <button id="timer-save" class="btn" type="button">ثبت جلسه</button>
+            <button id="timer-reset" class="btn-ghost btn-danger" type="button">ریست</button>
+          </div>
+          <textarea id="session-note-input" placeholder="یادداشت مخصوص همین جلسه..."></textarea>
+          <div id="timer-status" class="backup-status"></div>
+        </div>
+        <div class="glass card">
+          <div class="card-head"><h3>تاریخچه کامل جلسات</h3><span class="pill" id="session-history-count">0 جلسه</span></div>
+          <div id="session-history-list" class="list"></div>
+        </div>
+      </section>
+
+      <section id="view-alarms" class="view">
+        <div class="glass card">
+          <div class="card-head"><h3>استودیو آلارم شخصی</h3><span class="pill peach">تقویم فارسی</span></div>
+          <div class="jalali-box">
+            <div class="jalali-head"><span>تاریخ شمسی</span><button type="button" class="btn-ghost" id="set-today-jalali">امروز</button></div>
+            <div class="grid-4"><select id="jalali-year"></select><select id="jalali-month"></select><select id="jalali-day"></select><input id="alarm-time" type="time" value="07:30" /></div>
+          </div>
+          <div class="grid-3" style="margin-bottom:10px;">
+            <select id="alarm-subject"></select>
+            <select id="alarm-snooze"><option value="5">اسنوز ۵ دقیقه</option><option value="10" selected>اسنوز ۱۰ دقیقه</option><option value="15">اسنوز ۱۵ دقیقه</option></select>
+            <select id="alarm-vibration"><option value="standard">ویبره استاندارد</option><option value="pulse">ویبره پالسی سریع</option><option value="gentle">ویبره ملایم</option></select>
+          </div>
+          <div class="grid-2" style="margin-bottom:10px;">
+            <select id="alarm-sound"><option value="bell">زنگ نرم مطالعه</option><option value="digital">زنگ دیجیتال</option><option value="wake">زنگ بیدارباش</option></select>
+            <input id="alarm-label" type="text" placeholder="عنوان دلخواه" />
+          </div>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;margin-bottom:12px;">
+            <input id="alarm-silent" type="checkbox" style="width:auto;" /><span>اعلان بی‌صدا (فقط ویبره و نمایش نوت)</span>
+          </label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;"><button id="add-alarm-btn" class="btn" type="button">ساخت آلارم</button><button id="test-alarm-btn" class="btn-ghost" type="button">تست ویبره و صدا</button></div>
+        </div>
+        <div class="glass card"><div class="card-head"><h3>آلارم‌های ثبت‌شده</h3><span class="pill" id="alarm-count-pill">0</span></div><div id="alarm-list" class="list"></div></div>
+        <div class="glass card"><div class="card-head"><h3>آلارم‌های از دست‌رفته</h3><button id="clear-missed-list-btn" class="btn-ghost btn-danger" type="button">پاک کردن</button></div><div id="missed-alarms-list" class="list"></div></div>
+      </section>
+
+      <section id="view-notebook" class="view">
+        <div class="glass card nb-shell">
+          <div class="card-head">
+            <h3>📓 دفترچه یادداشت</h3>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button id="nb-lock-toggle-btn" class="btn-ghost" type="button">🔒 قفل دفترچه</button>
+              <button id="nb-reset-pin-top-btn" class="btn-ghost btn-danger" type="button">تنظیم مجدد رمز</button>
+              <button id="nb-back-grid-btn" class="btn-ghost hidden" type="button">⊞ همه یادداشت‌ها</button>
+            </div>
+          </div>
+
+          <div id="nb-unlock-box" class="jalali-box hidden">
+            <strong>این دفترچه قفل است</strong>
+            <p style="font-size:12px;color:var(--muted);margin:6px 0 10px;">رمز عبور را وارد کن تا یادداشت‌ها باز شوند.</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <input id="nb-unlock-pin" type="password" placeholder="رمز عبور" style="max-width:220px;" />
+              <button id="nb-unlock-btn" class="btn" type="button">باز کردن</button>
+              <button id="nb-reset-pin-btn" class="btn-ghost btn-danger" type="button">تنظیم مجدد رمز</button>
+            </div>
+            <div id="nb-lock-status" class="backup-status"></div>
+          </div>
+
+          <div id="nb-workspace">
+            <div id="nb-grid-view">
+              <div class="nb-topbar">
+                <div class="nb-search-wrap"><input id="nb-search" type="text" placeholder="جستجو در عنوان و متن یادداشت‌ها..." /></div>
+                <button id="nb-filter-all" class="btn-ghost active" type="button">همه</button>
+                <button id="nb-filter-locked" class="btn-ghost" type="button">قفل‌شده</button>
+              </div>
+              <div id="nb-grid-container"></div>
+              <button id="nb-fab-add" class="nb-fab" type="button" title="یادداشت جدید">+</button>
+            </div>
+
+            <div id="nb-editor-view" class="hidden">
+              <div class="nb-editor-head">
+                <input id="nb-title" type="text" placeholder="عنوان یادداشت..." style="flex:1;min-width:200px;" />
+                <label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;">
+                  <input id="nb-item-lock" type="checkbox" style="width:auto;" /><span>قفل این یادداشت</span>
+                </label>
+              </div>
+              <textarea id="nb-body" placeholder="اینجا بنویس..." style="min-height:140px;margin-bottom:10px;"></textarea>
+              <div class="grid-3" style="gap:8px;margin-bottom:10px;">
+                <label class="btn-ghost" style="text-align:center;cursor:pointer;">🖼️ انتخاب از گالری<input id="nb-img-gallery" type="file" accept="image/*" class="hidden" /></label>
+                <label class="btn-ghost" style="text-align:center;cursor:pointer;">📷 عکس با دوربین<input id="nb-img-camera" type="file" accept="image/*" capture="environment" class="hidden" /></label>
+                <div style="display:flex;gap:6px;">
+                  <button id="nb-rec-btn" class="btn-ghost" type="button" style="flex:1;">🎙️ ضبط صدا</button>
+                  <button id="nb-stop-btn" class="btn-ghost btn-danger" type="button" disabled>توقف</button>
+                </div>
+              </div>
+              <div id="nb-media-preview" class="list" style="margin-bottom:10px;"></div>
+              <div class="jalali-box" style="margin-bottom:10px;">
+                <div class="jalali-head">
+                  <span>🎨 بوم نقاشی</span>
+                  <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                    <input id="nb-brush-color" type="color" value="#3fb68e" style="width:42px;height:34px;padding:2px;" />
+                    <input id="nb-brush-size" type="range" min="2" max="18" value="4" style="width:80px;padding:0;" />
+                    <button id="nb-eraser-btn" class="btn-ghost" type="button">پاک‌کن</button>
+                    <button id="nb-clear-canvas-btn" class="btn-ghost btn-danger" type="button">پاک کردن</button>
+                  </div>
+                </div>
+                <canvas id="nb-canvas" width="460" height="210" style="width:100%;height:210px;border-radius:12px;background:#ffffff;touch-action:none;border:1px solid var(--glass-border);"></canvas>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button id="nb-save-btn" class="btn" type="button">ذخیره و بازگشت</button>
+                <button id="nb-delete-btn" class="btn-ghost btn-danger" type="button">حذف یادداشت</button>
+              </div>
+              <div id="nb-status" class="backup-status"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-stats" class="view">
+        <div class="glass card">
+          <div class="card-head"><h3>آمار دقیق مطالعه</h3><span class="pill" id="stats-range-badge">۱ روز اخیر</span></div>
+          <div class="grid-4" style="margin-bottom:14px;">
+            <button class="btn-ghost active" data-range="1d" type="button">۱ روز</button>
+            <button class="btn-ghost" data-range="1m" type="button">۱ ماه</button>
+            <button class="btn-ghost" data-range="3m" type="button">۳ ماه</button>
+            <button class="btn-ghost" data-range="1y" type="button">۱ سال اخیر</button>
+          </div>
+          <div class="bars" id="weekly-bars"></div>
+          <div class="kpi-row">
+            <div class="kpi"><span>مجموع بازه</span><strong id="stats-total-pill">0 ثانیه</strong></div>
+            <div class="kpi"><span>جلسات بازه</span><strong id="stats-sessions">0</strong></div>
+            <div class="kpi"><span>میانگین جلسه</span><strong id="stats-avg">0 ثانیه</strong></div>
+            <div class="kpi"><span>درس اولویت‌دار</span><strong id="stats-top">—</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-settings" class="view">
+        <div class="glass card">
+          <div class="card-head"><h3>حساب‌ها</h3><span class="pill active-acc" id="accounts-count-pill">۱ حساب</span></div>
+          <div class="grid-3" style="margin-bottom:12px;">
+            <input id="new-account-name" type="text" placeholder="نام حساب جدید" maxlength="40" />
+            <input id="new-account-goal" type="number" min="1" max="8" value="4" />
+            <button id="add-account-btn" class="btn" type="button">+ افزودن حساب</button>
+          </div>
+          <div id="accounts-list" class="list"></div>
+        </div>
+        <div class="glass card">
+          <div class="card-head"><h3>تنظیمات و تم</h3><span class="pill">Plan</span></div>
+          <div class="item"><div><strong>تم ظاهری</strong></div><div style="display:flex;gap:6px;"><button class="btn-ghost" type="button" onclick="setTheme('light')">☀️ لایت</button><button class="btn-ghost" type="button" onclick="setTheme('dark')">🌙 دارک</button></div></div>
+          <div class="item" style="margin-top:8px;"><div><strong>استایل آیکون</strong><br><small id="icon-style-status"></small></div><div style="display:flex;gap:6px;"><button type="button" class="btn-ghost" data-icon-style="dark">تیره</button><button type="button" class="btn-ghost" data-icon-style="light">روشن</button></div></div>
+          <div class="item" style="margin-top:8px;"><div><strong>به‌روزرسانی و پاک‌سازی کش</strong><br><small>اطلاعاتت پاک نمی‌شود</small></div><button id="force-update-btn" type="button" class="btn-ghost">آپدیت و رفرش</button></div>
+          <div class="item" style="margin-top:8px;"><div><strong>نوتیفیکیشن</strong><br><small id="notif-status"></small></div><button id="notif-btn" class="btn-ghost" type="button">فعال‌سازی</button></div>
+          <div class="item" style="margin-top:8px;flex-wrap:wrap;">
+            <div><strong>بکاپ</strong></div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button id="export-btn" class="btn-ghost" type="button">دانلود بکاپ</button>
+              <button id="copy-backup-btn" class="btn-ghost" type="button">کپی متن</button>
+              <button id="restore-backup-btn" class="btn" type="button">بارگذاری</button>
+              <button id="logout-btn" class="btn-ghost btn-danger" type="button">خروج</button>
+            </div>
+          </div>
+          <div class="backup-box"><textarea id="backup-text"></textarea><div id="backup-status" class="backup-status"></div></div>
+        </div>
+      </section>
+    </main>
   </div>
 
-  <nav class="glass dock">
-    <button class="dock-btn active" data-t="view-home" data-i="0" type="button">خانه</button>
-    <button class="dock-btn" data-t="view-focus" data-i="1" type="button">کرنومتر</button>
-    <button class="dock-btn" data-t="view-notebook" data-i="2" type="button">دفترچه</button>
-    <button class="dock-btn" data-t="view-settings" data-i="3" type="button">تنظیمات</button>
+  <nav id="dock-wrap" class="dock-wrap hidden">
+    <div class="glass-dock">
+      <div class="dock-indicator" id="dock-indicator"></div>
+      <button class="dock-item active" data-target="view-home" data-index="0" type="button"><svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg><span>خانه</span></button>
+      <button class="dock-item" data-target="view-schedule" data-index="1" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg><span>برنامه</span></button>
+      <button class="dock-item" data-target="view-focus" data-index="2" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><span>تمرکز</span></button>
+      <button class="dock-item" data-target="view-alarms" data-index="3" type="button"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/></svg><span>آلارم</span></button>
+      <button class="dock-item" data-target="view-notebook" data-index="4" type="button"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>دفترچه</span></button>
+      <button class="dock-item" data-target="view-stats" data-index="5" type="button"><svg viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V8M17 16v-3"/></svg><span>آمار</span></button>
+      <button class="dock-item" data-target="view-settings" data-index="6" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/></svg><span>تنظیمات</span></button>
+    </div>
   </nav>
 
   <script src="./main.js"></script>
