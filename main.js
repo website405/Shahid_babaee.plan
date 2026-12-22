@@ -1,180 +1,54 @@
-const CORE_SUBJECTS = ['ریاضی','علوم','فارسی','نگارش و ادبیات','مطالعات اجتماعی','عربی','زبان انگلیسی','تفکر و سواد رسانه‌ای','کار و فناوری'];
-const JALALI_MONTHS = ['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
-const K = { accounts:'Plan_v8_accounts', activeAccountId:'Plan_v8_active_account', timerRun:'Plan_v9_timer_run', theme:'Plan_pastel_theme', iconStyle:'Plan_icon_style' };
-const ICON_PATHS = { dark:{src:'./darkplan.jpg',label:'تیره (darkplan.jpg)'}, light:{src:'./lightplan.jpg',label:'روشن (lightplan.jpg)'} };
-const DAYS = { 6:'شنبه',0:'یکشنبه',1:'دوشنبه',2:'سه‌شنبه',3:'چهارشنبه',4:'پنجشنبه',5:'جمعه' };
-const QUOTES = ['یک ساعت تمرکز واقعی از سه ساعت ورق زدن بی‌هدف باارزش‌تر است.','استمرار کوچک هر روز، نتیجه بزرگی که در شب امتحان می‌خواهی می‌سازد.'];
-const todayKey = () => new Date().toISOString().slice(0,10);
+const CACHE_NAME = 'plan-studio-v8';
+const ASSETS = [
+  './',
+  './index.html',
+  './manifest.json',
+  './darkplan.jpg',
+  './lightplan.jpg'
+];
 
-function createEmptyAccount(id,name,goalHours=4){return{id,name,goalHours:Math.max(1,Math.min(8,Number(goalHours)||4)),courses:[],tasks:[],note:'',history:{},sessionsLog:[],alarms:[],missedAlarms:[],streak:0,lastStudyDay:''};}
-function loadAccounts(){let list=JSON.parse(localStorage.getItem(K.accounts)||'null');return Array.isArray(list)?list:[];}
-function toAsciiDigits(str){const m={'۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9'};return String(str).replace(/[۰-۹]/g,c=>m[c]??c);}
-function getJalaliParts(d){const p=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{year:'numeric',month:'numeric',day:'numeric'}).formatToParts(d);const jy=Number(toAsciiDigits(p.find(x=>x.type==='year')?.value||'1405'));const jm=Number(toAsciiDigits(p.find(x=>x.type==='month')?.value||'1'));const jd=Number(toAsciiDigits(p.find(x=>x.type==='day')?.value||'1'));return{jy,jm,jd,key:`${jy}-${String(jm).padStart(2,'0')}-${String(jd).padStart(2,'0')}`};}
+self.addEventListener('install', event => {
+  self.skipWaiting();
+  event.waitUntil(
+    caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS)).catch(() => {})
+  );
+});
 
-function initJalaliPicker(){
-  const nowJ=getJalaliParts(new Date()),ySel=document.getElementById('jalali-year'),mSel=document.getElementById('jalali-month'),dSel=document.getElementById('jalali-day');
-  ySel.innerHTML=[nowJ.jy,nowJ.jy+1,nowJ.jy+2].map(y=>`<option value="${y}">${y}</option>`).join('');
-  mSel.innerHTML=JALALI_MONTHS.map((n,i)=>`<option value="${i+1}">${n}</option>`).join('');
-  function fill(){const m=Number(mSel.value),y=Number(ySel.value),leap=((y+38)*31)%128<31,maxD=m<=6?31:(m<=11?30:(leap?30:29));dSel.innerHTML=Array.from({length:maxD},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('');dSel.value=String(Math.min(Number(dSel.value||nowJ.jd),maxD));}
-  ySel.value=String(nowJ.jy);mSel.value=String(nowJ.jm);fill();dSel.value=String(nowJ.jd);
-  ySel.addEventListener('change',fill);mSel.addEventListener('change',fill);
-  document.getElementById('set-today-jalali').addEventListener('click',()=>{const t=getJalaliParts(new Date());ySel.value=String(t.jy);mSel.value=String(t.jm);fill();dSel.value=String(t.jd);});
-}
-initJalaliPicker();
+self.addEventListener('activate', event => {
+  event.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
 
-const accounts=loadAccounts(),savedActive=localStorage.getItem(K.activeAccountId),activeAcc=accounts.find(a=>a.id===savedActive)||accounts[0]||null;
-const state={accounts,activeAccountId:activeAcc?activeAcc.id:'',theme:localStorage.getItem(K.theme)||'light',iconStyle:localStorage.getItem(K.iconStyle)||'dark',quoteIdx:0,mode:'stopwatch',running:false,accumulatedSec:0,interval:null,filterDay:'all',statsRange:'1d'};
-function currentAccount(){return state.accounts.find(a=>a.id===state.activeAccountId)||null;}
-function persistAccounts(){localStorage.setItem(K.accounts,JSON.stringify(state.accounts));if(state.activeAccountId)localStorage.setItem(K.activeAccountId,state.activeAccountId);else localStorage.removeItem(K.activeAccountId);}
+self.addEventListener('fetch', event => {
+  if (event.request.method !== 'GET') return;
 
-function applyIconStyle(k){const key=ICON_PATHS[k]?k:'dark';state.iconStyle=key;localStorage.setItem(K.iconStyle,key);document.querySelectorAll('.logo img').forEach(img=>img.src=ICON_PATHS[key].src);const el=document.getElementById('icon-style-status');if(el)el.textContent=ICON_PATHS[key].label;}
-document.querySelectorAll('[data-icon-style]').forEach(b=>b.addEventListener('click',()=>applyIconStyle(b.dataset.iconStyle)));
-function applyTheme(t){state.theme=t==='dark'?'dark':'light';document.body.setAttribute('data-theme',state.theme);localStorage.setItem(K.theme,state.theme);document.getElementById('quick-theme-btn').textContent=state.theme==='light'?'🌙 دارک':'☀️ لایت';}
-window.setTheme=applyTheme;document.getElementById('quick-theme-btn').addEventListener('click',()=>applyTheme(state.theme==='light'?'dark':'light'));applyTheme(state.theme);applyIconStyle(state.iconStyle);
+  if (event.request.mode === 'navigate') {
+    event.respondWith(
+      fetch(event.request)
+        .then(res => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then(c => c.put('./index.html', copy)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() => caches.match('./index.html'))
+    );
+    return;
+  }
 
-function switchTab(id,idx){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id)?.classList.add('active');const items=[...document.querySelectorAll('.dock-item')];const btn=items.find(b=>b.dataset.target===id)||items[idx];const i=btn?Number(btn.dataset.index):0;items.forEach(b=>b.classList.remove('active'));btn?.classList.add('active');document.getElementById('dock-indicator').style.transform=`translateX(-${i*100}%)`;if(id==='view-settings')refreshBackupBox();if(id==='view-focus')syncTimerFromClock();if(id==='view-stats')renderStats();}
-window.switchTab=switchTab;document.querySelectorAll('.dock-item').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.target,Number(b.dataset.index))));
-
-function fmtSecSmart(s){s=Math.max(0,Math.floor(s));if(s<60)return`${s} ثانیه`;const m=Math.floor(s/60);return s<3600?`${m} دقیقه`:`${Math.floor(s/3600)} ساعت و ${m%60} دقیقه`;}
-function nextQuote(){state.quoteIdx=(state.quoteIdx+1)%QUOTES.length;document.getElementById('quote-text').textContent=QUOTES[state.quoteIdx];}
-window.nextQuote=nextQuote;
-function fmtClock(s){s=Math.max(0,Math.floor(s));return`${String(Math.floor(s/3600)).padStart(2,'0')}:${String(Math.floor((s%3600)/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;}
-
-function readTimerData(){try{return JSON.parse(localStorage.getItem(K.timerRun)||'null');}catch(_){return null;}}
-function writeTimerData(o){if(!o)localStorage.removeItem(K.timerRun);else localStorage.setItem(K.timerRun,JSON.stringify(o));}
-function setTimerStatus(msg){const el=document.getElementById('timer-status');if(el)el.textContent=msg;}
-function computeCurrentElapsedSec(){const saved=readTimerData();if(!saved)return state.accumulatedSec;const base=Number(saved.accumulatedSec||0);if(!saved.running||!saved.startedAtTs)return base;return base+Math.max(0,Math.floor((Date.now()-saved.startedAtTs)/1000));}
-function syncTimerFromClock(){
-  const saved=readTimerData(),mode=saved?.mode||state.mode;state.mode=mode;
-  document.querySelectorAll('.seg button').forEach(b=>b.classList.remove('active'));
-  document.getElementById('mode-'+mode)?.classList.add('active');
-  const elapsed=computeCurrentElapsedSec();state.accumulatedSec=elapsed;state.running=Boolean(saved?.running);
-  const planned=Number(saved?.totalPlanned||(mode==='pomodoro'?1500:(mode==='deep'?3600:0)));
-  const displaySec=mode==='stopwatch'?elapsed:Math.max(0,planned-elapsed);
-  document.getElementById('timer-display').textContent=fmtClock(displaySec);
-  document.getElementById('timer-bg-status').textContent=(state.running?'در حال اجرا (همگام با ساعت سیستم)':'متوقف / آماده')+` — زمان قابل ثبت: ${fmtSecSmart(elapsed)}`;
-}
-function startTimerLoop(){clearInterval(state.interval);state.interval=setInterval(syncTimerFromClock,500);}
-function startTimer(){if(!currentAccount()){setTimerStatus('خطا: ابتدا وارد حساب کاربری شو.');return;}const saved=readTimerData()||{};const base=computeCurrentElapsedSec();const planned=state.mode==='pomodoro'?1500:(state.mode==='deep'?3600:0);writeTimerData({running:true,mode:state.mode,accumulatedSec:base,startedAtTs:Date.now(),totalPlanned:planned});startTimerLoop();syncTimerFromClock();setTimerStatus('کرنومتر شروع شد.');}
-function pauseTimer(){const saved=readTimerData();const elapsed=computeCurrentElapsedSec();writeTimerData({running:false,mode:saved?.mode||state.mode,accumulatedSec:elapsed,startedAtTs:null,totalPlanned:saved?.totalPlanned||0});clearInterval(state.interval);state.interval=null;syncTimerFromClock();setTimerStatus(`توقف موقت انجام شد (${fmtSecSmart(elapsed)} محفوظ است).`);}
-function saveTimerSession(){
-  const acc=currentAccount();if(!acc){setTimerStatus('خطا: حساب فعالی پیدا نشد.');return;}
-  const elapsed=computeCurrentElapsedSec();if(elapsed<=0){setTimerStatus('خطا: زمانی برای ثبت وجود ندارد.');return;}
-  const subj=document.getElementById('focus-subject-select').value||CORE_SUBJECTS[0];
-  const note=document.getElementById('session-note-input').value.trim()||'بدون یادداشت';
-  const now=new Date();
-  acc.sessionsLog.unshift({id:Date.now(),ts:Date.now(),subject:subj,durationSec:elapsed,weekday:DAYS[now.getDay()],timeFa:now.toLocaleTimeString('fa-IR'),note});
-  const k=todayKey();acc.history[k]=Number(acc.history[k]||0)+elapsed;acc.streak=Math.max(1,Number(acc.streak||0));
-  persistAccounts();clearInterval(state.interval);state.interval=null;state.accumulatedSec=0;state.running=false;writeTimerData(null);
-  document.getElementById('session-note-input').value='';syncTimerFromClock();renderAll();setTimerStatus(`جلسه ${subj} به مدت ${fmtSecSmart(elapsed)} ثبت شد.`);
-}
-function resetTimer(){clearInterval(state.interval);state.interval=null;state.accumulatedSec=0;state.running=false;writeTimerData(null);syncTimerFromClock();setTimerStatus('کرنومتر ریست شد.');}
-document.getElementById('timer-start').addEventListener('click',startTimer);
-document.getElementById('timer-pause').addEventListener('click',pauseTimer);
-document.getElementById('timer-save').addEventListener('click',saveTimerSession);
-document.getElementById('timer-reset').addEventListener('click',resetTimer);
-['stopwatch','pomodoro','deep'].forEach(m=>document.getElementById('mode-'+m).addEventListener('click',()=>{state.mode=m;const saved=readTimerData();if(saved){saved.mode=m;saved.totalPlanned=m==='pomodoro'?1500:(m==='deep'?3600:0);writeTimerData(saved);}syncTimerFromClock();}));
-
-let lastBgNotifAt=0;
-async function showStopwatchExitNotification(){
-  const saved=readTimerData();if(!saved?.running)return;
-  const elapsed=computeCurrentElapsedSec(),subj=document.getElementById('focus-subject-select')?.value||'مطالعه';
-  if(!('Notification' in window))return;
-  if(Notification.permission==='default'){try{await Notification.requestPermission();}catch(_){}}
-  if(Notification.permission!=='granted')return;
-  const now=Date.now();if(now-lastBgNotifAt<1500)return;lastBgNotifAt=now;
-  const opts={body:`درس: ${subj} — زمان تا این لحظه: ${fmtClock(elapsed)}`,tag:'plan-stopwatch',renotify:true,silent:true,icon:ICON_PATHS[state.iconStyle]?.src||'./darkplan.jpg'};
-  try{const reg=await navigator.serviceWorker?.getRegistration();if(reg?.showNotification){await reg.showNotification('کرنومتر Plan در حال اجراست',opts);return;}}catch(_){}
-  try{new Notification('کرنومتر Plan در حال اجراست',opts);}catch(_){}
-}
-document.addEventListener('visibilitychange',()=>{if(document.hidden){const s=readTimerData();if(s?.running){s.accumulatedSec=computeCurrentElapsedSec();s.startedAtTs=Date.now();writeTimerData(s);showStopwatchExitNotification();}}else syncTimerFromClock();});
-window.addEventListener('pageshow',syncTimerFromClock);
-
-const filterWrap=document.getElementById('filter-days');
-const dayFilters=[['all','همه'],[6,'شنبه'],[0,'یکشنبه'],[1,'دوشنبه'],[2,'سه‌شنبه'],[3,'چهارشنبه'],[4,'پنجشنبه'],[5,'جمعه']];
-filterWrap.innerHTML=dayFilters.map(([k,l])=>`<button type="button" class="btn-ghost ${String(state.filterDay)===String(k)?'active':''}" data-fday="${k}">${l}</button>`).join('');
-filterWrap.addEventListener('click',e=>{const b=e.target.closest('[data-fday]');if(!b)return;state.filterDay=b.dataset.fday;filterWrap.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));renderSchedule();});
-function renderSchedule(){
-  const acc=currentAccount();if(!acc)return;
-  const list=acc.courses.filter(c=>state.filterDay==='all'||String(c.day)===String(state.filterDay));
-  document.getElementById('course-count').textContent=`${acc.courses.length} درس`;
-  document.getElementById('schedule-list').innerHTML=list.map(c=>`<div class="item"><div><strong>${c.subject}</strong><small style="color:var(--muted);margin-right:8px;">${DAYS[c.day]??''} — اهمیت ${c.priority}</small></div><button class="btn-ghost btn-danger" type="button" onclick="delCourse(${c.id})">×</button></div>`).join('')||'<div class="jalali-box" style="text-align:center;color:var(--muted);">درسی ثبت نشده است.</div>';
-}
-window.delCourse=id=>{const a=currentAccount();if(!a)return;a.courses=a.courses.filter(c=>c.id!==id);persistAccounts();renderSchedule();renderAll();};
-
-document.querySelectorAll('[data-range]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-range]').forEach(x=>x.classList.remove('active'));b.classList.add('active');state.statsRange=b.dataset.range;renderStats();}));
-function renderStats(){
-  const acc=currentAccount();if(!acc)return;
-  const daysMap={'1d':1,'1m':30,'3m':90,'1y':365},days=daysMap[state.statsRange]||1;
-  const cutoff=Date.now()-days*86400000;
-  const sessions=(acc.sessionsLog||[]).filter(s=>(s.ts||0)>=cutoff);
-  const total=sessions.reduce((sum,s)=>sum+(s.durationSec||0),0);
-  const bySub={};sessions.forEach(s=>{bySub[s.subject]=(bySub[s.subject]||0)+(s.durationSec||0);});
-  const top=Object.entries(bySub).sort((a,b)=>b[1]-a[1])[0]?.[0]||'—';
-  document.getElementById('stats-range-badge').textContent=state.statsRange==='1d'?'۱ روز اخیر':state.statsRange==='1m'?'۱ ماه اخیر':state.statsRange==='3m'?'۳ ماه اخیر':'۱ سال اخیر';
-  document.getElementById('stats-total-pill').textContent=fmtSecSmart(total);
-  document.getElementById('stats-sessions').textContent=String(sessions.length);
-  document.getElementById('stats-avg').textContent=fmtSecSmart(sessions.length?total/sessions.length:0);
-  document.getElementById('stats-top').textContent=top;
-  const bars=[...Array(7)].map((_,i)=>{const d=new Date(Date.now()-(6-i)*86400000);const k=d.toISOString().slice(0,10);return{label:DAYS[d.getDay()],val:Number(acc.history?.[k]||0)};});
-  const maxVal=Math.max(1,...bars.map(b=>b.val));
-  document.getElementById('weekly-bars').innerHTML=bars.map(b=>`<div class="bar-col"><div class="bar-fill" style="height:${Math.max(8,(b.val/maxVal)*100)}%"></div><small style="font-size:10px;color:var(--muted);">${b.label}</small></div>`).join('');
-}
-
-function buildBackupJson(){return JSON.stringify({activeAccountId:state.activeAccountId,accounts:state.accounts},null,2);}
-function refreshBackupBox(msg=''){const ta=document.getElementById('backup-text');if(ta)ta.value=buildBackupJson();if(msg)document.getElementById('backup-status').textContent=msg;}
-document.getElementById('copy-backup-btn').addEventListener('click',async()=>{const t=buildBackupJson();document.getElementById('backup-text').value=t;try{await navigator.clipboard.writeText(t);}catch(_){}document.getElementById('backup-status').textContent='کپی شد.';});
-document.getElementById('restore-backup-btn').addEventListener('click',()=>{try{const p=JSON.parse(document.getElementById('backup-text').value);if(Array.isArray(p.accounts)){state.accounts=p.accounts;state.activeAccountId=p.activeAccountId||p.accounts[0]?.id||'';persistAccounts();renderAll();document.getElementById('backup-status').textContent='بارگذاری شد.';}}catch(_){document.getElementById('backup-status').textContent='نامعتبر است.';}});
-document.getElementById('export-btn').addEventListener('click',()=>{const b=new Blob([buildBackupJson()],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Plan-backup.json';a.click();});
-
-function renderAll(){
-  const acc=currentAccount();
-  if(!acc){document.getElementById('auth-view').classList.remove('hidden');document.getElementById('app-view').classList.add('hidden');document.getElementById('dock-wrap').classList.add('hidden');return;}
-  document.getElementById('auth-view').classList.add('hidden');document.getElementById('app-view').classList.remove('hidden');document.getElementById('dock-wrap').classList.remove('hidden');
-  const now=new Date(),j=getJalaliParts(now);
-  document.getElementById('welcome-text').textContent=`سلام ${acc.name}!`;
-  document.getElementById('today-date').textContent=`${DAYS[now.getDay()]} ${j.jd} ${JALALI_MONTHS[j.jm-1]} ${j.jy}`;
-  const todaySec=Number(acc.history[todayKey()]||0),goalSec=(acc.goalHours||4)*3600,pct=Math.min(100,Math.round((todaySec/goalSec)*100));
-  document.getElementById('goal-ring').style.strokeDashoffset=String(314.16-(314.16*pct)/100);
-  document.getElementById('suggestion-hours').textContent=`${(todaySec/3600).toFixed(1)}h`;
-  document.getElementById('goal-pct-label').textContent=`${pct}٪ هدف`;
-  document.getElementById('kpi-today').textContent=fmtSecSmart(todaySec);
-  document.getElementById('kpi-courses').textContent=String(acc.courses.length);
-  document.getElementById('kpi-tasks').textContent=`${acc.tasks.filter(t=>t.done).length}/${acc.tasks.length}`;
-  document.getElementById('task-count-pill').textContent=String(acc.tasks.length);
-  const xp=Math.floor(todaySec/12)+acc.sessionsLog.length*25;
-  document.getElementById('kpi-xp').textContent=String(xp);
-  document.getElementById('level-pill').textContent=`⚡ سطح ${Math.max(1,Math.floor(xp/250)+1)}`;
-  document.getElementById('streak-pill').textContent=`🔥 ${acc.streak||0} روز`;
-  document.getElementById('quote-text').textContent=QUOTES[state.quoteIdx];
-  document.getElementById('task-list').innerHTML=acc.tasks.map(t=>`<div class="item ${t.done?'done':''}"><label style="display:flex;gap:8px;flex:1;"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${t.id})" style="width:auto;" /><strong>${t.text}</strong></label><button class="btn-ghost btn-danger" type="button" onclick="delTask(${t.id})">×</button></div>`).join('');
-  document.getElementById('quick-note').value=acc.note||'';
-  const allSubjects=[...CORE_SUBJECTS,...new Set(acc.courses.map(c=>c.subject))];
-  ['focus-subject-select','alarm-subject'].forEach(id=>{const s=document.getElementById(id);if(s)s.innerHTML=allSubjects.map(n=>`<option value="${n}">${n}</option>`).join('');});
-  document.getElementById('session-history-count').textContent=`${acc.sessionsLog.length} جلسه`;
-  document.getElementById('session-history-list').innerHTML=acc.sessionsLog.map(s=>`<div class="item"><div><strong>${s.subject}</strong><br><small style="color:var(--muted);">${s.weekday} ${s.timeFa} — ${s.note}</small></div><span class="pill active-acc">${fmtSecSmart(s.durationSec)}</span></div>`).join('')||'<div class="jalali-box" style="text-align:center;color:var(--muted);">هنوز جلسه‌ای ثبت نشده است.</div>';
-  document.getElementById('alarm-count-pill').textContent=String(acc.alarms.length);
-  document.getElementById('alarm-list').innerHTML=acc.alarms.map(a=>`<div class="alarm-card"><div><div class="alarm-time-big">${a.time}</div><strong>${a.subject} — ${a.label||'یادآور'}</strong></div><button class="switch-btn ${a.enabled?'':'off'}" type="button" onclick="toggleAlarm(${a.id})">${a.enabled?'فعال':'خاموش'}</button></div>`).join('');
-  document.getElementById('accounts-count-pill').textContent=`${state.accounts.length} حساب`;
-  document.getElementById('accounts-list').innerHTML=state.accounts.map(a=>`<div class="item"><strong>${a.name}</strong>${a.id!==acc.id?`<button class="btn" type="button" onclick="switchAccount('${a.id}')">ورود</button>`:'<span class="pill active-acc">فعال</span>'}</div>`).join('');
-  document.getElementById('notif-status').textContent=('Notification' in window)?Notification.permission:'پشتیبانی نمی‌شود';
-  renderSchedule();renderStats();
-}
-window.toggleTask=id=>{const a=currentAccount();if(!a)return;a.tasks=a.tasks.map(t=>t.id===id?{...t,done:!t.done}:t);persistAccounts();renderAll();};
-window.delTask=id=>{const a=currentAccount();if(!a)return;a.tasks=a.tasks.filter(t=>t.id!==id);persistAccounts();renderAll();};
-window.toggleAlarm=id=>{const a=currentAccount();if(!a)return;a.alarms=a.alarms.map(x=>x.id===id?{...x,enabled:!x.enabled}:x);persistAccounts();renderAll();};
-window.switchAccount=id=>{state.activeAccountId=id;persistAccounts();renderAll();};
-window.startSuggestedFocus=()=>switchTab('view-focus',2);
-
-document.getElementById('add-task-btn').addEventListener('click',()=>{const a=currentAccount(),i=document.getElementById('task-input');if(!a||!i.value.trim())return;a.tasks.unshift({id:Date.now(),text:i.value.trim(),done:false});i.value='';persistAccounts();renderAll();});
-document.getElementById('quick-note').addEventListener('input',e=>{const a=currentAccount();if(!a)return;a.note=e.target.value;persistAccounts();});
-document.getElementById('add-course-btn').addEventListener('click',()=>{const a=currentAccount(),s=document.getElementById('subject-input');if(!a||!s.value.trim())return;a.courses.push({id:Date.now(),day:Number(document.getElementById('day-select').value),subject:s.value.trim(),priority:Number(document.getElementById('priority-select').value)});s.value='';persistAccounts();renderAll();});
-document.getElementById('add-alarm-btn').addEventListener('click',()=>{const a=currentAccount();if(!a)return;const jy=Number(document.getElementById('jalali-year').value),jm=Number(document.getElementById('jalali-month').value),jd=Number(document.getElementById('jalali-day').value);a.alarms.unshift({id:Date.now(),jalaliKey:`${jy}-${String(jm).padStart(2,'0')}-${String(jd).padStart(2,'0')}`,time:document.getElementById('alarm-time').value,enabled:true,subject:document.getElementById('alarm-subject').value,silent:document.getElementById('alarm-silent').checked,label:document.getElementById('alarm-label').value.trim()});persistAccounts();renderAll();});
-document.getElementById('test-alarm-btn').addEventListener('click',()=>{const silent=document.getElementById('alarm-silent').checked;if(navigator.vibrate)try{navigator.vibrate([300,150,300]);}catch(_){}if(!silent)try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.frequency.value=620;g.gain.value=0.1;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+0.6);}catch(_){}if('Notification' in window&&Notification.permission==='granted')new Notification('تست آلارم Plan',{silent});});
-document.getElementById('add-account-btn').addEventListener('click',()=>{const n=document.getElementById('new-account-name').value.trim();if(!n)return;const acc=createEmptyAccount('acc_'+Date.now(),n,document.getElementById('new-account-goal').value);state.accounts.unshift(acc);state.activeAccountId=acc.id;persistAccounts();renderAll();});
-document.getElementById('login-btn').addEventListener('click',()=>{const n=document.getElementById('user-name-input').value.trim();if(!n)return;const acc=createEmptyAccount('acc_'+Date.now(),n,document.getElementById('goal-hours-input').value);state.accounts.unshift(acc);state.activeAccountId=acc.id;persistAccounts();renderAll();});
-document.getElementById('logout-btn').addEventListener('click',()=>{state.activeAccountId='';localStorage.removeItem(K.activeAccountId);renderAll();});
-document.getElementById('notif-btn').addEventListener('click',async()=>{if('Notification' in window){await Notification.requestPermission();renderAll();}});
-document.getElementById('force-update-btn').addEventListener('click',async()=>{try{if('caches' in window){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)));}if('serviceWorker' in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));}}catch(_){}location.href=location.pathname;});
-document.getElementById('clear-missed-list-btn').addEventListener('click',()=>{const a=currentAccount();if(!a)return;a.missedAlarms=[];persistAccounts();renderAll();});
-document.getElementById('dismiss-missed-btn').addEventListener('click',()=>document.getElementById('missed-banner').classList.add('hidden'));
+  event.respondWith(
+    fetch(event.request)
+      .then(response => {
+        if (response && response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy)).catch(() => {});
+        }
+        return response;
+      })
+      .catch(() => caches.match(event.request))
+  );
+});
