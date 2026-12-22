@@ -1,4 +1,4 @@
-const CACHE_NAME = 'plan-studio-v8';
+const CACHE_NAME = 'plan-studio-v9';
 const ASSETS = [
   './',
   './index.html',
@@ -25,6 +25,9 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
 
+  const url = new URL(event.request.url);
+  const isSameOrigin = url.origin === self.location.origin;
+
   if (event.request.mode === 'navigate') {
     event.respondWith(
       fetch(event.request)
@@ -35,15 +38,17 @@ self.addEventListener('fetch', event => {
           }
           return res;
         })
-        .catch(() => caches.match('./index.html'))
+        .catch(() => caches.match('./index.html').then(r => r || caches.match('./')))
     );
     return;
   }
 
+  if (!isSameOrigin) return;
+
   event.respondWith(
     fetch(event.request)
       .then(response => {
-        if (response && response.ok) {
+        if (response && response.ok && response.type === 'basic') {
           const copy = response.clone();
           caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy)).catch(() => {});
         }
