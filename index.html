@@ -3,946 +3,139 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Plan | استودیو هوشمند مطالعه</title>
+  <title>Plan | استودیو مطالعه</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/jpeg" href="./darkplan.jpg" />
-  <link rel="apple-touch-icon" href="./darkplan.jpg" />
-  <meta name="theme-color" content="#5ec4a0" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg-1: #eef4f2; --bg-2: #f6f3fb; --orb-1: #9be7cb; --orb-2: #ffc7d8; --orb-3: #c9bcff;
-      --accent: #3fb68e; --accent-2: #76d8b6; --accent-glow: rgba(63, 182, 142, 0.34); --accent-soft: rgba(63, 182, 142, 0.16);
-      --pastel-lav: #8b6cf6; --pastel-peach: #f2965c; --glass: rgba(255, 255, 255, 0.72); --glass-strong: rgba(255, 255, 255, 0.9);
-      --glass-border: rgba(255, 255, 255, 0.85); --card-shadow: 0 14px 34px rgba(32, 42, 68, 0.1); --text: #1c2433; --muted: #5c6880;
-      --input-bg: rgba(255, 255, 255, 0.88); --tile-bg: rgba(255, 255, 255, 0.62); --danger: #dc4c56; --danger-soft: rgba(220, 76, 86, 0.14);
-      --dock-bg: rgba(255, 255, 255, 0.84); --radius: 24px;
-    }
-    body[data-theme="dark"] {
-      --bg-1: #0f131c; --bg-2: #171c29; --orb-1: rgba(92, 214, 173, 0.25); --orb-2: rgba(244, 143, 177, 0.2); --orb-3: rgba(148, 122, 255, 0.22);
-      --accent: #5cd4ac; --accent-2: #92e6ca; --accent-glow: rgba(92, 214, 173, 0.28); --accent-soft: rgba(92, 214, 173, 0.16);
-      --pastel-lav: #b39cff; --pastel-peach: #ffb685; --glass: rgba(26, 32, 46, 0.76); --glass-strong: rgba(34, 41, 59, 0.9);
-      --glass-border: rgba(255, 255, 255, 0.12); --card-shadow: 0 18px 40px rgba(0, 0, 0, 0.42); --text: #eef2fa; --muted: #9aa6bf;
-      --input-bg: rgba(17, 22, 33, 0.82); --tile-bg: rgba(255, 255, 255, 0.05); --danger: #ff7c85; --danger-soft: rgba(255, 124, 133, 0.16);
-      --dock-bg: rgba(20, 25, 38, 0.86);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body {
-      min-height: 100dvh; color: var(--text);
-      background: linear-gradient(160deg, var(--bg-1), var(--bg-2));
-      padding: calc(12px + env(safe-area-inset-top)) 12px calc(108px + env(safe-area-inset-bottom));
-      overflow-x: hidden; position: relative;
-    }
-    .orb { position: fixed; border-radius: 999px; filter: blur(80px); pointer-events: none; z-index: 0; }
-    .orb-1 { width: 340px; height: 340px; top: -90px; right: -70px; background: var(--orb-1); }
-    .orb-2 { width: 310px; height: 310px; bottom: 20px; left: -80px; background: var(--orb-2); }
-    .orb-3 { width: 260px; height: 260px; top: 44%; left: 38%; background: var(--orb-3); }
-    .container { position: relative; z-index: 1; max-width: 920px; margin: 0 auto; }
-    .glass {
-      background: var(--glass); backdrop-filter: blur(24px) saturate(155%); -webkit-backdrop-filter: blur(24px) saturate(155%);
-      border: 1px solid var(--glass-border); border-radius: var(--radius); box-shadow: var(--card-shadow);
-    }
-    header {
-      position: sticky; top: calc(8px + env(safe-area-inset-top)); z-index: 50;
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      padding: 12px 16px; margin-bottom: 14px; flex-wrap: wrap;
-    }
-    .brand { display: flex; align-items: center; gap: 11px; }
-    .logo { width: 44px; height: 44px; border-radius: 14px; overflow: hidden; border: 1px solid var(--glass-border); flex-shrink: 0; }
-    .logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .brand h1 { font-size: 17px; font-weight: 900; }
-    .brand p { font-size: 11.5px; color: var(--muted); }
-    .header-pills { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; }
-    .pill { font-size: 11.5px; font-weight: 700; padding: 6px 11px; border-radius: 999px; background: var(--glass-strong); border: 1px solid var(--glass-border); display: inline-flex; align-items: center; gap: 5px; color: var(--text); }
-    .pill.peach { color: var(--pastel-peach); }
-    .pill.active-acc { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
-    .theme-toggle { padding: 7px 12px; border-radius: 999px; background: var(--glass-strong); border: 1px solid var(--glass-border); color: var(--text); font-size: 11.5px; font-weight: 800; }
-    .missed-banner { padding: 13px 16px; margin-bottom: 14px; border-right: 4px solid var(--danger); display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .view { display: none; animation: appFade 0.22s ease; }
-    .view.active { display: block; }
-    @keyframes appFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-    @media (max-width: 720px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } .grid-4 { grid-template-columns: repeat(2, 1fr); } }
-    .card { padding: 18px; margin-bottom: 12px; }
-    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
-    .card-head h3 { font-size: 15.5px; font-weight: 900; }
-    .hero-box { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; padding: 18px; border-radius: 20px; background: linear-gradient(135deg, var(--accent-soft), rgba(139, 108, 246, 0.12)); border: 1px solid var(--glass-border); }
-    @media (max-width: 640px) { .hero-box { grid-template-columns: 1fr; } }
-    .ring-wrap { position: relative; width: 116px; height: 116px; margin: 0 auto; display: grid; place-items: center; }
-    .ring-wrap svg { transform: rotate(-90deg); width: 116px; height: 116px; }
-    .ring-bg { fill: none; stroke: rgba(120, 130, 155, 0.22); stroke-width: 10; }
-    .ring-fg { fill: none; stroke: var(--accent); stroke-width: 10; stroke-linecap: round; }
-    .ring-label { position: absolute; text-align: center; }
-    .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-top: 12px; }
-    @media (max-width: 720px) { .kpi-row { grid-template-columns: repeat(2, 1fr); } }
-    .kpi { padding: 13px; border-radius: 16px; background: var(--tile-bg); border: 1px solid var(--glass-border); }
-    .kpi span { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
-    .quote-banner { margin-top: 12px; padding: 13px 15px; border-radius: 16px; background: var(--tile-bg); border-right: 4px solid var(--pastel-lav); display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 12.5px; }
-    button { border: none; cursor: pointer; font-family: inherit; transition: transform 0.12s ease, opacity 0.15s ease; }
-    button:active { transform: scale(0.97); }
-    button:disabled { opacity: 0.48; cursor: not-allowed; }
-    .btn { padding: 10px 16px; border-radius: 14px; font-weight: 800; font-size: 13px; color: #fff; background: linear-gradient(135deg, var(--accent), var(--pastel-lav)); box-shadow: 0 8px 20px var(--accent-glow); }
-    .btn-ghost { padding: 9px 13px; border-radius: 14px; font-weight: 700; font-size: 12px; color: var(--text); background: var(--tile-bg); border: 1px solid var(--glass-border); }
-    .btn-ghost.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 900; }
-    .btn-danger { background: var(--danger-soft); color: var(--danger); border: 1px solid rgba(220, 76, 86, 0.28); }
-    input, select, textarea { width: 100%; padding: 11px 13px; border-radius: 14px; border: 1px solid var(--glass-border); background: var(--input-bg); color: var(--text); font-family: inherit; font-size: 13px; outline: none; }
-    textarea { resize: vertical; min-height: 84px; line-height: 1.7; }
-    .jalali-box { padding: 13px 14px; border-radius: 18px; background: var(--tile-bg); border: 1px solid var(--glass-border); margin-bottom: 10px; }
-    .jalali-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
-    .day-picker { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
-    .list { display: flex; flex-direction: column; gap: 8px; }
-    .item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 16px; background: var(--tile-bg); border: 1px solid var(--glass-border); flex-wrap: wrap; }
-    .item.done strong { text-decoration: line-through; opacity: 0.55; }
-    .alarm-card { padding: 14px 16px; border-radius: 18px; background: var(--tile-bg); border: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .alarm-time-big { font-size: 25px; font-weight: 900; font-variant-numeric: tabular-nums; }
-    .switch-btn { padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 800; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); }
-    .switch-btn.off { background: var(--tile-bg); color: var(--muted); border-color: var(--glass-border); }
-    .timer-display { font-size: 56px; font-weight: 900; text-align: center; letter-spacing: 2px; margin: 12px 0; font-variant-numeric: tabular-nums; }
-    .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-    .seg button { padding: 10px; border-radius: 14px; font-size: 12px; font-weight: 800; background: var(--tile-bg); color: var(--muted); border: 1px solid var(--glass-border); }
-    .seg button.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
-    .timer-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 12px; }
-    .bars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; align-items: end; height: 155px; padding: 14px; border-radius: 16px; background: var(--tile-bg); }
-    .bar-col { display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
-    .bar-fill { width: 100%; max-width: 28px; border-radius: 9px 9px 4px 4px; background: linear-gradient(180deg, var(--pastel-lav), var(--accent)); min-height: 6px; }
-    .backup-box { margin-top: 12px; padding: 14px; border-radius: 16px; background: var(--tile-bg); border: 1px solid var(--glass-border); }
-    .backup-status { font-size: 12px; color: var(--accent); font-weight: 700; margin-top: 8px; min-height: 18px; word-break: break-word; }
-
-    .dock-wrap { position: fixed; bottom: calc(10px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); width: calc(100% - 16px); max-width: 760px; z-index: 999; }
-    .glass-dock { position: relative; display: grid; grid-template-columns: repeat(7, 1fr); padding: 5px; border-radius: 999px; background: var(--dock-bg); backdrop-filter: blur(26px) saturate(170%); -webkit-backdrop-filter: blur(26px) saturate(170%); border: 1px solid var(--glass-border); box-shadow: 0 14px 32px rgba(0, 0, 0, 0.18); }
-    .dock-indicator { position: absolute; top: 5px; bottom: 5px; right: 5px; width: calc((100% - 10px) / 7); border-radius: 999px; background: linear-gradient(135deg, var(--accent), var(--pastel-lav)); transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1); pointer-events: none; }
-    .dock-item { position: relative; z-index: 2; background: transparent; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 2px; border-radius: 999px; font-size: 9.5px; font-weight: 800; }
-    .dock-item svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 2.1; }
-    .dock-item.active { color: #fff; }
-    .auth-screen { max-width: 430px; margin: 72px auto; padding: 30px; text-align: center; }
-
-    .nb-shell { position: relative; min-height: 520px; }
-    .nb-topbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
-    .nb-search-wrap { flex: 1; min-width: 180px; }
-    .nb-month-title { font-size: 13px; font-weight: 900; color: var(--muted); margin: 16px 2px 8px; display: flex; align-items: center; gap: 8px; }
-    .nb-month-title::after { content: ""; flex: 1; height: 1px; background: var(--glass-border); }
-    .nb-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    @media (min-width: 780px) { .nb-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    .nb-tile-wrap { display: flex; flex-direction: column; gap: 6px; }
-    .nb-tile {
-      aspect-ratio: 1 / 1; width: 100%; border-radius: 24px; padding: 14px;
-      background: var(--tile-bg); border: 1px solid var(--glass-border);
-      box-shadow: 0 10px 24px rgba(32, 42, 68, 0.08);
-      display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
-      cursor: pointer; text-align: right; position: relative; overflow: hidden;
-    }
-    .nb-tile:hover { border-color: var(--accent); }
-    .nb-tile.active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
-    .nb-tile-body { font-size: 12px; line-height: 1.65; color: var(--text); opacity: 0.92; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; white-space: pre-wrap; }
-    .nb-tile-thumb { width: 100%; height: 68px; object-fit: cover; border-radius: 13px; border: 1px solid var(--glass-border); margin-bottom: 6px; }
-    .nb-tile-badges { display: flex; gap: 4px; flex-wrap: wrap; }
-    .nb-mini-badge { font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: var(--glass-strong); border: 1px solid var(--glass-border); color: var(--muted); }
-    .nb-tile-caption { text-align: center; padding: 0 4px; }
-    .nb-tile-caption strong { display: block; font-size: 12.5px; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .nb-tile-caption small { font-size: 11px; color: var(--muted); }
-    .nb-fab {
-      position: fixed; left: 20px; bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 980;
-      width: 58px; height: 58px; border-radius: 20px;
-      display: grid; place-items: center; font-size: 28px; color: #fff;
-      background: linear-gradient(135deg, var(--accent), var(--pastel-lav));
-      box-shadow: 0 14px 30px var(--accent-glow);
-    }
-    @media (min-width: 780px) { .nb-fab { left: calc(50% - 370px); } }
-    .nb-editor-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--glass-border); }
-    .hidden { display: none !important; }
-  </style>
+  <link rel="stylesheet" href="./style.css" />
 </head>
 <body data-theme="light">
-  <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
-  <div class="container">
-    <section id="auth-view" class="glass auth-screen hidden">
-      <div class="logo" style="margin:0 auto;width:64px;height:64px;"><img src="./darkplan.jpg" alt="لوگوی Plan" /></div>
-      <h2 style="margin:14px 0 8px;">استودیو Plan</h2>
-      <input id="user-name-input" type="text" placeholder="نام تو (مثلاً: سید علی حسینی)" maxlength="40" />
-      <input id="goal-hours-input" type="number" min="1" max="8" value="4" style="margin-top:8px;" />
-      <button id="login-btn" class="btn" style="width:100%;padding:12px;margin-top:12px;">ورود به داشبورد</button>
+  <div class="app">
+    <header class="glass topbar">
+      <div class="brand">
+        <img src="./darkplan.jpg" alt="Plan" class="logo" />
+        <div><h1 id="welcome-text">Plan</h1><small id="today-date"></small></div>
+      </div>
+      <div class="row">
+        <button id="theme-btn" class="ghost" type="button">دارک</button>
+        <span class="pill" id="kpi-today">0s</span>
+      </div>
+    </header>
+
+    <div id="update-banner" class="glass banner hidden">
+      <span>نسخه جدید آماده است. دانلود و اعمال شود؟</span>
+      <div class="row">
+        <button id="update-yes" class="btn" type="button">آره</button>
+        <button id="update-no" class="ghost" type="button">نه</button>
+      </div>
+    </div>
+
+    <section id="view-home" class="view active glass card">
+      <div class="row between">
+        <div><h2 id="hero-subject">مطالعه امروز</h2><small id="hero-sub">کرنومتر با خروج از اپ نوت می‌فرستد.</small></div>
+        <button class="btn" type="button" onclick="goTab('view-focus',1)">شروع تمرکز</button>
+      </div>
+      <div class="grid-2 mt">
+        <div class="box">
+          <div class="row between mb"><strong>تسک‌ها</strong><span id="task-count">0/0</span></div>
+          <div class="row mb"><input id="task-input" placeholder="تسک جدید..." /><button id="add-task-btn" class="btn" type="button">+</button></div>
+          <div id="task-list" class="list"></div>
+        </div>
+        <div class="box">
+          <strong class="block mb">یادداشت سریع</strong>
+          <textarea id="quick-note" placeholder="نکته امروز..."></textarea>
+        </div>
+      </div>
     </section>
 
-    <main id="app-view" class="hidden">
-      <header class="glass">
-        <div class="brand">
-          <div class="logo"><img src="./darkplan.jpg" alt="لوگوی Plan" /></div>
-          <div><h1 id="welcome-text">سلام!</h1><p id="today-date"></p></div>
-        </div>
-        <div class="header-pills">
-          <button id="quick-theme-btn" class="theme-toggle">🌙 دارک</button>
-          <span class="pill peach" id="streak-pill">🔥 ۰ روز</span>
-          <span class="pill" id="level-pill">⚡ سطح ۱</span>
-        </div>
-      </header>
+    <section id="view-focus" class="view glass card">
+      <div class="row between mb">
+        <h2>کرنومتر و تمرکز</h2>
+        <select id="focus-subject" class="w-auto">
+          <option>ریاضی</option><option>علوم</option><option>فارسی</option><option>انگلیسی</option><option>برنامه‌نویسی</option>
+        </select>
+      </div>
+      <div id="timer-display" class="clock">00:00:00</div>
+      <div id="timer-meta" class="muted center mb">آماده</div>
+      <div class="row center mb">
+        <button id="t-start" class="btn" type="button">شروع</button>
+        <button id="t-pause" class="ghost" type="button">توقف</button>
+        <button id="t-save" class="btn" type="button">ثبت</button>
+        <button id="t-reset" class="ghost danger" type="button">ریست</button>
+      </div>
+      <input id="session-note" placeholder="یادداشت جلسه..." class="mb" />
+      <div id="timer-status" class="status"></div>
+      <div id="session-list" class="list mt"></div>
+    </section>
 
-      <div id="update-banner" class="glass missed-banner hidden" style="border-right-color:var(--accent);">
-        <div>
-          <strong>نسخه جدید Plan آماده است</strong>
-          <small style="display:block;color:var(--muted);">نسخه جدید در پس‌زمینه دریافت شد. الان اعمال شود؟</small>
-        </div>
-        <div style="display:flex;gap:6px;">
-          <button id="update-accept-btn" class="btn" type="button">آره، به‌روزرسانی کن</button>
-          <button id="update-decline-btn" class="btn-ghost" type="button">نه</button>
+    <section id="view-notebook" class="view glass card">
+      <div class="row between mb">
+        <h2>دفترچه</h2>
+        <div class="row">
+          <button id="nb-lock-btn" class="ghost" type="button">قفل</button>
+          <button id="nb-reset-pin" class="ghost danger" type="button">ریست رمز (1234)</button>
+          <button id="nb-back-btn" class="ghost hidden" type="button">لیست</button>
         </div>
       </div>
 
-      <div id="missed-banner" class="glass missed-banner hidden">
-        <div><strong id="missed-title"></strong><small id="missed-details"></small></div>
-        <div style="display:flex;gap:6px;">
-          <button class="btn" onclick="switchTab('view-alarms', 3)">مشاهده آلارم‌ها</button>
-          <button id="dismiss-missed-btn" class="btn-ghost btn-danger">متوجه شدم</button>
+      <div id="nb-unlock-box" class="box hidden mb">
+        <div class="row">
+          <input id="nb-pin-input" type="password" placeholder="رمز دفترچه" />
+          <button id="nb-unlock-btn" class="btn" type="button">باز کردن</button>
         </div>
+        <div id="nb-lock-status" class="status"></div>
       </div>
 
-      <section id="view-home" class="view active">
-        <div class="glass card">
-          <div class="hero-box">
-            <div>
-              <span class="pill" id="today-day-badge">امروز</span>
-              <h2 id="suggestion-subject" style="margin:6px 0;">مطالعه هوشمند امروز</h2>
-              <p id="suggestion-tip" style="font-size:13px;color:var(--muted);">هر زمان خارج از اپ بروی، کرنومتر با ساعت سیستم همگام می‌ماند و نوت می‌فرستد.</p>
-              <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
-                <button class="btn" onclick="startSuggestedFocus()">شروع فوری این درس</button>
-                <button class="btn-ghost" onclick="switchTab('view-schedule', 1)">مدیریت برنامه</button>
-              </div>
-            </div>
-            <div class="ring-wrap">
-              <svg viewBox="0 0 120 120"><circle class="ring-bg" cx="60" cy="60" r="50"></circle><circle class="ring-fg" id="goal-ring" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16"></circle></svg>
-              <div class="ring-label"><strong id="suggestion-hours">0h</strong><span id="goal-pct-label">۰٪ هدف</span></div>
-            </div>
-          </div>
-          <div class="kpi-row">
-            <div class="kpi"><span>مطالعه امروز</span><strong id="kpi-today">0 ثانیه</strong></div>
-            <div class="kpi"><span>کل درس‌ها</span><strong id="kpi-courses">0</strong></div>
-            <div class="kpi"><span>تسک‌های انجام‌شده</span><strong id="kpi-tasks">0/0</strong></div>
-            <div class="kpi"><span>امتیاز XP</span><strong id="kpi-xp">0</strong></div>
-          </div>
-          <div class="quote-banner"><span id="quote-text"></span><button class="btn-ghost" onclick="nextQuote()">جمله جدید</button></div>
+      <div id="nb-grid-view">
+        <div class="row mb">
+          <input id="nb-search" placeholder="جستجو..." />
+          <button id="nb-new-btn" class="btn" type="button">+ جدید</button>
         </div>
-        <div class="grid-2">
-          <div class="glass card">
-            <div class="card-head"><h3>چک‌لیست تثبیت امروز</h3><span class="pill" id="task-count-pill">0</span></div>
-            <div style="display:flex;gap:8px;margin-bottom:10px;"><input id="task-input" type="text" placeholder="مثلاً: حل ۵ تست" /><button id="add-task-btn" class="btn">+</button></div>
-            <div id="task-list" class="list"></div>
-          </div>
-          <div class="glass card">
-            <div class="card-head"><h3>یادداشت سریع روز</h3><span class="pill">ذخیره‌شده</span></div>
-            <textarea id="quick-note" placeholder="نکته‌های عمومی امروز..."></textarea>
-          </div>
+        <div id="nb-grid" class="nb-grid"></div>
+      </div>
+
+      <div id="nb-editor-view" class="hidden">
+        <div class="row between mb">
+          <input id="nb-title" placeholder="عنوان..." />
+          <label class="row small"><input id="nb-item-lock" type="checkbox" class="w-auto" /> قفل</label>
         </div>
-      </section>
-
-      <section id="view-schedule" class="view">
-        <div class="glass card">
-          <div class="card-head"><h3>برنامه کلاسی هفتگی</h3><span class="pill" id="course-count">0 درس</span></div>
-          <div class="day-picker" id="filter-days"></div>
-          <div class="grid-2" style="margin-bottom:10px;">
-            <select id="day-select"><option value="6">شنبه</option><option value="0">یکشنبه</option><option value="1">دوشنبه</option><option value="2">سه‌شنبه</option><option value="3">چهارشنبه</option><option value="4">پنجشنبه</option><option value="5">جمعه</option></select>
-            <select id="priority-select"><option value="3">اهمیت بالا (۴ ساعت)</option><option value="2">اهمیت متوسط (۲ ساعت)</option><option value="1">اهمیت کم (۱ ساعت)</option></select>
-          </div>
-          <div style="display:flex;gap:8px;margin-bottom:12px;"><input id="subject-input" type="text" placeholder="نام درس" /><button id="add-course-btn" class="btn">افزودن درس</button></div>
-          <div id="schedule-list" class="list"></div>
+        <textarea id="nb-body" placeholder="متن یادداشت..." class="mb"></textarea>
+        <div class="row mb">
+          <label class="ghost flex-1 center">گالری<input id="nb-gallery" type="file" accept="image/*" class="hidden" /></label>
+          <label class="ghost flex-1 center">دوربین<input id="nb-camera" type="file" accept="image/*" capture="environment" class="hidden" /></label>
+          <button id="nb-rec" class="ghost flex-1" type="button">ضبط صدا</button>
+          <button id="nb-stop" class="ghost danger" type="button" disabled>توقف</button>
         </div>
-      </section>
-
-      <section id="view-focus" class="view">
-        <div class="glass card">
-          <div class="card-head"><h3>اتاق تمرکز عمیق</h3><select id="focus-subject-select" style="max-width:230px;"></select></div>
-          <div class="seg">
-            <button id="mode-stopwatch" class="active" type="button">کرنومتر</button>
-            <button id="mode-pomodoro" type="button">پومودورو (۲۵م)</button>
-            <button id="mode-deep" type="button">بلوک (۶۰م)</button>
-          </div>
-          <div class="timer-display" id="timer-display">00:00:00</div>
-          <div class="timer-sub" id="timer-bg-status" style="text-align:center;font-size:12px;color:var(--muted);margin-bottom:10px;">در حالت آماده — زمان ثبت‌نشده: 0 ثانیه</div>
-          <div class="timer-actions">
-            <button id="timer-start" class="btn" type="button">شروع</button>
-            <button id="timer-pause" class="btn-ghost" type="button">توقف موقت</button>
-            <button id="timer-save" class="btn" type="button">ثبت جلسه</button>
-            <button id="timer-reset" class="btn-ghost btn-danger" type="button">ریست</button>
-          </div>
-          <textarea id="session-note-input" placeholder="یادداشت مخصوص همین جلسه..."></textarea>
-          <div id="timer-status" class="backup-status"></div>
+        <div id="nb-media" class="list mb"></div>
+        <canvas id="nb-canvas" width="420" height="160" class="canvas mb"></canvas>
+        <div class="row">
+          <button id="nb-save" class="btn" type="button">ذخیره</button>
+          <button id="nb-delete" class="ghost danger" type="button">حذف</button>
         </div>
-        <div class="glass card">
-          <div class="card-head"><h3>تاریخچه کامل جلسات</h3><span class="pill" id="session-history-count">0 جلسه</span></div>
-          <div id="session-history-list" class="list"></div>
-        </div>
-      </section>
+        <div id="nb-status" class="status"></div>
+      </div>
+    </section>
 
-      <section id="view-alarms" class="view">
-        <div class="glass card">
-          <div class="card-head"><h3>استودیو آلارم شخصی</h3><span class="pill peach">تقویم فارسی</span></div>
-          <div class="jalali-box">
-            <div class="jalali-head"><span>تاریخ شمسی</span><button type="button" class="btn-ghost" id="set-today-jalali">امروز</button></div>
-            <div class="grid-4"><select id="jalali-year"></select><select id="jalali-month"></select><select id="jalali-day"></select><input id="alarm-time" type="time" value="07:30" /></div>
-          </div>
-          <div class="grid-3" style="margin-bottom:10px;">
-            <select id="alarm-subject"></select>
-            <select id="alarm-snooze"><option value="5">اسنوز ۵ دقیقه</option><option value="10" selected>اسنوز ۱۰ دقیقه</option><option value="15">اسنوز ۱۵ دقیقه</option></select>
-            <select id="alarm-vibration"><option value="standard">ویبره استاندارد</option><option value="pulse">ویبره پالسی سریع</option><option value="gentle">ویبره ملایم</option></select>
-          </div>
-          <div class="grid-2" style="margin-bottom:10px;">
-            <select id="alarm-sound"><option value="bell">زنگ نرم مطالعه</option><option value="digital">زنگ دیجیتال</option><option value="wake">زنگ بیدارباش</option></select>
-            <input id="alarm-label" type="text" placeholder="عنوان دلخواه" />
-          </div>
-          <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;margin-bottom:12px;">
-            <input id="alarm-silent" type="checkbox" style="width:auto;" /><span>اعلان بی‌صدا (فقط ویبره و نمایش نوت)</span>
-          </label>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;"><button id="add-alarm-btn" class="btn">ساخت آلارم</button><button id="test-alarm-btn" class="btn-ghost">تست ویبره و صدا</button></div>
-        </div>
-        <div class="glass card"><div class="card-head"><h3>آلارم‌های ثبت‌شده</h3><span class="pill" id="alarm-count-pill">0</span></div><div id="alarm-list" class="list"></div></div>
-        <div class="glass card"><div class="card-head"><h3>آلارم‌های از دست‌رفته</h3><button id="clear-missed-list-btn" class="btn-ghost btn-danger">پاک کردن</button></div><div id="missed-alarms-list" class="list"></div></div>
-      </section>
-
-      <section id="view-notebook" class="view">
-        <div class="glass card nb-shell">
-          <div class="card-head">
-            <h3>📓 دفترچه یادداشت</h3>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button id="nb-lock-toggle-btn" class="btn-ghost" type="button">🔒 قفل دفترچه</button>
-              <button id="nb-reset-pin-top-btn" class="btn-ghost btn-danger" type="button">تنظیم مجدد رمز</button>
-              <button id="nb-back-grid-btn" class="btn-ghost hidden" type="button">⊞ همه یادداشت‌ها</button>
-            </div>
-          </div>
-
-          <div id="nb-unlock-box" class="jalali-box hidden">
-            <strong>این دفترچه قفل است</strong>
-            <p style="font-size:12px;color:var(--muted);margin:6px 0 10px;">رمز عبور را وارد کن تا یادداشت‌ها باز شوند.</p>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <input id="nb-unlock-pin" type="password" placeholder="رمز عبور" style="max-width:220px;" />
-              <button id="nb-unlock-btn" class="btn" type="button">باز کردن</button>
-              <button id="nb-reset-pin-btn" class="btn-ghost btn-danger" type="button">تنظیم مجدد رمز</button>
-            </div>
-            <div id="nb-lock-status" class="backup-status"></div>
-          </div>
-
-          <div id="nb-workspace">
-            <div id="nb-grid-view">
-              <div class="nb-topbar">
-                <div class="nb-search-wrap"><input id="nb-search" type="text" placeholder="جستجو در عنوان و متن یادداشت‌ها..." /></div>
-                <button id="nb-filter-all" class="btn-ghost active" type="button">همه</button>
-                <button id="nb-filter-locked" class="btn-ghost" type="button">قفل‌شده</button>
-              </div>
-              <div id="nb-grid-container"></div>
-              <button id="nb-fab-add" class="nb-fab" type="button" title="یادداشت جدید">+</button>
-            </div>
-
-            <div id="nb-editor-view" class="hidden">
-              <div class="nb-editor-head">
-                <input id="nb-title" type="text" placeholder="عنوان یادداشت..." style="flex:1;min-width:200px;" />
-                <label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;">
-                  <input id="nb-item-lock" type="checkbox" style="width:auto;" /><span>قفل این یادداشت</span>
-                </label>
-              </div>
-
-              <textarea id="nb-body" placeholder="اینجا بنویس..." style="min-height:140px;margin-bottom:10px;"></textarea>
-
-              <div class="grid-3" style="gap:8px;margin-bottom:10px;">
-                <label class="btn-ghost" style="text-align:center;cursor:pointer;">
-                  🖼️ انتخاب از گالری
-                  <input id="nb-img-gallery" type="file" accept="image/*" class="hidden" />
-                </label>
-                <label class="btn-ghost" style="text-align:center;cursor:pointer;">
-                  📷 عکس با دوربین
-                  <input id="nb-img-camera" type="file" accept="image/*" capture="environment" class="hidden" />
-                </label>
-                <div style="display:flex;gap:6px;">
-                  <button id="nb-rec-btn" class="btn-ghost" type="button" style="flex:1;">🎙️ ضبط صدا</button>
-                  <button id="nb-stop-btn" class="btn-ghost btn-danger" type="button" disabled>توقف</button>
-                </div>
-              </div>
-
-              <div id="nb-media-preview" class="list" style="margin-bottom:10px;"></div>
-
-              <div class="jalali-box" style="margin-bottom:10px;">
-                <div class="jalali-head">
-                  <span>🎨 بوم نقاشی</span>
-                  <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-                    <input id="nb-brush-color" type="color" value="#3fb68e" style="width:42px;height:34px;padding:2px;" />
-                    <input id="nb-brush-size" type="range" min="2" max="18" value="4" style="width:80px;padding:0;" />
-                    <button id="nb-eraser-btn" class="btn-ghost" type="button">پاک‌کن</button>
-                    <button id="nb-clear-canvas-btn" class="btn-ghost btn-danger" type="button">پاک کردن</button>
-                  </div>
-                </div>
-                <canvas id="nb-canvas" width="460" height="210" style="width:100%;height:210px;border-radius:12px;background:#ffffff;touch-action:none;border:1px solid var(--glass-border);"></canvas>
-              </div>
-
-              <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button id="nb-save-btn" class="btn" type="button">ذخیره و بازگشت</button>
-                <button id="nb-delete-btn" class="btn-ghost btn-danger" type="button">حذف یادداشت</button>
-              </div>
-              <div id="nb-status" class="backup-status"></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="view-stats" class="view">
-        <div class="glass card">
-          <div class="card-head"><h3>آمار دقیق مطالعه</h3><span class="pill" id="stats-range-badge">۱ روز اخیر</span></div>
-          <div class="grid-4" style="margin-bottom:14px;">
-            <button class="btn-ghost active" data-range="1d">۱ روز</button><button class="btn-ghost" data-range="1m">۱ ماه</button>
-            <button class="btn-ghost" data-range="3m">۳ ماه</button><button class="btn-ghost" data-range="1y">۱ سال اخیر</button>
-          </div>
-          <div class="bars" id="weekly-bars"></div>
-          <div class="kpi-row">
-            <div class="kpi"><span>مجموع بازه</span><strong id="stats-total-pill">0 ثانیه</strong></div>
-            <div class="kpi"><span>جلسات بازه</span><strong id="stats-sessions">0</strong></div>
-            <div class="kpi"><span>میانگین جلسه</span><strong id="stats-avg">0 ثانیه</strong></div>
-            <div class="kpi"><span>درس اولویت‌دار</span><strong id="stats-top">—</strong></div>
-          </div>
-        </div>
-      </section>
-
-      <section id="view-settings" class="view">
-        <div class="glass card">
-          <div class="card-head"><h3>حساب‌ها</h3><span class="pill active-acc" id="accounts-count-pill">۱ حساب</span></div>
-          <div class="grid-3" style="margin-bottom:12px;">
-            <input id="new-account-name" type="text" placeholder="نام حساب جدید" maxlength="40" />
-            <input id="new-account-goal" type="number" min="1" max="8" value="4" />
-            <button id="add-account-btn" class="btn">+ افزودن حساب</button>
-          </div>
-          <div id="accounts-list" class="list"></div>
-        </div>
-        <div class="glass card">
-          <div class="card-head"><h3>تنظیمات و تم</h3><span class="pill">Plan</span></div>
-          <div class="item"><div><strong>تم ظاهری</strong></div><div style="display:flex;gap:6px;"><button class="btn-ghost" onclick="setTheme('light')">☀️ لایت</button><button class="btn-ghost" onclick="setTheme('dark')">🌙 دارک</button></div></div>
-          <div class="item" style="margin-top:8px;"><div><strong>استایل آیکون</strong><br><small id="icon-style-status"></small></div><div style="display:flex;gap:6px;"><button type="button" class="btn-ghost" data-icon-style="dark">تیره</button><button type="button" class="btn-ghost" data-icon-style="light">روشن</button></div></div>
-          <div class="item" style="margin-top:8px;"><div><strong>به‌روزرسانی و پاک‌سازی کش</strong><br><small>اطلاعاتت پاک نمی‌شود</small></div><button id="force-update-btn" type="button" class="btn-ghost">آپدیت و رفرش</button></div>
-          <div class="item" style="margin-top:8px;"><div><strong>نوتیفیکیشن</strong><br><small id="notif-status"></small></div><button id="notif-btn" class="btn-ghost">فعال‌سازی</button></div>
-          <div class="item" style="margin-top:8px;flex-wrap:wrap;">
-            <div><strong>بکاپ</strong></div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button id="export-btn" class="btn-ghost">دانلود بکاپ</button><button id="copy-backup-btn" class="btn-ghost">کپی متن</button>
-              <button id="restore-backup-btn" class="btn">بارگذاری</button><button id="logout-btn" class="btn-ghost btn-danger">خروج</button>
-            </div>
-          </div>
-          <div class="backup-box"><textarea id="backup-text"></textarea><div id="backup-status" class="backup-status"></div></div>
-        </div>
-      </section>
-    </main>
+    <section id="view-settings" class="view glass card">
+      <h2>تنظیمات و بکاپ</h2>
+      <div class="row mt mb">
+        <input id="acc-name" placeholder="نام کاربر (مثلاً سید علی حسینی)" />
+        <button id="save-acc-btn" class="btn" type="button">ذخیره</button>
+      </div>
+      <div class="row mb">
+        <button id="notif-perm-btn" class="ghost" type="button">مجوز نوتیفیکیشن</button>
+        <button id="export-btn" class="ghost" type="button">خروجی JSON</button>
+      </div>
+      <textarea id="backup-box" placeholder="بکاپ JSON..."></textarea>
+    </section>
   </div>
 
-  <nav id="dock-wrap" class="dock-wrap hidden">
-    <div class="glass-dock">
-      <div class="dock-indicator" id="dock-indicator"></div>
-      <button class="dock-item active" data-target="view-home" data-index="0"><svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg><span>خانه</span></button>
-      <button class="dock-item" data-target="view-schedule" data-index="1"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg><span>برنامه</span></button>
-      <button class="dock-item" data-target="view-focus" data-index="2"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><span>تمرکز</span></button>
-      <button class="dock-item" data-target="view-alarms" data-index="3"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/></svg><span>آلارم</span></button>
-      <button class="dock-item" data-target="view-notebook" data-index="4"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>دفترچه</span></button>
-      <button class="dock-item" data-target="view-stats" data-index="5"><svg viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V8M17 16v-3"/></svg><span>آمار</span></button>
-      <button class="dock-item" data-target="view-settings" data-index="6"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/></svg><span>تنظیمات</span></button>
-    </div>
+  <nav class="glass dock">
+    <button class="dock-btn active" data-t="view-home" data-i="0" type="button">خانه</button>
+    <button class="dock-btn" data-t="view-focus" data-i="1" type="button">کرنومتر</button>
+    <button class="dock-btn" data-t="view-notebook" data-i="2" type="button">دفترچه</button>
+    <button class="dock-btn" data-t="view-settings" data-i="3" type="button">تنظیمات</button>
   </nav>
 
-  <script>
-    const CORE_SUBJECTS = ['ریاضی','علوم','فارسی','نگارش و ادبیات','مطالعات اجتماعی','عربی','زبان انگلیسی','تفکر و سواد رسانه‌ای','کار و فناوری'];
-    const JALALI_MONTHS = ['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
-    const K = { accounts:'Plan_v8_accounts', activeAccountId:'Plan_v8_active_account', timerRun:'Plan_v9_timer_run', theme:'Plan_pastel_theme', iconStyle:'Plan_icon_style' };
-    const ICON_PATHS = { dark:{src:'./darkplan.jpg',label:'تیره (darkplan.jpg)'}, light:{src:'./lightplan.jpg',label:'روشن (lightplan.jpg)'} };
-    const DAYS = { 6:'شنبه',0:'یکشنبه',1:'دوشنبه',2:'سه‌شنبه',3:'چهارشنبه',4:'پنجشنبه',5:'جمعه' };
-    const QUOTES = ['یک ساعت تمرکز واقعی از سه ساعت ورق زدن بی‌هدف باارزش‌تر است.','استمرار کوچک هر روز، نتیجه بزرگی که در شب امتحان می‌خواهی می‌سازد.'];
-    const todayKey = () => new Date().toISOString().slice(0,10);
-
-    function createEmptyAccount(id,name,goalHours=4){return{id,name,goalHours:Math.max(1,Math.min(8,Number(goalHours)||4)),courses:[],tasks:[],note:'',history:{},sessionsLog:[],alarms:[],missedAlarms:[],streak:0,lastStudyDay:''};}
-    function loadAccounts(){let list=JSON.parse(localStorage.getItem(K.accounts)||'null');if(!Array.isArray(list))list=[];return list;}
-    function toAsciiDigits(str){const m={'۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9'};return String(str).replace(/[۰-۹]/g,c=>m[c]??c);}
-    function getJalaliParts(d){const p=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{year:'numeric',month:'numeric',day:'numeric'}).formatToParts(d);const jy=Number(toAsciiDigits(p.find(x=>x.type==='year')?.value||'1405'));const jm=Number(toAsciiDigits(p.find(x=>x.type==='month')?.value||'1'));const jd=Number(toAsciiDigits(p.find(x=>x.type==='day')?.value||'1'));return{jy,jm,jd,key:`${jy}-${String(jm).padStart(2,'0')}-${String(jd).padStart(2,'0')}`};}
-    function initJalaliPicker(){const nowJ=getJalaliParts(new Date()),ySel=document.getElementById('jalali-year'),mSel=document.getElementById('jalali-month'),dSel=document.getElementById('jalali-day');ySel.innerHTML=[nowJ.jy,nowJ.jy+1,nowJ.jy+2].map(y=>`<option value="${y}">${y}</option>`).join('');mSel.innerHTML=JALALI_MONTHS.map((n,i)=>`<option value="${i+1}">${n}</option>`).join('');function fill(){const m=Number(mSel.value),y=Number(ySel.value),leap=((y+38)*31)%128<31,maxD=m<=6?31:(m<=11?30:(leap?30:29));dSel.innerHTML=Array.from({length:maxD},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('');dSel.value=String(Math.min(Number(dSel.value||nowJ.jd),maxD));}ySel.value=String(nowJ.jy);mSel.value=String(nowJ.jm);fill();dSel.value=String(nowJ.jd);ySel.addEventListener('change',fill);mSel.addEventListener('change',fill);document.getElementById('set-today-jalali').addEventListener('click',()=>{const t=getJalaliParts(new Date());ySel.value=String(t.jy);mSel.value=String(t.jm);fill();dSel.value=String(t.jd);});}
-    initJalaliPicker();
-
-    const accounts=loadAccounts(),savedActive=localStorage.getItem(K.activeAccountId),activeAcc=accounts.find(a=>a.id===savedActive)||accounts[0]||null;
-    const state={accounts,activeAccountId:activeAcc?activeAcc.id:'',theme:localStorage.getItem(K.theme)||'light',iconStyle:localStorage.getItem(K.iconStyle)||'dark',quoteIdx:0,mode:'stopwatch',running:false,accumulatedSec:0,interval:null};
-    function currentAccount(){return state.accounts.find(a=>a.id===state.activeAccountId)||null;}
-    function persistAccounts(){localStorage.setItem(K.accounts,JSON.stringify(state.accounts));if(state.activeAccountId)localStorage.setItem(K.activeAccountId,state.activeAccountId);else localStorage.removeItem(K.activeAccountId);}
-    function applyIconStyle(k){const key=ICON_PATHS[k]?k:'dark';state.iconStyle=key;localStorage.setItem(K.iconStyle,key);document.querySelectorAll('.logo img').forEach(img=>img.src=ICON_PATHS[key].src);const el=document.getElementById('icon-style-status');if(el)el.textContent=ICON_PATHS[key].label;}
-    document.querySelectorAll('[data-icon-style]').forEach(b=>b.addEventListener('click',()=>applyIconStyle(b.dataset.iconStyle)));
-    function applyTheme(t){state.theme=t==='dark'?'dark':'light';document.body.setAttribute('data-theme',state.theme);localStorage.setItem(K.theme,state.theme);document.getElementById('quick-theme-btn').textContent=state.theme==='light'?'🌙 دارک':'☀️ لایت';}
-    window.setTheme=applyTheme;document.getElementById('quick-theme-btn').addEventListener('click',()=>applyTheme(state.theme==='light'?'dark':'light'));applyTheme(state.theme);applyIconStyle(state.iconStyle);
-
-    function switchTab(id,idx){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id)?.classList.add('active');const items=[...document.querySelectorAll('.dock-item')];const btn=items.find(b=>b.dataset.target===id)||items[idx];const i=btn?Number(btn.dataset.index):0;items.forEach(b=>b.classList.remove('active'));btn?.classList.add('active');document.getElementById('dock-indicator').style.transform=`translateX(-${i*100}%)`;if(id==='view-settings')refreshBackupBox();if(id==='view-focus')syncTimerFromClock();}
-    window.switchTab=switchTab;document.querySelectorAll('.dock-item').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.target,Number(b.dataset.index))));
-    function fmtSecSmart(s){s=Math.max(0,Math.floor(s));if(s<60)return`${s} ثانیه`;const m=Math.floor(s/60);return s<3600?`${m} دقیقه`:`${Math.floor(s/3600)} ساعت و ${m%60} دقیقه`;}
-    function nextQuote(){state.quoteIdx=(state.quoteIdx+1)%QUOTES.length;document.getElementById('quote-text').textContent=QUOTES[state.quoteIdx];}
-    function fmtClock(s){s=Math.max(0,Math.floor(s));return`${String(Math.floor(s/3600)).padStart(2,'0')}:${String(Math.floor((s%3600)/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;}
-
-    function readTimerData(){try{return JSON.parse(localStorage.getItem(K.timerRun)||'null');}catch(_){return null;}}
-    function writeTimerData(o){if(!o)localStorage.removeItem(K.timerRun);else localStorage.setItem(K.timerRun,JSON.stringify(o));}
-    function setTimerStatus(msg){const el=document.getElementById('timer-status');if(el)el.textContent=msg;}
-
-    function computeCurrentElapsedSec(){
-      const saved=readTimerData();
-      if(!saved)return state.accumulatedSec;
-      const base=Number(saved.accumulatedSec||0);
-      if(!saved.running||!saved.startedAtTs)return base;
-      return base+Math.max(0,Math.floor((Date.now()-saved.startedAtTs)/1000));
-    }
-
-    function syncTimerFromClock(){
-      const saved=readTimerData();
-      const mode=saved?.mode||state.mode;
-      state.mode=mode;
-      document.querySelectorAll('.seg button').forEach(b=>b.classList.remove('active'));
-      document.getElementById('mode-'+mode)?.classList.add('active');
-
-      const elapsed=computeCurrentElapsedSec();
-      state.accumulatedSec=elapsed;
-      state.running=Boolean(saved?.running);
-      const planned=Number(saved?.totalPlanned||(mode==='pomodoro'?1500:(mode==='deep'?3600:0)));
-      const displaySec=mode==='stopwatch'?elapsed:Math.max(0,planned-elapsed);
-
-      document.getElementById('timer-display').textContent=fmtClock(displaySec);
-      document.getElementById('timer-bg-status').textContent=
-        (state.running?'در حال اجرا (همگام با ساعت سیستم)':'متوقف / آماده') + ` — زمان قابل ثبت: ${fmtSecSmart(elapsed)}`;
-    }
-
-    function startTimerLoop(){clearInterval(state.interval);state.interval=setInterval(syncTimerFromClock,500);}
-
-    function startTimer(){
-      if(!currentAccount()){setTimerStatus('خطا: ابتدا وارد حساب کاربری شو.');return;}
-      const saved=readTimerData()||{};
-      const base=computeCurrentElapsedSec();
-      const planned=state.mode==='pomodoro'?1500:(state.mode==='deep'?3600:0);
-      writeTimerData({running:true,mode:state.mode,accumulatedSec:base,startedAtTs:Date.now(),totalPlanned:planned});
-      startTimerLoop();
-      syncTimerFromClock();
-      setTimerStatus('کرنومتر شروع شد.');
-    }
-
-    function pauseTimer(){
-      const saved=readTimerData();
-      const elapsed=computeCurrentElapsedSec();
-      writeTimerData({running:false,mode:saved?.mode||state.mode,accumulatedSec:elapsed,startedAtTs:null,totalPlanned:saved?.totalPlanned||0});
-      clearInterval(state.interval);state.interval=null;
-      syncTimerFromClock();
-      setTimerStatus(`توقف موقت انجام شد (${fmtSecSmart(elapsed)} محفوظ است؛ برای ذخیره «ثبت جلسه» را بزن).`);
-    }
-
-    function saveTimerSession(){
-      const acc=currentAccount();
-      if(!acc){setTimerStatus('خطا: حساب فعالی پیدا نشد.');return;}
-      const elapsed=computeCurrentElapsedSec();
-      if(elapsed<=0){setTimerStatus('خطا: زمانی برای ثبت وجود ندارد.');return;}
-      const subj=document.getElementById('focus-subject-select').value||CORE_SUBJECTS[0];
-      const note=document.getElementById('session-note-input').value.trim()||'بدون یادداشت';
-      const now=new Date();
-      acc.sessionsLog.unshift({id:Date.now(),ts:Date.now(),subject:subj,durationSec:elapsed,weekday:DAYS[now.getDay()],timeFa:now.toLocaleTimeString('fa-IR'),note});
-      const k=todayKey();
-      acc.history[k]=Number(acc.history[k]||0)+elapsed;
-      persistAccounts();
-
-      clearInterval(state.interval);state.interval=null;
-      state.accumulatedSec=0;state.running=false;
-      writeTimerData(null);
-      document.getElementById('session-note-input').value='';
-      syncTimerFromClock();
-      renderAll();
-      setTimerStatus(`جلسه ${subj} به مدت ${fmtSecSmart(elapsed)} ثبت شد.`);
-    }
-
-    function resetTimer(){
-      clearInterval(state.interval);state.interval=null;
-      state.accumulatedSec=0;state.running=false;
-      writeTimerData(null);
-      syncTimerFromClock();
-      setTimerStatus('کرنومتر ریست شد.');
-    }
-
-    document.getElementById('timer-start').addEventListener('click',startTimer);
-    document.getElementById('timer-pause').addEventListener('click',pauseTimer);
-    document.getElementById('timer-save').addEventListener('click',saveTimerSession);
-    document.getElementById('timer-reset').addEventListener('click',resetTimer);
-    ['stopwatch','pomodoro','deep'].forEach(m=>{
-      document.getElementById('mode-'+m).addEventListener('click',()=>{
-        state.mode=m;
-        const saved=readTimerData();
-        if(saved){saved.mode=m;saved.totalPlanned=m==='pomodoro'?1500:(m==='deep'?3600:0);writeTimerData(saved);}
-        syncTimerFromClock();
-      });
-    });
-
-    let lastBgNotifAt = 0;
-    async function showStopwatchExitNotification() {
-      const saved = readTimerData();
-      if (!saved || !saved.running) return;
-      const elapsed = computeCurrentElapsedSec();
-      const subj = document.getElementById('focus-subject-select')?.value || 'مطالعه';
-      const bodyText = `درس: ${subj} — زمان تا این لحظه: ${fmtClock(elapsed)}`;
-      if (!('Notification' in window)) return;
-      if (Notification.permission === 'default') {
-        try { await Notification.requestPermission(); } catch (_) {}
-      }
-      if (Notification.permission !== 'granted') return;
-      const now = Date.now();
-      if (now - lastBgNotifAt < 1500) return;
-      lastBgNotifAt = now;
-      const opts = {
-        body: bodyText,
-        tag: 'plan-stopwatch',
-        renotify: true,
-        silent: true,
-        icon: ICON_PATHS[state.iconStyle]?.src || './darkplan.jpg'
-      };
-      try {
-        const reg = await navigator.serviceWorker?.getRegistration();
-        if (reg?.showNotification) { await reg.showNotification('کرنومتر Plan در حال اجراست', opts); return; }
-      } catch (_) {}
-      try { new Notification('کرنومتر Plan در حال اجراست', opts); } catch (_) {}
-    }
-
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) {
-        const saved = readTimerData();
-        if (saved?.running) {
-          saved.accumulatedSec = computeCurrentElapsedSec();
-          saved.startedAtTs = Date.now();
-          writeTimerData(saved);
-          showStopwatchExitNotification();
-        }
-      } else {
-        syncTimerFromClock();
-      }
-    });
-    window.addEventListener('pageshow', syncTimerFromClock);
-
-    function buildBackupJson(){return JSON.stringify({activeAccountId:state.activeAccountId,accounts:state.accounts},null,2);}
-    function refreshBackupBox(msg=''){const ta=document.getElementById('backup-text');if(ta)ta.value=buildBackupJson();if(msg)document.getElementById('backup-status').textContent=msg;}
-    document.getElementById('copy-backup-btn').addEventListener('click',async()=>{const t=buildBackupJson();document.getElementById('backup-text').value=t;try{await navigator.clipboard.writeText(t);}catch(_){}document.getElementById('backup-status').textContent='کپی شد.';});
-    document.getElementById('restore-backup-btn').addEventListener('click',()=>{try{const p=JSON.parse(document.getElementById('backup-text').value);if(Array.isArray(p.accounts)){state.accounts=p.accounts;state.activeAccountId=p.activeAccountId||p.accounts[0]?.id||'';persistAccounts();renderAll();document.getElementById('backup-status').textContent='بارگذاری شد.';}}catch(_){document.getElementById('backup-status').textContent='نامعتبر است.';}});
-    document.getElementById('export-btn').addEventListener('click',()=>{const b=new Blob([buildBackupJson()],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Plan-backup.json';a.click();});
-
-    function renderAll(){
-      const acc=currentAccount();
-      if(!acc){document.getElementById('auth-view').classList.remove('hidden');document.getElementById('app-view').classList.add('hidden');document.getElementById('dock-wrap').classList.add('hidden');return;}
-      document.getElementById('auth-view').classList.add('hidden');document.getElementById('app-view').classList.remove('hidden');document.getElementById('dock-wrap').classList.remove('hidden');
-      const now=new Date(),j=getJalaliParts(now);
-      document.getElementById('welcome-text').textContent=`سلام ${acc.name}!`;
-      document.getElementById('today-date').textContent=`${DAYS[now.getDay()]} ${j.jd} ${JALALI_MONTHS[j.jm-1]} ${j.jy}`;
-      const todaySec=Number(acc.history[todayKey()]||0);
-      document.getElementById('kpi-today').textContent=fmtSecSmart(todaySec);
-      document.getElementById('kpi-courses').textContent=String(acc.courses.length);
-      document.getElementById('kpi-tasks').textContent=`${acc.tasks.filter(t=>t.done).length}/${acc.tasks.length}`;
-      document.getElementById('kpi-xp').textContent=String(Math.floor(todaySec/12)+acc.sessionsLog.length*25);
-      document.getElementById('quote-text').textContent=QUOTES[state.quoteIdx];
-      document.getElementById('task-list').innerHTML=acc.tasks.map(t=>`<div class="item ${t.done?'done':''}"><label style="display:flex;gap:8px;flex:1;"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${t.id})" style="width:auto;" /><strong>${t.text}</strong></label><button class="btn-ghost btn-danger" onclick="delTask(${t.id})">×</button></div>`).join('');
-      document.getElementById('quick-note').value=acc.note||'';
-      const allSubjects=[...CORE_SUBJECTS,...new Set(acc.courses.map(c=>c.subject))];
-      ['focus-subject-select','alarm-subject'].forEach(id=>{const s=document.getElementById(id);if(s)s.innerHTML=allSubjects.map(n=>`<option value="${n}">${n}</option>`).join('');});
-      document.getElementById('session-history-count').textContent=`${acc.sessionsLog.length} جلسه`;
-      document.getElementById('session-history-list').innerHTML=acc.sessionsLog.map(s=>`<div class="item"><div><strong>${s.subject}</strong><br><small style="color:var(--muted);">${s.weekday} ${s.timeFa} — ${s.note}</small></div><span class="pill active-acc">${fmtSecSmart(s.durationSec)}</span></div>`).join('')||'<div class="jalali-box" style="text-align:center;color:var(--muted);">هنوز جلسه‌ای ثبت نشده است.</div>';
-      document.getElementById('alarm-list').innerHTML=acc.alarms.map(a=>`<div class="alarm-card"><div><div class="alarm-time-big">${a.time}</div><strong>${a.subject} — ${a.label||'یادآور'}</strong></div><button class="switch-btn ${a.enabled?'':'off'}" onclick="toggleAlarm(${a.id})">${a.enabled?'فعال':'خاموش'}</button></div>`).join('');
-      document.getElementById('accounts-list').innerHTML=state.accounts.map(a=>`<div class="item"><strong>${a.name}</strong>${a.id!==acc.id?`<button class="btn" onclick="switchAccount('${a.id}')">ورود</button>`:'<span class="pill active-acc">فعال</span>'}</div>`).join('');
-      document.getElementById('notif-status').textContent=('Notification' in window)?Notification.permission:'پشتیبانی نمی‌شود';
-    }
-    window.toggleTask=id=>{const a=currentAccount();if(!a)return;a.tasks=a.tasks.map(t=>t.id===id?{...t,done:!t.done}:t);persistAccounts();renderAll();};
-    window.delTask=id=>{const a=currentAccount();if(!a)return;a.tasks=a.tasks.filter(t=>t.id!==id);persistAccounts();renderAll();};
-    window.toggleAlarm=id=>{const a=currentAccount();if(!a)return;a.alarms=a.alarms.map(x=>x.id===id?{...x,enabled:!x.enabled}:x);persistAccounts();renderAll();};
-    window.switchAccount=id=>{state.activeAccountId=id;persistAccounts();renderAll();};
-    window.startSuggestedFocus=()=>switchTab('view-focus',2);
-
-    document.getElementById('add-task-btn').addEventListener('click',()=>{const a=currentAccount(),i=document.getElementById('task-input');if(!a||!i.value.trim())return;a.tasks.unshift({id:Date.now(),text:i.value.trim(),done:false});i.value='';persistAccounts();renderAll();});
-    document.getElementById('quick-note').addEventListener('input',e=>{const a=currentAccount();if(!a)return;a.note=e.target.value;persistAccounts();});
-    document.getElementById('add-course-btn').addEventListener('click',()=>{const a=currentAccount(),s=document.getElementById('subject-input');if(!a||!s.value.trim())return;a.courses.push({id:Date.now(),day:Number(document.getElementById('day-select').value),subject:s.value.trim(),priority:Number(document.getElementById('priority-select').value)});s.value='';persistAccounts();renderAll();});
-    document.getElementById('add-alarm-btn').addEventListener('click',()=>{const a=currentAccount();if(!a)return;const jy=Number(document.getElementById('jalali-year').value),jm=Number(document.getElementById('jalali-month').value),jd=Number(document.getElementById('jalali-day').value);a.alarms.unshift({id:Date.now(),jalaliKey:`${jy}-${String(jm).padStart(2,'0')}-${String(jd).padStart(2,'0')}`,time:document.getElementById('alarm-time').value,enabled:true,subject:document.getElementById('alarm-subject').value,silent:document.getElementById('alarm-silent').checked,label:document.getElementById('alarm-label').value.trim()});persistAccounts();renderAll();});
-    document.getElementById('test-alarm-btn').addEventListener('click',()=>{const silent=document.getElementById('alarm-silent').checked;if(navigator.vibrate)try{navigator.vibrate([300,150,300]);}catch(_){}if(!silent)try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.frequency.value=620;g.gain.value=0.1;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+0.6);}catch(_){}if('Notification' in window&&Notification.permission==='granted')new Notification('تست آلارم Plan',{silent});});
-    document.getElementById('add-account-btn').addEventListener('click',()=>{const n=document.getElementById('new-account-name').value.trim();if(!n)return;const acc=createEmptyAccount('acc_'+Date.now(),n,document.getElementById('new-account-goal').value);state.accounts.unshift(acc);state.activeAccountId=acc.id;persistAccounts();renderAll();});
-    document.getElementById('login-btn').addEventListener('click',()=>{const n=document.getElementById('user-name-input').value.trim();if(!n)return;const acc=createEmptyAccount('acc_'+Date.now(),n,document.getElementById('goal-hours-input').value);state.accounts.unshift(acc);state.activeAccountId=acc.id;persistAccounts();renderAll();});
-    document.getElementById('logout-btn').addEventListener('click',()=>{state.activeAccountId='';localStorage.removeItem(K.activeAccountId);renderAll();});
-    document.getElementById('notif-btn').addEventListener('click',async()=>{if('Notification' in window){await Notification.requestPermission();renderAll();}});
-    document.getElementById('force-update-btn').addEventListener('click',async()=>{try{if('caches' in window){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)));}if('serviceWorker' in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));}}catch(_){}location.href=location.pathname;});
-
-    (() => {
-      const NB_KEY = 'Plan_notebook_v1';
-      const NB_LOCK_KEY = 'Plan_notebook_lock_v1';
-      const MONTHS_FA = ['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
-      const nbState = { notes: [], activeId: null, masterKey: null, filter: 'all', recorder: null, stream: null, chunks: [], drawing: false, eraser: false, tempImages: [], tempAudio: '' };
-      const enc = new TextEncoder(), dec = new TextDecoder();
-      const bufToB64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
-      const b64ToBuf = b64 => { const bin = atob(b64), out = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i); return out.buffer; };
-
-      async function deriveKey(pin, saltB64) {
-        const salt = saltB64 ? new Uint8Array(b64ToBuf(saltB64)) : crypto.getRandomValues(new Uint8Array(16));
-        const baseKey = await crypto.subtle.importKey('raw', enc.encode(pin), 'PBKDF2', false, ['deriveKey']);
-        const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 120000, hash: 'SHA-256' }, baseKey, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
-        return { key, saltB64: bufToB64(salt) };
-      }
-      async function encryptText(plain, key) { const iv = crypto.getRandomValues(new Uint8Array(12)); const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, enc.encode(plain)); return { iv: bufToB64(iv), ct: bufToB64(ct) }; }
-      async function decryptText(payload, key) { const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: new Uint8Array(b64ToBuf(payload.iv)) }, key, b64ToBuf(payload.ct)); return dec.decode(pt); }
-
-      function loadLockMeta() { try { return JSON.parse(localStorage.getItem(NB_LOCK_KEY) || 'null'); } catch (err) { setLockStatus(`خطا: اطلاعات قفل در localStorage خراب است (${err?.message || 'JSONError'}).`); return null; } }
-      function loadNotesRaw() { try { return JSON.parse(localStorage.getItem(NB_KEY) || '[]'); } catch (_) { return []; } }
-      function saveNotesRaw() { localStorage.setItem(NB_KEY, JSON.stringify(nbState.notes)); }
-      function setStatus(msg) { const el = document.getElementById('nb-status'); if (el) el.textContent = msg; }
-      function setLockStatus(msg) { const lockEl = document.getElementById('nb-lock-status'); if (lockEl) lockEl.textContent = msg; setStatus(msg); }
-      function setEditorMode(open) { document.getElementById('nb-grid-view').classList.toggle('hidden', open); document.getElementById('nb-editor-view').classList.toggle('hidden', !open); document.getElementById('nb-back-grid-btn').classList.toggle('hidden', !open); }
-
-      const canvas = document.getElementById('nb-canvas');
-      const ctx = canvas.getContext('2d');
-      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-      function clearCanvas() { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, canvas.width, canvas.height); }
-      clearCanvas();
-
-      function getCanvasPos(e) { const rect = canvas.getBoundingClientRect(); const src = e.touches ? e.touches[0] : e; return { x: ((src.clientX - rect.left) / rect.width) * canvas.width, y: ((src.clientY - rect.top) / rect.height) * canvas.height }; }
-      canvas.addEventListener('pointerdown', e => { e.preventDefault(); nbState.drawing = true; const p = getCanvasPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
-      canvas.addEventListener('pointermove', e => { if (!nbState.drawing) return; e.preventDefault(); const p = getCanvasPos(e); ctx.strokeStyle = nbState.eraser ? '#ffffff' : document.getElementById('nb-brush-color').value; ctx.lineWidth = Number(document.getElementById('nb-brush-size').value || 4); ctx.lineTo(p.x, p.y); ctx.stroke(); });
-      window.addEventListener('pointerup', () => { nbState.drawing = false; });
-      document.getElementById('nb-eraser-btn').addEventListener('click', e => { nbState.eraser = !nbState.eraser; e.currentTarget.classList.toggle('active', nbState.eraser); });
-      document.getElementById('nb-clear-canvas-btn').addEventListener('click', clearCanvas);
-
-      function renderMediaPreview() {
-        const box = document.getElementById('nb-media-preview');
-        const imgs = nbState.tempImages.map((src, i) => `<div class="item"><img src="${src}" alt="تصویر" style="max-height:90px;border-radius:10px;" /><button class="btn-ghost btn-danger" type="button" onclick="nbRemoveImg(${i})">حذف عکس</button></div>`).join('');
-        const aud = nbState.tempAudio ? `<div class="item"><audio controls src="${nbState.tempAudio}" style="max-width:260px;"></audio><button class="btn-ghost btn-danger" type="button" onclick="nbRemoveAudio()">حذف صدا</button></div>` : '';
-        box.innerHTML = imgs + aud;
-      }
-      window.nbRemoveImg = i => { nbState.tempImages.splice(i, 1); renderMediaPreview(); };
-      window.nbRemoveAudio = () => { nbState.tempAudio = ''; renderMediaPreview(); };
-
-      function attachImageFile(inputEl) {
-        inputEl.addEventListener('change', e => {
-          const f = e.target.files?.[0]; if (!f) return;
-          const r = new FileReader();
-          r.onload = () => { nbState.tempImages.push(r.result); renderMediaPreview(); setStatus('تصویر اضافه شد.'); };
-          r.onerror = () => setStatus('خطا در خواندن فایل تصویر.');
-          r.readAsDataURL(f);
-          e.target.value = '';
-        });
-      }
-      attachImageFile(document.getElementById('nb-img-gallery'));
-      attachImageFile(document.getElementById('nb-img-camera'));
-
-      function pickAudioMime() {
-        if (typeof MediaRecorder === 'undefined') return '';
-        const candidates = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg'];
-        return candidates.find(t => MediaRecorder.isTypeSupported?.(t)) || '';
-      }
-
-      document.getElementById('nb-rec-btn').addEventListener('click', async () => {
-        if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') { setStatus('خطا: ضبط صدا نیازمند HTTPS/localhost و پشتیبانی MediaRecorder است.'); return; }
-        try {
-          if (navigator.permissions?.query) {
-            const p = await navigator.permissions.query({ name: 'microphone' }).catch(() => null);
-            if (p && p.state === 'denied') { setStatus('خطا: دسترسی میکروفون در مرورگر مسدود است.'); return; }
-          }
-          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-          nbState.stream = stream; nbState.chunks = [];
-          const mime = pickAudioMime();
-          nbState.recorder = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
-          nbState.recorder.ondataavailable = ev => { if (ev.data && ev.data.size > 0) nbState.chunks.push(ev.data); };
-          nbState.recorder.onstop = () => {
-            const blob = new Blob(nbState.chunks, { type: nbState.recorder?.mimeType || 'audio/webm' });
-            const r = new FileReader();
-            r.onload = () => { nbState.tempAudio = r.result; renderMediaPreview(); setStatus('ضبط صدا آماده شد.'); };
-            r.readAsDataURL(blob);
-            nbState.stream?.getTracks().forEach(t => t.stop()); nbState.stream = null;
-          };
-          nbState.recorder.start();
-          document.getElementById('nb-rec-btn').disabled = true;
-          document.getElementById('nb-stop-btn').disabled = false;
-          setStatus('در حال ضبط صدا...');
-        } catch (err) { setStatus(`خطا در دسترسی میکروفون (${err?.name || 'Error'}).`); }
-      });
-
-      document.getElementById('nb-stop-btn').addEventListener('click', () => {
-        if (nbState.recorder && nbState.recorder.state !== 'inactive') nbState.recorder.stop();
-        document.getElementById('nb-rec-btn').disabled = false;
-        document.getElementById('nb-stop-btn').disabled = true;
-      });
-
-      function monthLabelOf(note) {
-        const d = new Date(note.createdAt || Number(note.id) || Date.now());
-        try {
-          const parts = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { year: 'numeric', month: 'numeric' }).formatToParts(d);
-          const m = Number(toAsciiDigits(parts.find(p => p.type === 'month')?.value || '1'));
-          const y = toAsciiDigits(parts.find(p => p.type === 'year')?.value || '');
-          return `${MONTHS_FA[(m - 1 + 12) % 12]} ${y}`;
-        } catch (_) { return note.dateFa || 'یادداشت‌ها'; }
-      }
-
-      function renderGrid() {
-        const q = (document.getElementById('nb-search').value || '').trim().toLowerCase();
-        const container = document.getElementById('nb-grid-container');
-        const list = nbState.notes.filter(n => {
-          if (nbState.filter === 'locked' && !n.locked) return false;
-          if (!q) return true;
-          return (n.title || '').toLowerCase().includes(q) || (n.body || '').toLowerCase().includes(q);
-        });
-        if (!list.length) { container.innerHTML = '<div class="jalali-box" style="text-align:center;color:var(--muted);">هنوز یادداشتی نیست؛ با دکمه «+» پایین اولین یادداشت را بساز.</div>'; return; }
-        const groups = new Map();
-        for (const n of list) { const g = monthLabelOf(n); if (!groups.has(g)) groups.set(g, []); groups.get(g).push(n); }
-        container.innerHTML = [...groups.entries()].map(([month, items]) => `
-          <div class="nb-month-title">${month}</div>
-          <div class="nb-grid">
-            ${items.map(n => {
-              const hasImg = Array.isArray(n.images) && n.images.length > 0;
-              const thumb = hasImg ? `<img class="nb-tile-thumb" src="${n.images[0]}" alt="" />` : '';
-              const preview = n.locked ? '🔒 محتوای این یادداشت رمزنگاری شده است.' : (n.body || 'بدون متن');
-              const badges = [n.locked ? '<span class="nb-mini-badge">رمزدار</span>' : '', hasImg ? `<span class="nb-mini-badge">${n.images.length} عکس</span>` : '', n.audio ? '<span class="nb-mini-badge">صدا</span>' : ''].filter(Boolean).join('');
-              return `<div class="nb-tile-wrap"><button type="button" class="nb-tile ${n.id === nbState.activeId ? 'active' : ''}" onclick="nbOpenNote('${n.id}')"><div>${thumb}<div class="nb-tile-body">${preview}</div></div><div class="nb-tile-badges">${badges}</div></button><div class="nb-tile-caption"><strong>${n.title || 'بدون عنوان'}</strong><small>${n.dateFa || ''}</small></div></div>`;
-            }).join('')}
-          </div>
-        `).join('');
-      }
-
-      window.nbOpenNote = async id => {
-        const n = nbState.notes.find(x => x.id === id); if (!n) return;
-        nbState.activeId = n.id;
-        document.getElementById('nb-title').value = n.title || '';
-        document.getElementById('nb-item-lock').checked = Boolean(n.locked);
-        if (n.locked && n.cipher) {
-          if (!nbState.masterKey) { document.getElementById('nb-workspace').classList.add('hidden'); document.getElementById('nb-unlock-box').classList.remove('hidden'); setLockStatus('این یادداشت قفل است؛ رمز عبور دفترچه را وارد کن.'); return; }
-          try { const plain = JSON.parse(await decryptText(n.cipher, nbState.masterKey)); document.getElementById('nb-body').value = plain.body || ''; nbState.tempImages = plain.images || []; nbState.tempAudio = plain.audio || ''; clearCanvas(); if (plain.drawing) { const img = new Image(); img.onload = () => ctx.drawImage(img, 0, 0); img.src = plain.drawing; } }
-          catch (err) { setStatus(`خطا در باز کردن یادداشت رمزدار: ${err?.name || 'DecryptError'}`); return; }
-        } else {
-          document.getElementById('nb-body').value = n.body || ''; nbState.tempImages = [...(n.images || [])]; nbState.tempAudio = n.audio || ''; clearCanvas(); if (n.drawing) { const img = new Image(); img.onload = () => ctx.drawImage(img, 0, 0); img.src = n.drawing; }
-        }
-        renderMediaPreview(); setEditorMode(true);
-      };
-
-      document.getElementById('nb-fab-add').addEventListener('click', () => { nbState.activeId = null; document.getElementById('nb-title').value = ''; document.getElementById('nb-body').value = ''; document.getElementById('nb-item-lock').checked = false; nbState.tempImages = []; nbState.tempAudio = ''; clearCanvas(); renderMediaPreview(); setStatus(''); setEditorMode(true); });
-      document.getElementById('nb-back-grid-btn').addEventListener('click', () => { setEditorMode(false); renderGrid(); });
-
-      document.getElementById('nb-save-btn').addEventListener('click', async () => {
-        const title = document.getElementById('nb-title').value.trim() || 'یادداشت جدید';
-        const body = document.getElementById('nb-body').value;
-        const locked = document.getElementById('nb-item-lock').checked;
-        const drawing = canvas.toDataURL('image/png');
-        const now = new Date();
-        const existing = nbState.notes.find(x => x.id === nbState.activeId);
-        const noteObj = { id: nbState.activeId || String(now.getTime()), createdAt: existing?.createdAt || now.getTime(), title, dateFa: existing?.dateFa || now.toLocaleDateString('fa-IR'), locked };
-        if (locked) {
-          if (!window.isSecureContext || !crypto?.subtle) { setStatus('خطا: رمزنگاری AES-GCM فقط در HTTPS یا localhost فعال است.'); return; }
-          if (!nbState.masterKey) {
-            const pin = prompt('برای قفل کردن این یادداشت، یک رمز عبور وارد کن:');
-            if (!pin) { setStatus('خطا: رمز عبور وارد نشد.'); return; }
-            try { const d = await deriveKey(pin); nbState.masterKey = d.key; localStorage.setItem(NB_LOCK_KEY, JSON.stringify({ saltB64: d.saltB64 })); }
-            catch (err) { setStatus(`خطا در ساخت کلید رمز (PBKDF2): ${err?.message || 'نامشخص'}`); return; }
-          }
-          try { noteObj.cipher = await encryptText(JSON.stringify({ body, images: nbState.tempImages, audio: nbState.tempAudio, drawing }), nbState.masterKey); }
-          catch (err) { setStatus(`خطا در رمزنگاری یادداشت (AES-GCM): ${err?.message || 'نامشخص'}`); return; }
-        } else { noteObj.body = body; noteObj.images = [...nbState.tempImages]; noteObj.audio = nbState.tempAudio; noteObj.drawing = drawing; }
-        const idx = nbState.notes.findIndex(x => x.id === noteObj.id);
-        if (idx >= 0) nbState.notes[idx] = noteObj; else nbState.notes.unshift(noteObj);
-        nbState.activeId = noteObj.id;
-        saveNotesRaw(); setEditorMode(false); renderGrid();
-      });
-
-      document.getElementById('nb-delete-btn').addEventListener('click', () => { if (!nbState.activeId) { setEditorMode(false); return; } nbState.notes = nbState.notes.filter(x => x.id !== nbState.activeId); nbState.activeId = null; saveNotesRaw(); setEditorMode(false); renderGrid(); });
-
-      document.getElementById('nb-lock-toggle-btn').addEventListener('click', async () => {
-        if (!window.isSecureContext || !crypto?.subtle) { setStatus('خطا: Web Crypto در این محیط غیرفعال است.'); return; }
-        const meta = loadLockMeta();
-        if (!meta) {
-          const pin = prompt('یک رمز عبور برای قفل دفترچه تعیین کن:');
-          if (!pin) { setStatus('خطا: رمز عبور وارد نشد.'); return; }
-          try { const d = await deriveKey(pin); localStorage.setItem(NB_LOCK_KEY, JSON.stringify({ saltB64: d.saltB64 })); nbState.masterKey = d.key; setStatus('رمز دفترچه ثبت شد.'); }
-          catch (err) { setStatus(`خطا در ثبت رمز (PBKDF2): ${err?.message || 'نامشخص'}`); }
-          return;
-        }
-        nbState.masterKey = null; setLockStatus('');
-        document.getElementById('nb-workspace').classList.add('hidden');
-        document.getElementById('nb-unlock-box').classList.remove('hidden');
-      });
-
-      async function resetNotebookPinFlow() {
-        if (!window.isSecureContext || !crypto?.subtle) { setLockStatus('خطا: Web Crypto فقط در HTTPS یا localhost فعال است.'); return; }
-        const confirmCode = prompt('برای تنظیم مجدد رمز، رمز تایید را وارد کن:');
-        if (confirmCode === null) { setLockStatus('تنظیم مجدد لغو شد.'); return; }
-        if (String(confirmCode).trim() !== '1234') { setLockStatus('خطا: رمز تایید اشتباه است (باید 1234 باشد).'); return; }
-        const newPin = prompt('رمز عبور جدید دفترچه را وارد کن:');
-        if (!newPin || !String(newPin).trim()) { setLockStatus('خطا: رمز جدید خالی است.'); return; }
-        try {
-          const derived = await deriveKey(String(newPin).trim());
-          localStorage.setItem(NB_LOCK_KEY, JSON.stringify({ saltB64: derived.saltB64 }));
-          nbState.masterKey = derived.key;
-          const legacyLockedCount = nbState.notes.filter(n => n.locked && n.cipher).length;
-          document.getElementById('nb-unlock-pin').value = '';
-          document.getElementById('nb-unlock-box').classList.add('hidden');
-          document.getElementById('nb-workspace').classList.remove('hidden');
-          renderGrid();
-          setStatus(legacyLockedCount > 0 ? `رمز جدید ثبت شد. توجه: ${legacyLockedCount} یادداشتِ رمزدار قبلی با رمز جدید باز نمی‌شوند.` : 'رمز جدید دفترچه با موفقیت ثبت شد.');
-        } catch (err) { setLockStatus(`خطا در ذخیره رمز جدید (PBKDF2): ${err?.message || 'نامشخص'}`); }
-      }
-      document.getElementById('nb-reset-pin-btn').addEventListener('click', resetNotebookPinFlow);
-      document.getElementById('nb-reset-pin-top-btn').addEventListener('click', resetNotebookPinFlow);
-
-      document.getElementById('nb-unlock-btn').addEventListener('click', async () => {
-        const pin = document.getElementById('nb-unlock-pin').value;
-        const meta = loadLockMeta();
-        if (!pin) { setLockStatus('خطا: رمز عبور خالی است.'); return; }
-        if (!window.isSecureContext || !crypto?.subtle) { setLockStatus('خطا: Web Crypto در این محیط فعال نیست.'); return; }
-        if (!meta?.saltB64) { setLockStatus('خطا: اطلاعات قفل (salt) در localStorage پیدا نشد.'); return; }
-        let derived;
-        try { derived = await deriveKey(pin, meta.saltB64); } catch (err) { setLockStatus(`خطا در ساخت کلید رمزگشایی: ${err?.message || 'نامشخص'}`); return; }
-        const firstLocked = nbState.notes.find(n => n.locked && n.cipher);
-        if (firstLocked) {
-          if (!firstLocked.cipher.iv || !firstLocked.cipher.ct) { setLockStatus(`خطا: ساختار رمزنگاری در «${firstLocked.title || firstLocked.id}» ناقص است.`); return; }
-          try { await decryptText(firstLocked.cipher, derived.key); } catch (err) { setLockStatus(`خطا: رمز اشتباه است یا داده تغییر کرده (${err?.name || 'DecryptError'}).`); return; }
-        }
-        nbState.masterKey = derived.key;
-        document.getElementById('nb-unlock-pin').value = '';
-        setLockStatus('');
-        document.getElementById('nb-unlock-box').classList.add('hidden');
-        document.getElementById('nb-workspace').classList.remove('hidden');
-        renderGrid();
-        if (nbState.activeId) nbOpenNote(nbState.activeId);
-      });
-
-      document.getElementById('nb-filter-all').addEventListener('click', e => { nbState.filter = 'all'; e.currentTarget.classList.add('active'); document.getElementById('nb-filter-locked').classList.remove('active'); renderGrid(); });
-      document.getElementById('nb-filter-locked').addEventListener('click', e => { nbState.filter = 'locked'; e.currentTarget.classList.add('active'); document.getElementById('nb-filter-all').classList.remove('active'); renderGrid(); });
-      document.getElementById('nb-search').addEventListener('input', renderGrid);
-
-      nbState.notes = loadNotesRaw();
-      setEditorMode(false);
-      renderGrid();
-    })();
-
-    let pendingWaitingWorker = null;
-    let swReloading = false;
-    function showUpdatePrompt(worker) { if (!worker) return; pendingWaitingWorker = worker; document.getElementById('update-banner')?.classList.remove('hidden'); }
-    document.getElementById('update-decline-btn')?.addEventListener('click', () => { document.getElementById('update-banner')?.classList.add('hidden'); });
-    document.getElementById('update-accept-btn')?.addEventListener('click', () => {
-      document.getElementById('update-banner')?.classList.add('hidden');
-      if (pendingWaitingWorker) pendingWaitingWorker.postMessage({ type: 'SKIP_WAITING' });
-      else location.reload();
-    });
-
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.addEventListener('controllerchange', () => {
-        if (swReloading) return;
-        swReloading = true;
-        location.reload();
-      });
-      navigator.serviceWorker.register('./main.js').then(reg => {
-        if (reg.waiting) showUpdatePrompt(reg.waiting);
-        reg.addEventListener('updatefound', () => {
-          const nw = reg.installing;
-          if (!nw) return;
-          nw.addEventListener('statechange', () => {
-            if (nw.state === 'installed' && navigator.serviceWorker.controller) {
-              showUpdatePrompt(reg.waiting || nw);
-            }
-          });
-        });
-      }).catch(() => {});
-    }
-
-    renderAll();
-    if (readTimerData()?.running) startTimerLoop();
-    syncTimerFromClock();
-  </script>
-
-  <footer style="text-align:center;color:var(--muted);font-size:12px;margin:20px 0 12px;">
-    طراحی و کدنویسی: سید علی حسینی
-  </footer>
+  <script src="./main.js"></script>
 </body>
 </html>
